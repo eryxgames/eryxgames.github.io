@@ -16,7 +16,9 @@ export async function getStaticPaths() {
 const { page } = Astro.props as { page: Page };
 const url = pageUrl(page);
 const Content = page.entry ? (await render(page.entry)).Content : null;
-const crumbs = [...sectionCrumb[page.section], { name: page.title, href: url }];
+const all = await getPages();
+const parent = page.parent ? all.find((p) => p.slug === page.parent) : undefined;
+const crumbs = [...sectionCrumb[page.section], ...(parent ? [{ name: parent.title, href: pageUrl(parent) }] : []), { name: page.title, href: url }];
 const navId = page.slug === 'development-and-worldbuilding-gallery' ? 'gallery' : page.section === 'tcg' || page.section === 'ttrpg' ? 'games' : page.section;
 const jsonLd = page.kind === 'post'
   ? {

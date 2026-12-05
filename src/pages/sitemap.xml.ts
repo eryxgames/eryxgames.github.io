@@ -6,7 +6,7 @@ export async function GET() {
   const pages = await getPages();
   const allTags = await getTags();
   const urls: { loc: string; lastmod?: string }[] = [
-    { loc: '/' }, { loc: '/universe/' }, { loc: '/games/' }, { loc: '/devlog/' }, { loc: '/beta/' }, { loc: '/tags/' }, { loc: '/privacy/' },
+    { loc: '/' }, { loc: '/universe/' }, { loc: '/games/' }, { loc: '/devlog/' }, { loc: '/beta/' }, { loc: '/tags/' }, { loc: '/press/' }, { loc: '/privacy/' },
     ...games.map((g) => ({ loc: `/games/${g.id}/` })),
     ...pages.map((p) => ({ loc: pageUrl(p), lastmod: p.date ? p.date.slice(0, 10) : undefined })),
     ...allTags.map((t) => ({ loc: `/tags/${t}/` })),

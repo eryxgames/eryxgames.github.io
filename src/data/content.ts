@@ -14,6 +14,7 @@ export interface Page {
   tags: string[];
   kind: 'post' | 'page';
   section: 'tcg' | 'ttrpg' | 'universe' | 'devlog';
+  parent?: string; // slug of the page this one belongs under (adds it to the breadcrumb)
   entry?: CollectionEntry<'posts'>;
 }
 

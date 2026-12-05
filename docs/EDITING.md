@@ -47,6 +47,14 @@ Pictures hosted elsewhere (Cloudinary) can be used with their full `https://` ad
 - A YouTube video in an `.astro` page: `<VideoEmbed id="YOUTUBE_ID" title="Trailer" poster="/media/..." />`. It loads YouTube only after a click.
 - Gallery panels, TCG cards, roadmap and catalog items: copy an existing block from a file in `src/content/legacy/` and change its text and addresses. Their styles are in `src/styles/legacy-content.css`.
 
+## Add screenshots and videos to a game
+
+1. Prepare each screenshot: `npm run add-image -- "C:\path\to\shot.png" games/eryxian-tcg`
+2. In `src/data/games.ts`, add it to the game's `screenshots` list: `{ src: '/media/games/eryxian-tcg/shot.webp', alt: 'What the screenshot shows' }`
+3. For a YouTube video, add `{ id: 'YOUTUBE_ID', title: 'Eryxian TCG gameplay', poster: '/media/games/eryxian-tcg/shot.webp' }` to the game's `videos` list. The `id` is the part after `v=` in the video's address.
+
+The game page and the press kit (`/press/`) show them as soon as the lists are not empty.
+
 ## Change an existing article
 
 - Articles carried over from the old site: the text is in `src/content/legacy/<slug>.html`, and the title, description, date and tags are in `src/data/pages.json`.

@@ -1,0 +1,43 @@
+---
+// Videos and screenshots of a game. Renders nothing until the game has some in src/data/games.ts.
+import VideoEmbed from './VideoEmbed.astro';
+import type { Game } from '../data/games';
+interface Props { game: Game; alt?: boolean }
+const { game, alt } = Astro.props;
+const videos = game.videos ?? [];
+const shots = game.screenshots ?? [];
+---
+{(videos.length > 0 || shots.length > 0) && (
+  <section class:list={['section', { 'section--alt': alt }]} id="media">
+    <div class="wrap stack" style="gap: 40px">
+      {videos.length > 0 && (
+        <div>
+          <div class="section-head"><h2>Videos</h2></div>
+          <div class="media-grid media-grid--video">
+            {videos.map((v) => <VideoEmbed id={v.id} title={v.title} poster={v.poster} />)}
+          </div>
+        </div>
+      )}
+      {shots.length > 0 && (
+        <div>
+          <div class="section-head"><h2>Screenshots</h2></div>
+          <div class="media-grid">
+            {shots.map((s) => (
+              <a class="shot" href={s.src}>
+                <img src={s.src.replace('.webp', '-800.webp')} alt={s.alt} loading="lazy" />
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+)}
+<style>
+  .media-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .media-grid--video { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+  .shot { display: block; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--line); background: #05070b; }
+  .shot img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform 0.35s ease; }
+  .shot:hover img { transform: scale(1.04); }
+  @media (max-width: 420px) { .media-grid--video { grid-template-columns: 1fr; } }
+</style>

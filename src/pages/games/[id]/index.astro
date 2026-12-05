@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import Terminal from '../../../components/Terminal.astro';
 import Slideshow from '../../../components/Slideshow.astro';
+import MediaSection from '../../../components/MediaSection.astro';
 import { site } from '../../../data/site';
 import { games, statusColor, type Game } from '../../../data/games';
 
@@ -45,6 +46,8 @@ if (game.id === 'eryxian-ttrpg') (jsonLd as any)['@type'] = 'Game';
       {game.body.map((p) => <p style="font-size: 18px; color: #d5d9e0">{p}</p>)}
     </div>
   </section>
+
+  <MediaSection game={game} />
 
   {game.features && (
     <section class="section">

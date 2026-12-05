@@ -14,6 +14,10 @@ export interface Game {
   image?: { src: string; alt: string };
   // Up to two more pictures. With these, the spotlight card and the game page show a slow slideshow.
   slides?: { src: string; alt: string }[];
+  // Screenshots, shown on the game page and in the press kit. Prepare each with `npm run add-image`.
+  screenshots?: { src: string; alt: string }[];
+  // YouTube videos, shown on the game page and in the press kit. `id` is the part after "v=" in the address.
+  videos?: { id: string; title: string; poster?: string }[];
   ascii?: string;
   asciiColor?: string;
   terminal?: boolean;
@@ -55,6 +59,11 @@ export const games: Game[] = [
       { src: '/media/posts/6/eryxian_game_beta.webp', alt: 'A giant gastropoid behind the Eryxian logo' },
       { src: '/media/posts/1/eryxian-titlepageeryxalpha2b.webp', alt: 'Eryxian TCG title artwork' },
     ],
+    // Add beta screenshots and videos here. Examples:
+    //   { src: '/media/games/eryxian-tcg/battle.webp', alt: 'A battle in progress with five cards on the board' },
+    //   { id: 'YOUTUBE_ID', title: 'Eryxian TCG gameplay', poster: '/media/games/eryxian-tcg/battle.webp' },
+    screenshots: [],
+    videos: [],
     platforms: ['iOS', 'Android', 'Windows', 'Print and play'],
     genre: 'Deckbuilding card game',
     links: [
@@ -64,7 +73,7 @@ export const games: Game[] = [
     ],
     related: [
       { label: 'Gameplay and rules', href: '/gameplay-and-rules.html', note: 'How a game plays, card anatomy, deckbuilding' },
-      { label: 'Card Codex: selection', href: '/coldex-eryxian-legacy-tcg-showcase-of-selected-cards-design-notes-and-lore.html', note: 'Selected cards with design notes and lore' },
+      { label: 'Card Codex', href: '/coldex-eryxian-legacy-tcg-showcase-of-selected-cards-design-notes-and-lore.html', note: 'Selected cards by faction, with design notes and lore' },
       { label: 'Downloads', href: '/download-the-latest-versions.html', note: 'Android, Windows and print and play files' },
       { label: 'Design the game world', href: '/eryx-design-the-game-world.html', note: 'Worldbuilding and making your own cards' },
       { label: 'Public beta announcement', href: '/public-beta-of-eryx-tcg-new-factions-and-strategies.html', note: 'New factions and strategies' },
