@@ -1,10 +1,11 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PostCard from '../../../components/PostCard.astro';
-import { allTags, tagNames, pages } from '../../../data/content';
-export function getStaticPaths() {
-  return allTags.map((tag) => ({ params: { tag } }));
+import { getTags, getPages, tagNames } from '../../../data/content';
+export async function getStaticPaths() {
+  return (await getTags()).map((tag) => ({ params: { tag } }));
 }
+const pages = await getPages();
 const { tag } = Astro.params;
 const name = tagNames[tag!] ?? tag!;
 const list = pages.filter((p) => p.tags.includes(tag!)).sort((a, b) => ((a.date ?? '') < (b.date ?? '') ? 1 : -1));

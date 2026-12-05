@@ -5,7 +5,8 @@ import Fireflies from '../components/Fireflies.astro';
 import PostCard from '../components/PostCard.astro';
 import { site } from '../data/site';
 import { games } from '../data/games';
-import { posts } from '../data/content';
+import { getPosts } from '../data/content';
+const posts = await getPosts();
 const [featured, ...rest] = games;
 const L = site.links;
 const jsonLd = [

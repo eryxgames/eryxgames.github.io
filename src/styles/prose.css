@@ -38,3 +38,5 @@
 .prose .gallery__item a:hover img { transform: scale(1.04); }
 .prose .align-center { text-align: center; }
 .prose .align-right { text-align: right; }
+/* Template items whose image has not been added yet. */
+.prose img:not([src]) { visibility: hidden; }

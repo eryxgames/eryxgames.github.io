@@ -19,7 +19,8 @@ npm run build     # writes the site to dist/
 | Site name, links, analytics ID, active skin, announcement bar | `src/data/site.ts` |
 | Games and projects (cards, pages at `/games/<id>/`) | `src/data/games.ts` |
 | Titles, descriptions, dates and tags of the article pages | `src/data/pages.json` |
-| Article bodies (HTML) | `src/content/legacy/<slug>.html` |
+| New articles (Markdown) | `src/content/posts/` |
+| Carried-over article bodies (HTML) | `src/content/legacy/<slug>.html` |
 | Colours, fonts and skins | `src/styles/global.css` |
 | Styles of content components (panels, TCG cards, roadmap) | `src/styles/legacy-content.css` |
 | Header, footer, consent banner, video block, fireflies, terminal | `src/components/` |
@@ -28,7 +29,8 @@ npm run build     # writes the site to dist/
 
 ## Common changes
 
-- **Add an article:** add an entry to `src/data/pages.json` and a file `src/content/legacy/<slug>.html`. It is published at `/<slug>.html`. Give it a `date` to list it in the devlog and the feed.
+- **Add an article:** copy `src/content/posts/_example.md`, rename it and write in Markdown. It is published at `/<file name>.html`. See [docs/EDITING.md](docs/EDITING.md) for the full workflow.
+- **Add a picture:** `npm run add-image -- <file> posts/<folder>` converts it and prints the lines to paste.
 - **Add a game:** add an entry to `src/data/games.ts`.
 - **Change the announcement bar:** edit `announcement` in `src/data/site.ts`. Use a new `id` each time.
 - **Switch skin:** set `site.skin` in `src/data/site.ts` to a `[data-skin]` name from `src/styles/global.css`. Copy a block there to make a new one.

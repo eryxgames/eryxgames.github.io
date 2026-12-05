@@ -1,7 +1,8 @@
 import { site } from '../data/site';
-import { posts, pageUrl } from '../data/content';
+import { getPosts, pageUrl } from '../data/content';
 
-export function GET() {
+export async function GET() {
+  const posts = await getPosts();
   const feed = {
     version: 'https://jsonfeed.org/version/1.1',
     title: site.name,

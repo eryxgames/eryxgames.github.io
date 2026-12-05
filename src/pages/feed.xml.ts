@@ -1,10 +1,11 @@
 import { site } from '../data/site';
-import { posts, pageUrl } from '../data/content';
+import { getPosts, pageUrl } from '../data/content';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const iso = (d: string) => new Date(d + ':00Z').toISOString();
 
-export function GET() {
+export async function GET() {
+  const posts = await getPosts();
   const body = `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>${esc(site.name)}</title>

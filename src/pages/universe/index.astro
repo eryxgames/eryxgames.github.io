@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { site } from '../../data/site';
 import { games } from '../../data/games';
-import { pages, pageUrl } from '../../data/content';
+import { legacyPages as pages, pageUrl } from '../../data/content';
 const pick = (slug: string) => pages.find((p) => p.slug === slug)!;
 const lore = ['the-story-of-eryx-a-lovecraftian-fable', 'xenotikon-eryxian-ecosystem-2', 'eryxian-xenotikon', 'eryxian-ttrpg-universe-overview', 'equipment-catalog', 'development-and-worldbuilding-gallery'].map(pick);
 ---

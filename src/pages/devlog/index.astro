@@ -1,7 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PostCard from '../../components/PostCard.astro';
-import { posts, allTags, tagNames } from '../../data/content';
+import { getPosts, getTags, tagNames } from '../../data/content';
+const posts = await getPosts();
+const allTags = await getTags();
 ---
 <Base title="Devlog" description="Development news from the Eryxian universe: new releases, lore, tools and notes on how the games are made." path="/devlog/" crumbs={[{ name: 'Devlog', href: '/devlog/' }]} nav="devlog">
   <section class="section" style="padding-top: 40px">

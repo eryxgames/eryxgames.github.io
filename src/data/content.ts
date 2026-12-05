@@ -1,3 +1,4 @@
+import { getCollection, type CollectionEntry } from 'astro:content';
 import pagesData from './pages.json';
 
 export interface Page {
@@ -13,15 +14,41 @@ export interface Page {
   tags: string[];
   kind: 'post' | 'page';
   section: 'tcg' | 'ttrpg' | 'universe' | 'devlog';
+  entry?: CollectionEntry<'posts'>;
 }
 
-export const pages = pagesData as Page[];
-export const posts = pages.filter((p) => p.kind === 'post').sort((a, b) => (a.date! < b.date! ? 1 : -1));
+// Pages carried over from Publii (metadata in pages.json, body in src/content/legacy/).
+export const legacyPages = pagesData as Page[];
+
+// All pages: the carried-over ones plus the Markdown articles in src/content/posts/.
+export async function getPages(): Promise<Page[]> {
+  // Files whose name starts with "_" are drafts.
+  const entries = await getCollection('posts', (e) => !e.id.startsWith('_'));
+  const md: Page[] = entries.map((e) => ({
+    slug: e.id,
+    title: e.data.title,
+    description: e.data.description,
+    date: e.data.date ? e.data.date.toISOString().slice(0, 16) : null,
+    updated: e.data.updated ?? null,
+    image: e.data.image ?? null,
+    imageAlt: e.data.imageAlt ?? null,
+    imageW: null,
+    imageH: null,
+    tags: e.data.tags,
+    kind: e.data.date ? 'post' : 'page',
+    section: e.data.section,
+    entry: e,
+  }));
+  const taken = new Set(legacyPages.map((p) => p.slug));
+  for (const p of md) if (taken.has(p.slug)) throw new Error(`Two pages use the address /${p.slug}.html`);
+  return [...legacyPages, ...md];
+}
+export const getPosts = async () =>
+  (await getPages()).filter((p) => p.kind === 'post').sort((a, b) => (a.date! < b.date! ? 1 : -1));
+export const getTags = async () => [...new Set((await getPages()).flatMap((p) => p.tags))].sort();
 export const pageUrl = (p: Page) => `/${p.slug}.html`;
-export const getPage = (slug: string) => pages.find((p) => p.slug === slug)!;
 
 export const tagNames: Record<string, string> = { story: 'Stories', development: 'Development', download: 'Download' };
-export const allTags = [...new Set(pages.flatMap((p) => p.tags))].sort();
 
 const raw = import.meta.glob('../content/legacy/*.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 export const pageHtml = (slug: string) => raw[`../content/legacy/${slug}.html`];

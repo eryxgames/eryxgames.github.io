@@ -1,16 +1,21 @@
 ---
-// Every page carried over from Publii, at its original URL (/<slug>.html).
-// Metadata lives in src/data/pages.json, the body in src/content/legacy/<slug>.html.
+// Every article page, published at /<slug>.html.
+// Carried-over pages: metadata in src/data/pages.json, body in src/content/legacy/<slug>.html.
+// New articles: Markdown files in src/content/posts/.
 import Base from '../layouts/Base.astro';
 import Prose from '../components/Prose.astro';
 import { site } from '../data/site';
-import { pages, pageHtml, pageUrl, fmtDate, sectionCrumb, tagNames, type Page } from '../data/content';
+import { render } from 'astro:content';
+import '../styles/prose.css';
+import '../styles/legacy-content.css';
+import { getPages, pageHtml, pageUrl, fmtDate, sectionCrumb, tagNames, type Page } from '../data/content';
 
-export function getStaticPaths() {
-  return pages.map((page) => ({ params: { slug: page.slug }, props: { page } }));
+export async function getStaticPaths() {
+  return (await getPages()).map((page) => ({ params: { slug: page.slug }, props: { page } }));
 }
 const { page } = Astro.props as { page: Page };
 const url = pageUrl(page);
+const Content = page.entry ? (await render(page.entry)).Content : null;
 const crumbs = [...sectionCrumb[page.section], { name: page.title, href: url }];
 const navId = page.slug === 'development-and-worldbuilding-gallery' ? 'gallery' : page.section === 'tcg' || page.section === 'ttrpg' ? 'games' : page.section;
 const jsonLd = page.kind === 'post'
@@ -30,11 +35,12 @@ const jsonLd = page.kind === 'post'
     </header>
     {page.image && (
       <div class="wrap page-figure">
-        <img src={page.image} srcset={`${page.image.replace('.webp', '-800.webp')} 800w, ${page.image} ${page.imageW}w`} sizes="(max-width: 1200px) 100vw, 1136px" width={page.imageW} height={page.imageH} alt={page.imageAlt ?? ''} fetchpriority="high" />
+        <img src={page.image} srcset={page.imageW ? `${page.image.replace('.webp', '-800.webp')} 800w, ${page.image} ${page.imageW}w` : undefined} sizes={page.imageW ? '(max-width: 1200px) 100vw, 1136px' : undefined} width={page.imageW} height={page.imageH} alt={page.imageAlt ?? ''} fetchpriority="high" />
       </div>
     )}
     <div class="wrap narrow page-body">
-      <Prose html={pageHtml(page.slug)} />
+      {Content ? <div class="prose"><Content /></div> : <Prose html={pageHtml(page.slug)} />}
+      {Content && <script is:inline src="/js/content.js" defer></script>}
       {(page.updated || page.tags.length > 0) && (
         <footer class="page-foot mono muted">
           {page.updated && <span>Updated {page.updated}</span>}

@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { allTags, tagNames, pages } from '../../data/content';
+import { getTags, getPages, tagNames } from '../../data/content';
+const allTags = await getTags();
+const pages = await getPages();
 ---
 <Base title="Tags" description="Browse Eryxian devlog posts by tag." path="/tags/" crumbs={[{ name: 'Devlog', href: '/devlog/' }, { name: 'Tags', href: '/tags/' }]} nav="devlog">
   <section class="section" style="padding-top: 40px">

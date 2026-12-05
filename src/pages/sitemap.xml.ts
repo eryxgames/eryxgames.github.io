@@ -1,8 +1,10 @@
 import { site } from '../data/site';
 import { games } from '../data/games';
-import { pages, pageUrl, allTags } from '../data/content';
+import { getPages, getTags, pageUrl } from '../data/content';
 
-export function GET() {
+export async function GET() {
+  const pages = await getPages();
+  const allTags = await getTags();
   const urls: { loc: string; lastmod?: string }[] = [
     { loc: '/' }, { loc: '/universe/' }, { loc: '/games/' }, { loc: '/devlog/' }, { loc: '/beta/' }, { loc: '/tags/' }, { loc: '/privacy/' },
     ...games.map((g) => ({ loc: `/games/${g.id}/` })),
