@@ -1,0 +1,207 @@
+// One entry per project. Each becomes a card on the home page and /games/, and a page at /games/<id>/.
+// Add a link by adding a { label, href } entry; leave links out until they exist.
+export type Status = 'beta' | 'playable' | 'early' | 'dev';
+
+export interface Game {
+  id: string;
+  name: string;
+  status: Status;
+  statusLabel: string;
+  tagline: string;
+  summary: string;
+  body: string[];
+  features?: { label: string; title: string; text: string }[];
+  image?: { src: string; alt: string };
+  ascii?: string;
+  asciiColor?: string;
+  terminal?: boolean;
+  platforms?: string[];
+  genre: string;
+  links: { label: string; href: string; primary?: boolean }[];
+  related?: { label: string; href: string; note?: string }[];
+  universe: string;
+}
+
+export const statusColor: Record<Status, string> = {
+  beta: 'var(--ok)',
+  playable: 'var(--ok)',
+  early: 'var(--warn)',
+  dev: 'var(--warn)',
+};
+
+export const games: Game[] = [
+  {
+    id: 'eryxian-tcg',
+    name: 'Eryxian TCG',
+    status: 'beta',
+    statusLabel: 'Beta · 12–17 December',
+    tagline: 'A strategic deckbuilding card game of cosmic horror.',
+    summary:
+      'A strategic deckbuilding card game of cosmic horror. Build a deck for your faction and play solo, arena and adventure modes, on phone, tablet, desktop or as a free print and play edition.',
+    body: [
+      'Eryxian TCG is a free-to-play deckbuilding card game set on Eryxia, where frail scientist-scavengers, hardened military outposts and the heirs of an ancient race fight over what the planet has left behind.',
+      'The beta brings the game to iOS through TestFlight and to itch.io. A print and play edition lets you play at the table and design your own cards with the rules and lore book.',
+    ],
+    features: [
+      { label: 'Factions', title: 'Humans, Eryxians, The Collective', text: 'Each faction has its own base deck. Hero cards have their own section in the Codex.' },
+      { label: 'Modes', title: 'Solo, Solo Arena, Adventure', text: 'Solo scenarios for testing different combat situations.' },
+      { label: 'Codex', title: 'Browse the cards', text: 'A card browser with design notes and lore for each card.' },
+      { label: 'Tabletop', title: 'Print and play', text: 'A free edition to print, with a rulebook for making your own cards.' },
+    ],
+    image: { src: '/media/posts/2/eryxgame-illustration01.webp', alt: 'Three Eryxian TCG cards showing drones and a war machine' },
+    platforms: ['iOS', 'Android', 'Windows', 'Print and play'],
+    genre: 'Deckbuilding card game',
+    links: [
+      { label: 'Join the beta', href: '/beta/', primary: true },
+      { label: 'itch.io', href: 'https://eryxgames.itch.io/' },
+      { label: 'Card Codex app', href: 'https://eryxian.com/Eryxian-TCG-Codex/' },
+    ],
+    related: [
+      { label: 'Gameplay and rules', href: '/gameplay-and-rules.html', note: 'How a game plays, card anatomy, deckbuilding' },
+      { label: 'Card Codex: selection', href: '/coldex-eryxian-legacy-tcg-showcase-of-selected-cards-design-notes-and-lore.html', note: 'Selected cards with design notes and lore' },
+      { label: 'Downloads', href: '/download-the-latest-versions.html', note: 'Android, Windows and print and play files' },
+      { label: 'Design the game world', href: '/eryx-design-the-game-world.html', note: 'Worldbuilding and making your own cards' },
+      { label: 'Public beta announcement', href: '/public-beta-of-eryx-tcg-new-factions-and-strategies.html', note: 'New factions and strategies' },
+      { label: 'Pre-alpha announcement', href: '/eryx-tcg-alpha.html', note: 'Where it started' },
+    ],
+    universe:
+      'The card game is the front line of the Eryxian story: the factions, creatures and artifacts on the cards are the same ones documented in the Xenotikon and the lore wiki.',
+  },
+  {
+    id: 'eryxian-ttrpg',
+    name: 'Eryxian TTRPG',
+    status: 'dev',
+    statusLabel: 'In development',
+    tagline: 'A tabletop roleplaying game on the colony world of Eryxia.',
+    summary:
+      'A tabletop roleplaying game on the colony world of Eryxia, with the Xenotikon creature atlas, an equipment catalog and the Forge character generator.',
+    body: [
+      'The Eryxian TTRPG is a tabletop roleplaying game set in the Eryxian universe. It is compatible with Eryxian TCG cards and shares its world with every other Eryxian game.',
+      'The rules are published as they are written: the universe overview, the Xenotikon lifeform compendium with creature construction rules, and the equipment catalog with crafting rules. Eryxian Forge, a character generator and game management app, is in prototype.',
+    ],
+    image: { src: '/media/posts/7/worldbuilding-bp-illus05bc.webp', alt: 'Blueprint of an Eryxian cyborg exosuit' },
+    platforms: ['Tabletop'],
+    genre: 'Tabletop roleplaying game',
+    links: [
+      { label: 'Read the universe overview', href: '/eryxian-ttrpg-universe-overview.html', primary: true },
+      { label: 'GM utilities', href: 'https://eryxian.com/Eryxian/' },
+      { label: 'Lore wiki', href: 'https://github.com/eryxgames/Eryxian/wiki' },
+    ],
+    related: [
+      { label: 'Universe overview', href: '/eryxian-ttrpg-universe-overview.html', note: 'Setting, system and who you are' },
+      { label: 'Xenoticon: lifeform compendium', href: '/eryxian-xenotikon.html', note: 'Creature design and construction rules' },
+      { label: 'Equipment catalog', href: '/equipment-catalog.html', note: 'Weapons, consumables, upgrades, artifacts' },
+    ],
+    universe:
+      'The TTRPG is the widest view of the universe. Its books define the creatures, equipment and places that the card games and text games draw on.',
+  },
+  {
+    id: 'eryxian-civilizations',
+    name: 'Eryxian Civilizations',
+    status: 'dev',
+    statusLabel: 'In development',
+    tagline: 'A strategic card game and the second instalment of the Eryxian trilogy.',
+    summary:
+      'A strategic card game and the second instalment of the Eryxian trilogy. A print and play edition is on itch.io.',
+    body: [
+      'Eryxian Civilizations is a strategic card game in development as a companion to Eryxian TCG and the second instalment in the Eryxian trilogy.',
+      'It is available as a print and play edition while development continues.',
+    ],
+    image: { src: '/media/posts/8/intro-illus03.webp', alt: 'Eryxian Civilizations artwork' },
+    platforms: ['Print and play'],
+    genre: 'Strategic card game',
+    links: [
+      { label: 'itch.io', href: 'https://eryxgames.itch.io/eryxian-civilizations', primary: true },
+      { label: 'GitHub', href: 'https://github.com/eryxgames/Eryxian' },
+    ],
+    universe:
+      'Civilizations is the second part of the Eryxian trilogy that begins with Eryxian TCG, and shares its factions and world.',
+  },
+  {
+    id: 'cargo',
+    name: 'Cargo',
+    status: 'playable',
+    statusLabel: 'Playable · trilogy in progress',
+    tagline: 'A text space trading saga in three parts.',
+    summary:
+      'A text space trading saga in three parts. Captain a modular cargo hauler between planets, outposts and stations, and carry your captain from one part to the next.',
+    body: [
+      'Cargo is a text-based space trading and exploration game. You navigate between planets, outposts, bases and stations as the merchant captain of a modular cargo hauler. It runs in a terminal, including on a phone through Termux.',
+      'Cargo 2 continues the saga about forty years after the Hauler Hansa was founded and is being rebuilt on the CLIo screen and sound layer. Cargo 3, the last part, is in early development: a captain without a ship, centuries later, works the docks until they are trusted with a bridge again.',
+      'A captain’s record carries between the parts of the trilogy, so a captain from one game can start the next with their name, ranks and choices.',
+    ],
+    ascii: '╔════════ C Δ R G Ω ════════╗\n║     Space Trading Saga    ║\n╚═══════════════════════════╝',
+    asciiColor: 'var(--ok)',
+    terminal: true,
+    platforms: ['Linux', 'macOS', 'Windows', 'Android (Termux)'],
+    genre: 'Text strategy RPG',
+    links: [
+      { label: 'itch.io', href: 'https://eryxgames.itch.io/cargo', primary: true },
+      { label: 'Cargo on GitHub', href: 'https://github.com/eryxgames/Cargo' },
+      { label: 'Cargo 2', href: 'https://github.com/eryxgames/Cargo-2' },
+      { label: 'Cargo 3', href: 'https://github.com/eryxgames/Cargo-3' },
+      { label: 'Ship manual', href: 'https://github.com/eryxgames/Cargo/wiki/Cargo-Hauler-Ship-Operation-and-Technical-Manual' },
+    ],
+    universe:
+      'Cargo shows the Eryxian universe from the trade lanes: the Hauler Hansa, its captains and the centuries the trilogy spans.',
+  },
+  {
+    id: 'gordian-moon',
+    name: 'Gordian Moon',
+    status: 'early',
+    statusLabel: 'Early · 0.10',
+    tagline: 'A turn-based strategy game on a moon where machines fail.',
+    summary:
+      'A turn-based strategy game on a moon where machines fail. Speak for a hold, set its households to work, and watch what it draws to itself.',
+    body: [
+      'You speak for a hold on Gordian Moon. Iron works there; anything cleverer than iron does not, for long. Set the households to their works, build, learn and read the sky, and watch what the hold draws to itself, because the more there is of it, the more notice it gets.',
+      'The early version has one hold, Fer of the Fers, in two tellings: The Last Generation, twenty-four seasons before the Nearing, and The Great Year, eighty-eight seasons with three ages of knowing and four ways to meet the end.',
+      'Gordian Moon is made with CLIo and plays in a terminal and in a browser.',
+    ],
+    ascii: '┏━╮┏━┓┏━┓╺┳┓╻┏━┓┏┓╻\n┃╺┓┃ ┃┣┳┛ ┃┃┃┣━┫┃┗┫\n┗━┛┗━┛╹┗╸╺┻┛╹╹ ╹╹ ╹\n       MOON',
+    asciiColor: 'var(--warn)',
+    terminal: true,
+    platforms: ['Terminal', 'Browser'],
+    genre: 'Turn-based strategy',
+    links: [
+      { label: 'Gordian Moon on GitHub', href: 'https://github.com/eryxgames/Gordian', primary: true },
+      { label: 'Lore wiki', href: 'https://github.com/eryxgames/Eryxian/wiki' },
+    ],
+    universe:
+      'Gordian Moon is set in the Eryxian universe, on a moon where anything cleverer than iron fails.',
+  },
+  {
+    id: 'clio',
+    name: 'CLIo',
+    status: 'playable',
+    statusLabel: 'Play in your browser',
+    tagline: 'Games in your terminal.',
+    summary:
+      'Games in your terminal. An engine for shooters, dungeon crawlers, strategy and adventures in a text window, with RØØTLESS, IRONLID, The Hollow and Derelict.',
+    body: [
+      'CLIo began as a text game engine for Termux and now makes RPGs, first-person shooters, real-time strategy and adventures in a terminal, with chiptune music. It runs on Linux, macOS, Windows and Android phones, needs nothing but Python, and also plays in a browser.',
+      'A multiplayer update is planned, along with symbolic rewards such as avatars and badges that carry over to other Eryxian games.',
+    ],
+    features: [
+      { label: 'Shooter', title: 'RØØTLESS', text: 'A first-person shooter drawn in the terminal, a beat at a time: you step, the monsters step. With a simulatron of training programs, each its own kind of game.' },
+      { label: 'Motion demo', title: 'IRONLID', text: 'Bodies moved by CLIo Motion in three first-person levels. Hold a research outpost while squads of androids and a pack of hounds come in.' },
+      { label: 'Dungeon crawler', title: 'The Hollow', text: 'Different every time: three classes, tactical fights, loot, shrines. Rogue mode has one life; deck mode makes every fight a card battle.' },
+      { label: 'Adventure', title: 'Derelict', text: 'A short sci-fi text adventure aboard an abandoned cargo hauler, with puzzles, conversations and three endings.' },
+      { label: 'Terminals demo', title: 'Erebus: Last Watch', text: 'The last watch aboard a cargo hauler, on five consoles: wake the core, scan, open the bay, fly the lander down.' },
+    ],
+    ascii: '$ python clio.py rootless\n> E1M1  Boot Sector\n> loading ████████░░ 80%',
+    asciiColor: 'var(--accent-2)',
+    terminal: true,
+    platforms: ['Linux', 'macOS', 'Windows', 'Android (Termux)', 'Browser'],
+    genre: 'Game engine and terminal games',
+    links: [
+      { label: 'Play in your browser', href: 'https://eryxian.com/CLIo/', primary: true },
+      { label: 'CLIo on GitHub', href: 'https://github.com/eryxgames/CLIo' },
+      { label: 'CLIo Motion', href: 'https://eryxian.com/clio-motion/' },
+    ],
+    universe:
+      'CLIo is the workshop of the Eryxian universe. Gordian Moon is built with it, the Cargo sequels use its screen and sound layer, and several of its games are set aboard the cargo haulers of the same universe.',
+  },
+];
+
+export const getGame = (id: string) => games.find((g) => g.id === id)!;

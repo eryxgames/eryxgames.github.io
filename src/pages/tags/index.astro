@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import { allTags, tagNames, pages } from '../../data/content';
+---
+<Base title="Tags" description="Browse Eryxian devlog posts by tag." path="/tags/" crumbs={[{ name: 'Devlog', href: '/devlog/' }, { name: 'Tags', href: '/tags/' }]} nav="devlog">
+  <section class="section" style="padding-top: 40px">
+    <div class="wrap">
+      <h1 style="font-size: clamp(34px, 5vw, 56px); margin-bottom: 32px">Tags</h1>
+      <ul class="linklist">{allTags.map((t) => <li><a href={`/tags/${t}/`}>{tagNames[t] ?? t}<span>{pages.filter((p) => p.tags.includes(t)).length} posts</span></a></li>)}</ul>
+    </div>
+  </section>
+</Base>

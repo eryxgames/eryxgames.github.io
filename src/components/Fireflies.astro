@@ -1,0 +1,59 @@
+---
+// Drifting fireflies on a canvas. Place inside a position:relative container.
+// Stops when off screen or in a background tab, and never runs for visitors
+// who have asked their system for reduced motion. Colour comes from the skin (--firefly).
+interface Props { count?: number }
+const { count = 46 } = Astro.props;
+---
+<canvas class="fireflies" data-count={count} aria-hidden="true"></canvas>
+<script is:inline>
+  (function () {
+    var c = document.querySelector('canvas.fireflies');
+    if (!c || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var ctx = c.getContext('2d'), n = +c.dataset.count, P = [], w = 0, h = 0, run = false, raf = 0;
+    var rgb = getComputedStyle(document.documentElement).getPropertyValue('--firefly').trim() || '255,170,90';
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function size() {
+      w = c.clientWidth; h = c.clientHeight;
+      c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function make() {
+      return { x: Math.random() * w, y: Math.random() * h, r: 0.6 + Math.random() * 1.8,
+        vx: (Math.random() - 0.5) * 0.25, vy: -0.05 - Math.random() * 0.2,
+        p: Math.random() * 6.28, s: 0.008 + Math.random() * 0.02 };
+    }
+    function frame() {
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < P.length; i++) {
+        var f = P[i];
+        f.p += f.s; f.x += f.vx + Math.sin(f.p) * 0.15; f.y += f.vy;
+        if (f.y < -10) { f.y = h + 10; f.x = Math.random() * w; }
+        if (f.x < -10) f.x = w + 10; else if (f.x > w + 10) f.x = -10;
+        var a = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(f.p * 2));
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r * 3, 0, 6.28);
+        ctx.fillStyle = 'rgba(' + rgb + ',' + (a * 0.12) + ')'; ctx.fill();
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.28);
+        ctx.fillStyle = 'rgba(' + rgb + ',' + a + ')'; ctx.fill();
+      }
+      if (run) raf = requestAnimationFrame(frame);
+    }
+    function set(on) {
+      if (on && !run) { run = true; raf = requestAnimationFrame(frame); }
+      else if (!on && run) { run = false; cancelAnimationFrame(raf); }
+    }
+    var visible = true;
+    function start() {
+      size();
+      if (w < 700) n = Math.round(n / 2);
+      for (var i = 0; i < n; i++) P.push(make());
+      new IntersectionObserver(function (e) { visible = e[0].isIntersecting; set(visible && !document.hidden); }).observe(c);
+      document.addEventListener('visibilitychange', function () { set(visible && !document.hidden); });
+      window.addEventListener('resize', size, { passive: true });
+    }
+    // Wait until the hero has its final height before placing the fireflies.
+    if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+  })();
+</script>
+<style>
+  .fireflies { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+</style>

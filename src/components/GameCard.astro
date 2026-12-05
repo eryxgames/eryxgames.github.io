@@ -1,0 +1,18 @@
+---
+import { statusColor, type Game } from '../data/games';
+interface Props { game: Game; wide?: boolean }
+const { game, wide } = Astro.props;
+const href = `/games/${game.id}/`;
+---
+<a class:list={['card', { 'card--wide': wide }]} href={href}>
+  <div class="card__media">
+    {game.image
+      ? <img src={wide ? game.image.src : game.image.src.replace('.webp', '-800.webp')} alt={game.image.alt} loading="lazy" width="800" height="480" />
+      : <pre class="ascii" aria-hidden="true" style={`color: ${game.asciiColor}`}>{game.ascii}</pre>}
+  </div>
+  <div class="card__body">
+    <span class="mono" style={`color: ${statusColor[game.status]}`}>{game.statusLabel}</span>
+    <h3>{game.name}</h3>
+    <p>{game.summary}</p>
+  </div>
+</a>

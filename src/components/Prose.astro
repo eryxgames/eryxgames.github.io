@@ -1,0 +1,10 @@
+---
+// Wrapper for long-form content carried over from Publii. Loads the content
+// component styles (panels, TCG cards, roadmap, catalog) and the lightbox script.
+import '../styles/prose.css';
+import '../styles/legacy-content.css';
+interface Props { html: string }
+const { html } = Astro.props;
+---
+<div class="prose" set:html={html} />
+<script is:inline src="/js/content.js" defer></script>

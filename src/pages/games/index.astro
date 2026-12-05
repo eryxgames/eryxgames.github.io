@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import GameCard from '../../components/GameCard.astro';
+import { games } from '../../data/games';
+const tools = [
+  { label: 'Card Codex', href: 'https://eryxian.com/Eryxian-TCG-Codex/', note: 'Card browser for the editions and decks of Eryxian TCG' },
+  { label: 'GM utilities', href: 'https://eryxian.com/Eryxian/', note: 'Eryxian universe utilities for game masters' },
+  { label: 'Map Location Editor', href: 'https://eryxian.com/Map-Location-Editor/', note: 'Place and export named points on a map image' },
+  { label: 'CLIo Motion', href: 'https://eryxian.com/clio-motion/', note: 'Research on algorithmic movement for games' },
+  { label: 'Cardmaker', href: 'https://github.com/eryxgames/cardmaker', note: 'Card maker for Eryxian card games' },
+  { label: 'All sources', href: '/github-and-wiki-sources.html', note: 'Repositories and the lore wiki' },
+];
+---
+<Base title="Games" description="All games set in the Eryxian universe: Eryxian TCG, the Eryxian TTRPG, Eryxian Civilizations, the Cargo trilogy, Gordian Moon and the CLIo terminal games." path="/games/" crumbs={[{ name: 'Games', href: '/games/' }]} nav="games">
+  <section class="section" style="padding-top: 40px">
+    <div class="wrap">
+      <div class="stack" style="gap: 16px; margin-bottom: 40px; max-width: 720px">
+        <h1 style="font-size: clamp(38px, 5.5vw, 64px)">Games</h1>
+        <p class="muted">Card games, a tabletop RPG and games that run in a terminal. They are free, most are open source, and all of them are set in the same universe.</p>
+      </div>
+      <div class="grid">
+        <GameCard game={games[0]} wide />
+        {games.slice(1).map((g) => <GameCard game={g} />)}
+      </div>
+    </div>
+  </section>
+  <section class="section section--alt" style="border-bottom: 0">
+    <div class="wrap">
+      <div class="section-head"><div class="stack"><span class="mono eyebrow">Tools</span><h2>Utilities and sources</h2></div></div>
+      <ul class="linklist">{tools.map((t) => <li><a href={t.href}>{t.label}<span>{t.note}</span></a></li>)}</ul>
+    </div>
+  </section>
+</Base>

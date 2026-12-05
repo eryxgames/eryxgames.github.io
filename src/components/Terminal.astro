@@ -1,0 +1,11 @@
+---
+// The retro terminal from the original site (boot sequence, prompt and easter eggs).
+// Its text and commands are edited at the top of public/js/terminal.js.
+import '../styles/legacy-content.css';
+---
+<div class="term-slot"><div id="eryx-terminal-mount"></div></div>
+<script is:inline src="/js/terminal.js" defer></script>
+<style>
+  .term-slot { width: 100%; max-width: 420px; min-height: 320px; }
+  @media (max-width: 900px) { .term-slot { display: none; } }
+</style>

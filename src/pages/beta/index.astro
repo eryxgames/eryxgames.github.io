@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+const endpoint = site.betaFormEndpoint;
+const steps = [
+  { t: 'Join the Discord', d: 'The beta runs on the Eryx Games Discord. Say which platforms you play on and you get the Beta Tester role.' },
+  { t: 'Get your build', d: 'iOS testers get a TestFlight invite. The beta build is also published on itch.io.' },
+  { t: 'Play and report', d: 'Share bugs and balance feedback in the beta channels. Early feedback shapes the game.' },
+];
+---
+<Base title="Join the Eryxian TCG beta" description="Join the beta of Eryxian TCG, a free deckbuilding card game of cosmic horror. The beta opens 12 to 17 December on iOS TestFlight and itch.io." path="/beta/" image="/media/posts/2/eryxgame-illustration01.webp" crumbs={[{ name: 'Games', href: '/games/' }, { name: 'Eryxian TCG', href: '/games/eryxian-tcg/' }, { name: 'Beta', href: '/beta/' }]} nav="games">
+  <section class="section" style="padding-top: 40px">
+    <div class="wrap beta">
+      <div class="beta__text stack">
+        <span class="mono" style="color: var(--ok)">Beta opens 12–17 December</span>
+        <h1>Play first. Shape the game.</h1>
+        <p style="font-size: 19px; color: #c9ced8">Eryxian TCG is entering beta on iOS through TestFlight and on itch.io. Testers get the builds first and a direct line to the developer.</p>
+        <ol class="steps">
+          {steps.map((s, i) => (
+            <li><span class="mono eyebrow">0{i + 1}</span><div><h3 style="font-size: 20px">{s.t}</h3><p class="muted" style="margin-top: 6px">{s.d}</p></div></li>
+          ))}
+        </ol>
+      </div>
+      <div class="beta__panel stack">
+        {endpoint ? (
+          <form class="stack" style="gap: 18px" method="post" action={endpoint}>
+            <h2 style="font-size: 26px">Request beta access</h2>
+            <label>Email<input type="email" name="email" autocomplete="email" required /></label>
+            <label>Discord name (optional)<input type="text" name="discord" /></label>
+            <fieldset>
+              <legend>Where will you play?</legend>
+              <label class="chk"><input type="checkbox" name="platform" value="ios" />iOS</label>
+              <label class="chk"><input type="checkbox" name="platform" value="android" />Android</label>
+              <label class="chk"><input type="checkbox" name="platform" value="windows" />Windows</label>
+            </fieldset>
+            <label class="chk"><input type="checkbox" name="consent" value="yes" required /><span>I agree to be contacted about the beta. See the <a href="/privacy/">privacy page</a>.</span></label>
+            <button class="btn btn--primary" type="submit">Request beta access</button>
+          </form>
+        ) : (
+          <>
+            <h2 style="font-size: 26px">Sign up on Discord</h2>
+            <p class="muted">Beta access is handed out on the Eryx Games Discord. Join, pick your platforms, and you are on the list.</p>
+            <a class="btn btn--primary" href={site.links.discord}>Join the Discord</a>
+            <a class="btn btn--ghost" href={site.links.telegram}>Get announcements on Telegram</a>
+            <a class="btn btn--ghost" href={site.links.itch}>Follow on itch.io</a>
+          </>
+        )}
+      </div>
+    </div>
+  </section>
+  <section class="section section--alt" style="border-bottom: 0">
+    <div class="wrap">
+      <ul class="linklist">
+        <li><a href="/games/eryxian-tcg/">About Eryxian TCG<span>Factions, modes and platforms</span></a></li>
+        <li><a href="/gameplay-and-rules.html">Gameplay and rules<span>Learn the game before the beta opens</span></a></li>
+        <li><a href="/coldex-eryxian-legacy-tcg-showcase-of-selected-cards-design-notes-and-lore.html">Card Codex<span>Selected cards with design notes and lore</span></a></li>
+      </ul>
+    </div>
+  </section>
+</Base>
+<style>
+  .beta { display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start; }
+  .beta__text { flex: 1 1 440px; gap: 24px; }
+  .beta h1 { font-size: clamp(38px, 5.5vw, 64px); }
+  .steps { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 22px; }
+  .steps li { display: flex; gap: 18px; }
+  .steps .mono { font-size: 14px; padding-top: 3px; }
+  .beta__panel { flex: 1 1 380px; gap: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 36px; }
+  label { font-size: 14px; font-weight: 500; color: #c9ced8; display: flex; flex-direction: column; gap: 8px; }
+  input[type='text'], input[type='email'] { background: var(--bg); border: 1px solid var(--line-2); border-radius: 4px; color: var(--heading); font: inherit; font-size: 16px; padding: 12px 14px; min-height: 48px; width: 100%; }
+  fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 28px; }
+  legend { font-size: 14px; font-weight: 500; color: #c9ced8; padding: 0; margin-bottom: 4px; }
+  .chk { flex-direction: row; align-items: center; gap: 10px; min-height: 44px; }
+  .chk input { width: 20px; height: 20px; flex: none; accent-color: var(--accent); }
+  .chk a { text-decoration: underline; }
+  @media (max-width: 640px) { .beta__panel { padding: 24px; } }
+</style>

@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found" description="This page does not exist." path="/404.html" noindex>
+  <section class="section">
+    <div class="wrap narrow stack" style="gap: 20px; align-items: flex-start">
+      <span class="mono eyebrow">Error 404</span>
+      <h1 style="font-size: clamp(38px, 5.5vw, 64px)">Signal lost</h1>
+      <p class="muted">Nothing was found at this address. It may have moved in the rebuild of the site.</p>
+      <div class="btn-row"><a class="btn btn--primary" href="/">Go home</a><a class="btn btn--ghost" href="/games/">Games</a><a class="btn btn--ghost" href="/universe/">Universe</a></div>
+    </div>
+  </section>
+</Base>

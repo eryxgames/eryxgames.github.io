@@ -1,0 +1,107 @@
+---
+import '../styles/global.css';
+import { site, announcement } from '../data/site';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Consent from '../components/Consent.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  path: string; // canonical path, e.g. "/news.html" or "/games/"
+  image?: string;
+  type?: 'website' | 'article';
+  jsonLd?: object | object[];
+  crumbs?: { name: string; href: string }[];
+  noindex?: boolean;
+  nav?: string;
+}
+const { title, description = site.description, path, image = site.socialImage, type = 'website', jsonLd, crumbs, noindex, nav } = Astro.props;
+const fullTitle = title ? `${title} - ${site.name}` : `${site.name}: ${site.tagline}`;
+const canonical = new URL(path, site.url).href;
+const abs = (p: string) => new URL(p, site.url).href;
+const ld: object[] = jsonLd ? (Array.isArray(jsonLd) ? [...jsonLd] : [jsonLd]) : [];
+if (crumbs?.length) {
+  ld.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ name: 'Home', href: '/' }, ...crumbs].map((c, i) => ({
+      '@type': 'ListItem', position: i + 1, name: c.name, item: abs(c.href),
+    })),
+  });
+}
+---
+<!doctype html>
+<html lang="en" data-skin={site.skin}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Eryxian devlog" />
+    <link rel="alternate" type="application/json" href="/feed.json" title="Eryxian devlog (JSON)" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title ?? fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content={type} />
+    <meta property="og:image" content={abs(image)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@eryxians" />
+    <meta name="theme-color" content="#07090f" />
+    {ld.map((x) => <script type="application/ld+json" set:html={JSON.stringify(x)} />)}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    {announcement.enabled && (
+      <div class="announce" id="announce" data-id={announcement.id} hidden>
+        <div class="wrap announce__in">
+          <p><span>{announcement.text}</span> <a href={announcement.href}>{announcement.cta}</a></p>
+          <button type="button" id="announce-close" aria-label="Close announcement">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13" /></svg>
+          </button>
+        </div>
+      </div>
+    )}
+    <Header current={nav} />
+    <main id="main">
+      {crumbs?.length && (
+        <nav class="wrap crumbs mono" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          {crumbs.map((c, i) => (
+            <>
+              {' / '}
+              {i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.href}>{c.name}</a>}
+            </>
+          ))}
+        </nav>
+      )}
+      <slot />
+    </main>
+    <Footer />
+    <Consent />
+    <script is:inline>
+      (function () {
+        var bar = document.getElementById('announce');
+        if (!bar) return;
+        var key = 'eryx-announce-' + bar.dataset.id;
+        try { if (localStorage.getItem(key)) return; } catch (e) {}
+        bar.hidden = false;
+        document.getElementById('announce-close').addEventListener('click', function () {
+          bar.hidden = true;
+          try { localStorage.setItem(key, '1'); } catch (e) {}
+        });
+      })();
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  .announce { background: var(--accent); color: var(--on-accent); font-size: 15px; font-weight: 500; }
+  .announce__in { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 44px; padding-top: 6px; padding-bottom: 6px; }
+  .announce a { color: var(--on-accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .announce button { background: none; border: 0; color: var(--on-accent); width: 44px; height: 44px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex: none; }
+</style>
