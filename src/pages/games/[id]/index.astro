@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import Terminal from '../../../components/Terminal.astro';
+import Slideshow from '../../../components/Slideshow.astro';
 import { site } from '../../../data/site';
 import { games, statusColor, type Game } from '../../../data/games';
 
@@ -31,7 +32,7 @@ if (game.id === 'eryxian-ttrpg') (jsonLd as any)['@type'] = 'Game';
         {game.platforms && <div class="mono tags">{game.platforms.map((p) => <span>{p}</span>)}</div>}
       </div>
       {game.image
-        ? <img class="game-hero__img" src={game.image.src} srcset={`${game.image.src.replace('.webp', '-800.webp')} 800w, ${game.image.src} 1600w`} sizes="(max-width: 900px) 100vw, 560px" width="1600" height="960" alt={game.image.alt} fetchpriority="high" />
+        ? <div class="game-hero__img"><Slideshow images={[game.image, ...(game.slides ?? [])]} sizes="(max-width: 900px) 100vw, 560px" eager /></div>
         : game.terminal
           ? <div class="game-hero__side"><pre class="ascii" aria-hidden="true" style={`color: ${game.asciiColor}`}>{game.ascii}</pre><Terminal /></div>
           : null}
@@ -85,7 +86,7 @@ if (game.id === 'eryxian-ttrpg') (jsonLd as any)['@type'] = 'Game';
   .game-hero h1 { font-size: clamp(42px, 6vw, 76px); line-height: 1; }
   .lead { font-size: 19px; color: #c9ced8; max-width: 520px; }
   .badge { border: 1px solid currentColor; border-radius: 3px; padding: 8px 12px; }
-  .game-hero__img { flex: 1 1 480px; min-width: 0; width: 100%; height: 380px; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); }
+  .game-hero__img { flex: 1 1 480px; min-width: 0; width: 100%; height: 380px; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--line); }
   .game-hero__side { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px; align-items: center; overflow: hidden; }
   @media (max-width: 640px) { .game-hero { padding-bottom: 40px; gap: 28px; } .game-hero__img { height: 220px; } .game-hero__side .ascii { font-size: 11px; } }
 </style>

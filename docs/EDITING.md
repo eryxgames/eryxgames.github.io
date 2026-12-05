@@ -59,7 +59,7 @@ Never rename a file of a published article. Its address would change and links f
 | What | Where |
 | --- | --- |
 | Announcement bar, links, active skin, analytics ID | `src/data/site.ts` |
-| Games: text, status, links | `src/data/games.ts` |
+| Games: text, status, links, slideshow pictures (`slides`, up to two extra) | `src/data/games.ts` |
 | Menu | `src/components/Header.astro` |
 | Footer | `src/components/Footer.astro` |
 | Colours and skins | `src/styles/global.css` |

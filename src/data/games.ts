@@ -12,6 +12,8 @@ export interface Game {
   body: string[];
   features?: { label: string; title: string; text: string }[];
   image?: { src: string; alt: string };
+  // Up to two more pictures. With these, the spotlight card and the game page show a slow slideshow.
+  slides?: { src: string; alt: string }[];
   ascii?: string;
   asciiColor?: string;
   terminal?: boolean;
@@ -49,6 +51,10 @@ export const games: Game[] = [
       { label: 'Tabletop', title: 'Print and play', text: 'A free edition to print, with a rulebook for making your own cards.' },
     ],
     image: { src: '/media/posts/2/eryxgame-illustration01.webp', alt: 'Three Eryxian TCG cards showing drones and a war machine' },
+    slides: [
+      { src: '/media/posts/6/eryxian_game_beta.webp', alt: 'A giant gastropoid behind the Eryxian logo' },
+      { src: '/media/posts/1/eryxian-titlepageeryxalpha2b.webp', alt: 'Eryxian TCG title artwork' },
+    ],
     platforms: ['iOS', 'Android', 'Windows', 'Print and play'],
     genre: 'Deckbuilding card game',
     links: [
