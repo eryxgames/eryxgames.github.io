@@ -44,4 +44,13 @@ import Base from '../../layouts/Base.astro';
   #search .pagefind-ui__result-excerpt { color: var(--muted); }
   #search mark { background: rgba(240, 100, 47, 0.28); color: var(--heading); border-radius: 2px; padding: 0 2px; }
   #search .pagefind-ui__search-input { color: var(--heading); }
+  #search .pagefind-ui__form { position: relative; }
+  #search .pagefind-ui__search-clear {
+    position: absolute; top: calc(32px * var(--pagefind-ui-scale)); right: 10px; transform: translateY(-50%); height: auto; margin: 0;
+    font: inherit; font-size: 13px; font-weight: 500; line-height: 1; color: var(--muted);
+    background: transparent; border: 1px solid var(--line-2); border-radius: 999px; padding: 7px 14px; cursor: pointer;
+  }
+  #search .pagefind-ui__search-clear:hover { color: var(--heading); border-color: var(--accent-2); }
+  #search .pagefind-ui__button { font: inherit; font-weight: 500; color: var(--text); background: transparent; border: 1px solid var(--line-2); border-radius: 4px; cursor: pointer; }
+  #search .pagefind-ui__button:hover { border-color: var(--accent-2); }
 </style>
