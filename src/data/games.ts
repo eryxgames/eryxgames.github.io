@@ -43,16 +43,16 @@ export const games: Game[] = [
     statusLabel: 'Beta · 12–17 December',
     tagline: 'A strategic deckbuilding card game of cosmic horror.',
     summary:
-      'A strategic deckbuilding card game of cosmic horror. Build a deck for your faction and play solo, arena and adventure modes, on phone, tablet, desktop or as a free print and play edition.',
+      'A strategic deckbuilding card game of cosmic horror. Build a deck for your faction and play solo, arena and adventure modes, on phone, tablet and desktop. Print and play drafts let you try it at the table.',
     body: [
       'Eryxian TCG is a free-to-play deckbuilding card game set on Eryxia, where frail scientist-scavengers, hardened military outposts and the heirs of an ancient race fight over what the planet has left behind.',
-      'The beta brings the game to iOS through TestFlight and to itch.io. A print and play edition lets you play at the table and design your own cards with the rules and lore book.',
+      'The beta brings the game to iOS through TestFlight and to itch.io. Print and play edition drafts are available to try at the table and to design your own cards. Their final form and rules will follow the final version of Eryxian TCG.',
     ],
     features: [
       { label: 'Factions', title: 'Humans, Eryxians, The Collective', text: 'Each faction has its own base deck. Hero cards have their own section in the Codex.' },
       { label: 'Modes', title: 'Solo, Solo Arena, Adventure', text: 'Solo scenarios for testing different combat situations.' },
       { label: 'Codex', title: 'Browse the cards', text: 'A card browser with design notes and lore for each card.' },
-      { label: 'Tabletop', title: 'Print and play', text: 'A free edition to print, with a rulebook for making your own cards.' },
+      { label: 'Tabletop', title: 'Print and play drafts', text: 'Free drafts to print and try. The finished edition will follow the final version of the game.' },
     ],
     image: { src: '/media/posts/2/eryxgame-illustration01.webp', alt: 'Three Eryxian TCG cards showing drones and a war machine' },
     slides: [
@@ -64,7 +64,7 @@ export const games: Game[] = [
     //   { id: 'YOUTUBE_ID', title: 'Eryxian TCG gameplay', poster: '/media/games/eryxian-tcg/battle.webp' },
     screenshots: [],
     videos: [],
-    platforms: ['iOS', 'Android', 'Windows', 'Print and play'],
+    platforms: ['iOS', 'Android', 'Windows', 'Print and play (drafts)'],
     genre: 'Deckbuilding card game',
     links: [
       { label: 'Join the beta', href: '/beta/', primary: true },
@@ -74,7 +74,7 @@ export const games: Game[] = [
     related: [
       { label: 'Gameplay and rules', href: '/gameplay-and-rules.html', note: 'How a game plays, card anatomy, deckbuilding' },
       { label: 'Card Codex', href: '/coldex-eryxian-legacy-tcg-showcase-of-selected-cards-design-notes-and-lore.html', note: 'Selected cards by faction, with design notes and lore' },
-      { label: 'Downloads', href: '/download-the-latest-versions.html', note: 'Android, Windows and print and play files' },
+      { label: 'Downloads', href: '/download-the-latest-versions.html', note: 'Android, Windows and print and play draft files' },
       { label: 'Design the game world', href: '/eryx-design-the-game-world.html', note: 'Worldbuilding and making your own cards' },
       { label: 'Public beta announcement', href: '/public-beta-of-eryx-tcg-new-factions-and-strategies.html', note: 'New factions and strategies' },
       { label: 'Pre-alpha announcement', href: '/eryx-tcg-alpha.html', note: 'Where it started' },
@@ -118,13 +118,13 @@ export const games: Game[] = [
     statusLabel: 'In development',
     tagline: 'A strategic card game and the second instalment of the Eryxian trilogy.',
     summary:
-      'A strategic card game and the second instalment of the Eryxian trilogy. A print and play edition is on itch.io.',
+      'A strategic card game and the second instalment of the Eryxian trilogy. Print and play edition drafts are on itch.io.',
     body: [
       'Eryxian Civilizations is a strategic card game in development as a companion to Eryxian TCG and the second instalment in the Eryxian trilogy.',
-      'It is available as a print and play edition while development continues.',
+      'Print and play edition drafts are available while development continues. The edition is not finished, and its final form and rules will follow the final version of Eryxian TCG.',
     ],
     image: { src: '/media/posts/8/intro-illus03.webp', alt: 'Eryxian Civilizations artwork' },
-    platforms: ['Print and play'],
+    platforms: ['Print and play (drafts)'],
     genre: 'Strategic card game',
     links: [
       { label: 'itch.io', href: 'https://eryxgames.itch.io/eryxian-civilizations', primary: true },
