@@ -65,7 +65,7 @@ A picture from your computer:
 npm run add-gallery -- "C:\path\picture.png" --title "Labyrinth gate" --topics labyrinths --type concept --note "Concept, first pass"
 ```
 
-This converts the picture, saves it in `public/media/gallery/` and adds the entry. Types are `concept`, `sketch`, `blueprint`, `render` and `screenshot`. Several topics are separated by commas. Then commit and push as usual.
+This converts the picture, saves it in `public/media/gallery/` and adds the entry. Types are `concept`, `sketch`, `blueprint`, `render` (AI-augmented renders), `render3d` (renders of 3D models) and `screenshot`. To move a picture to another type, change its `type` word in `src/data/gallery.ts`. Several topics are separated by commas. Then commit and push as usual.
 
 A picture hosted elsewhere, a video or a 3D model: copy an existing line in `galleryItems` and change it. Use `video: 'https://.../clip.mp4'`, `youtube: 'VIDEO_ID'` or `model: 'SKETCHFAB_ID'`, with `src` as the poster picture. Add `shape: 'portrait'` for a tall picture whose size is not given.
 

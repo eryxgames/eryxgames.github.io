@@ -2,7 +2,8 @@
 // The hub is /development-and-worldbuilding-gallery.html and every topic with at least one entry
 // gets its own page at /gallery/<topic>/. How to add pictures: docs/EDITING.md ("Gallery").
 
-export type GalleryType = 'concept' | 'sketch' | 'blueprint' | 'render' | 'screenshot' | 'model' | 'video';
+// 'render' is for AI-augmented renders, 'render3d' for renders of 3D models.
+export type GalleryType = 'concept' | 'sketch' | 'blueprint' | 'render' | 'render3d' | 'screenshot' | 'model' | 'video';
 
 export interface GalleryItem {
   id: string; // unique, lower case with dashes
@@ -22,10 +23,10 @@ export interface GalleryItem {
 }
 
 export const galleryTypes: Record<GalleryType, string> = {
-  concept: 'Concept art', sketch: 'Sketches', blueprint: 'Blueprints', render: 'Renders', screenshot: 'Screenshots', model: '3D models', video: 'Videos',
+  concept: 'Concept art', sketch: 'Sketches', blueprint: 'Blueprints', render: 'Renders', render3d: '3D renders', screenshot: 'Screenshots', model: '3D models', video: 'Videos',
 };
 export const typeLabel: Record<GalleryType, string> = {
-  concept: 'Concept', sketch: 'Sketch', blueprint: 'Blueprint', render: 'Render', screenshot: 'Screenshot', model: '3D model', video: 'Video',
+  concept: 'Concept', sketch: 'Sketch', blueprint: 'Blueprint', render: 'Render', render3d: '3D render', screenshot: 'Screenshot', model: '3D model', video: 'Video',
 };
 
 export interface GalleryTopic {
@@ -104,7 +105,7 @@ export const galleryItems: GalleryItem[] = [
   { id: 'colony-support-ship-section', title: 'Colony Support Ship', note: 'Blueprint, section view', type: 'blueprint', topics: ['ships-and-vehicles', 'civilizations', 'tcg'], src: 'https://res.cloudinary.com/dnfbskuf4/image/upload/v1773942545/colonyship-close_udyp0x.jpg', shape: 'portrait' },
   { id: 'colony-outpost-site-render', title: 'Colony Outpost Site', note: 'Render, final lighting pass', type: 'render', topics: ['civilizations', 'tcg'], src: 'https://res.cloudinary.com/dnfbskuf4/image/upload/v1773942550/colonyship-viz_vrumua.jpg' },
   { id: 'transporter-blueprint', title: 'Transporter', note: 'Blueprint, Eryxian Legacy TCG', type: 'blueprint', topics: ['ships-and-vehicles', 'cargo', 'tcg'], src: 'https://res.cloudinary.com/dnfbskuf4/image/upload/v1773942077/cargo-transporter_ujqg3q.jpg' },
-  { id: 'transporter-cross-section', title: 'Transporter', note: 'Blueprint, cross-section view', type: 'blueprint', topics: ['ships-and-vehicles', 'cargo', 'tcg'], src: 'https://res.cloudinary.com/dnfbskuf4/image/upload/v1773942083/cargo-transporter-render_go3b6s.jpg', shape: 'portrait' },
+  { id: 'transporter-render', title: 'Transporter', note: 'Render', type: 'render', topics: ['ships-and-vehicles', 'cargo', 'tcg'], src: 'https://res.cloudinary.com/dnfbskuf4/image/upload/v1773942083/cargo-transporter-render_go3b6s.jpg', shape: 'portrait' },
   { id: 'neurodroid-pod-armor-blueprint', title: 'Neurodroid Pod Armor', note: 'Blueprint, Eryxian Legacy TCG', type: 'blueprint', topics: ['characters', 'tcg'], src: 'https://res.cloudinary.com/dnfbskuf4/image/upload/v1773942216/col-cyborg-sketch_l4ukjd.jpg' },
   { id: 'neurodroid-pod-armor-cross-section', title: 'Neurodroid Pod Armor', note: 'Blueprint, cross-section view', type: 'blueprint', topics: ['characters', 'tcg'], src: 'https://res.cloudinary.com/dnfbskuf4/image/upload/v1773942211/colcyborg-sketchcard_elozlw.png', shape: 'portrait' },
   { id: 'orbital-research-hub-blueprint', title: 'Orbital Research Hub', note: 'Blueprint, Eryxian Legacy TCG', type: 'blueprint', topics: ['ships-and-vehicles', 'civilizations', 'tcg'], src: 'https://res.cloudinary.com/dnfbskuf4/image/upload/v1773947384/research-observatory-bpb_gjhszf.jpg' },
@@ -113,12 +114,12 @@ export const galleryItems: GalleryItem[] = [
   { id: 'tam-surface-cargo-crawler-cross-section', title: 'TAM Surface Cargo Crawler', note: 'Blueprint, cross-section view', type: 'blueprint', topics: ['ships-and-vehicles', 'cargo', 'tcg'], src: 'https://res.cloudinary.com/dnfbskuf4/image/upload/v1773942070/cargo-surface-mover_i9n92l.jpg', shape: 'portrait' },
   { id: 'typhoon-interceptor-concept', title: 'Typhoon Interceptor', note: 'Concept', type: 'concept', topics: ['ships-and-vehicles'], src: 'https://res.cloudinary.com/dnfbskuf4/image/upload/v1773942434/racer-typhoon-01_oehfbf.jpg' },
   { id: 'typhoon-interceptor-render', title: 'Typhoon Interceptor', note: 'Render', type: 'render', topics: ['ships-and-vehicles'], src: 'https://res.cloudinary.com/dnfbskuf4/image/upload/v1773942429/racertyphoon-viz_fgzz9c.jpg' },
-  { id: 'modular-cargo-hauler-concept', title: 'Modular Cargo Hauler', note: 'Concept', type: 'concept', topics: ['ships-and-vehicles', 'cargo'], src: 'https://res.cloudinary.com/dnfbskuf4/image/upload/v1773942655/cargomodule-bp_yratr0.jpg' },
+  { id: 'modular-cargo-hauler-blueprint', title: 'Modular Cargo Hauler', note: 'Blueprint', type: 'blueprint', topics: ['ships-and-vehicles', 'cargo'], src: 'https://res.cloudinary.com/dnfbskuf4/image/upload/v1773942655/cargomodule-bp_yratr0.jpg' },
   { id: 'modular-cargo-hauler-render', title: 'Modular Cargo Hauler', note: 'Render', type: 'render', topics: ['ships-and-vehicles', 'cargo'], src: 'https://res.cloudinary.com/dnfbskuf4/image/upload/v1773942649/cargomodule-viz_r0xjnw.jpg' },
   { id: 'cargo-lander-trailer-sketch', title: 'Cargo Lander / Trailer', note: 'Sketch, initial concept', type: 'sketch', topics: ['ships-and-vehicles', 'cargo'], src: 'https://res.cloudinary.com/dnfbskuf4/image/upload/v1773943035/trailership_rakzic.jpg', shape: 'portrait' },
-  { id: 'cargo-lander-trailer-render', title: 'Cargo Lander / Trailer', note: 'Render, final version', type: 'render', topics: ['ships-and-vehicles', 'cargo'], src: 'https://res.cloudinary.com/dnfbskuf4/image/upload/v1773943029/trailership-bp_btu75j.jpg', shape: 'portrait' },
+  { id: 'cargo-lander-trailer-blueprint', title: 'Cargo Lander / Trailer', note: 'Blueprint, final version', type: 'blueprint', topics: ['ships-and-vehicles', 'cargo'], src: 'https://res.cloudinary.com/dnfbskuf4/image/upload/v1773943029/trailership-bp_btu75j.jpg', shape: 'portrait' },
   { id: 'asteroid-mining-refinery-sketch', title: 'Asteroid Mining Refinery', note: 'Sketch, initial concept', type: 'sketch', topics: ['ships-and-vehicles', 'cargo'], src: 'https://res.cloudinary.com/dnfbskuf4/image/upload/v1773946799/mining-refinery_hjopmf.jpg', shape: 'portrait' },
-  { id: 'asteroid-mining-refinery-render', title: 'Asteroid Mining Refinery', note: 'Render, final version', type: 'render', topics: ['ships-and-vehicles', 'cargo'], src: 'https://res.cloudinary.com/dnfbskuf4/image/upload/v1773946805/mining-refinerz-bp_fiqx8b.jpg', shape: 'portrait' },
+  { id: 'asteroid-mining-refinery-blueprint', title: 'Asteroid Mining Refinery', note: 'Blueprint, final version', type: 'blueprint', topics: ['ships-and-vehicles', 'cargo'], src: 'https://res.cloudinary.com/dnfbskuf4/image/upload/v1773946805/mining-refinerz-bp_fiqx8b.jpg', shape: 'portrait' },
   { id: 'cybercommander-sketch', title: 'Cybercommander', note: 'Sketch, initial concept and details', type: 'sketch', topics: ['characters', 'the-collective'], src: 'https://res.cloudinary.com/dnfbskuf4/image/upload/v1773950716/plasmalauncher-collective_rfuu63.png' },
   { id: 'cyberscorpion-render', title: 'Cyberscorpion', note: 'Render, working version', type: 'render', topics: ['characters', 'the-collective'], src: 'https://res.cloudinary.com/dnfbskuf4/image/upload/v1773950710/cyberscorpion-collective_q0vph5.png' },
   { id: 'cyberscorpion-video', title: 'Cyberscorpion', note: 'Video, character development and design process', type: 'video', topics: ['characters', 'the-collective'], src: 'https://res.cloudinary.com/dnfbskuf4/video/upload/v1773950062/cyberscorpion_intnaf.jpg', video: 'https://res.cloudinary.com/dnfbskuf4/video/upload/v1773950062/cyberscorpion_intnaf.mp4' },

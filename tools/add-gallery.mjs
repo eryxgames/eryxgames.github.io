@@ -7,7 +7,7 @@
 //
 // Writes public/media/gallery/<name>.webp (at most 1600 px wide) and <name>-800.webp,
 // and adds the entry to src/data/gallery.ts. Topics are the ids listed in galleryTopics there.
-// Types: concept, sketch, blueprint, render, screenshot. --tags works the same as --topics.
+// Types: concept, sketch, blueprint, render (AI-augmented), render3d (from a 3D model), screenshot. --tags works the same as --topics.
 import sharp from 'sharp';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -19,8 +19,8 @@ for (let i = file ? 1 : 0; i < args.length; i += 2) opt[args[i].replace(/^--/, '
 const topics = (opt.topics ?? opt.tags ?? '').split(',').map((t) => t.trim()).filter(Boolean);
 const type = opt.type ?? 'concept';
 const fail = (msg) => { console.error(msg); process.exit(1); };
-if (!file || !opt.title || topics.length === 0) fail('Usage: npm run add-gallery -- <image file> --title "Title" --topics topic1,topic2 [--type concept|sketch|blueprint|render|screenshot] [--note "..."] [--alt "..."]');
-if (!['concept', 'sketch', 'blueprint', 'render', 'screenshot'].includes(type)) fail(`Unknown type "${type}". Use concept, sketch, blueprint, render or screenshot.`);
+if (!file || !opt.title || topics.length === 0) fail('Usage: npm run add-gallery -- <image file> --title "Title" --topics topic1,topic2 [--type concept|sketch|blueprint|render|render3d|screenshot] [--note "..."] [--alt "..."]');
+if (!['concept', 'sketch', 'blueprint', 'render', 'render3d', 'screenshot'].includes(type)) fail(`Unknown type "${type}". Use concept, sketch, blueprint, render, render3d or screenshot.`);
 
 const dataFile = path.join('src', 'data', 'gallery.ts');
 const marker = '  // add-gallery puts new entries above this line';

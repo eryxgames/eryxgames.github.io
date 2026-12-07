@@ -1,0 +1,62 @@
+---
+// Text logos drawn as a picture. Box-drawing characters are drawn as lines on a fixed grid,
+// so the logo looks the same on every device. (Android's built-in monospace font has no
+// box-drawing characters and borrows them from a font with other widths, which broke the frames.)
+// Letters are placed one per cell, so their width in the visitor's font does not matter.
+interface Props { text: string; color?: string; scale?: number }
+const { text, color = 'currentColor', scale = 1 } = Astro.props;
+const W = 10, H = 20, D = 1.7; // cell size and the gap of double lines
+const rows = text.split('\n').map((r) => [...r]);
+const cols = Math.max(...rows.map((r) => r.length));
+// arms: up, down, left, right; 1 = light, 2 = heavy
+const arms: Record<string, [number, number, number, number]> = {
+  '─': [0, 0, 1, 1], '│': [1, 1, 0, 0], '┌': [0, 1, 0, 1], '┐': [0, 1, 1, 0], '└': [1, 0, 0, 1], '┘': [1, 0, 1, 0],
+  '├': [1, 1, 0, 1], '┤': [1, 1, 1, 0], '┬': [0, 1, 1, 1], '┴': [1, 0, 1, 1], '┼': [1, 1, 1, 1],
+  '╭': [0, 1, 0, 1], '╮': [0, 1, 1, 0], '╰': [1, 0, 0, 1], '╯': [1, 0, 1, 0], '╴': [0, 0, 1, 0], '╵': [1, 0, 0, 0], '╶': [0, 0, 0, 1], '╷': [0, 1, 0, 0],
+  '━': [0, 0, 2, 2], '┃': [2, 2, 0, 0], '┏': [0, 2, 0, 2], '┓': [0, 2, 2, 0], '┗': [2, 0, 0, 2], '┛': [2, 0, 2, 0],
+  '┣': [2, 2, 0, 2], '┫': [2, 2, 2, 0], '┳': [0, 2, 2, 2], '┻': [2, 0, 2, 2], '╋': [2, 2, 2, 2],
+  '╸': [0, 0, 2, 0], '╹': [2, 0, 0, 0], '╺': [0, 0, 0, 2], '╻': [0, 2, 0, 0],
+};
+const round = new Set(['╭', '╮', '╰', '╯']);
+const dbl: Record<string, [number, number]> = { '╔': [1, 1], '╗': [-1, 1], '╚': [1, -1], '╝': [-1, -1] }; // horizontal and vertical direction
+const shade: Record<string, number> = { '█': 1, '▓': 0.75, '▒': 0.5, '░': 0.28 };
+const sw = (w: number) => (w === 2 ? 3 : 1.3);
+const out: string[] = [];
+const line = (x1: number, y1: number, x2: number, y2: number, w: number) => out.push(`<path d="M${x1} ${y1}L${x2} ${y2}" stroke-width="${w}"/>`);
+rows.forEach((row, r) => row.forEach((ch, c) => {
+  const x = c * W, y = r * H, cx = x + W / 2, cy = y + H / 2;
+  if (ch === ' ') return;
+  if (arms[ch]) {
+    const [u, d, l, rt] = arms[ch];
+    if (round.has(ch)) {
+      const ex = l ? x : x + W, ey = u ? y : y + H;
+      out.push(`<path d="M${ex} ${cy}Q${cx} ${cy} ${cx} ${ey}" stroke-width="${sw(1)}"/>`);
+      return;
+    }
+    const pad = Math.max(u, d, l, rt) === 2 ? 1.5 : 0.65; // so that arms meet in a square corner
+    if (u) line(cx, y, cx, cy + (l || rt ? pad : 0), sw(u));
+    if (d) line(cx, cy - (l || rt ? pad : 0), cx, y + H, sw(d));
+    if (l) line(x, cy, cx + (u || d ? pad : 0), cy, sw(l));
+    if (rt) line(cx - (u || d ? pad : 0), cy, x + W, cy, sw(rt));
+  } else if (ch === '═') {
+    line(x, cy - D, x + W, cy - D, 1.3); line(x, cy + D, x + W, cy + D, 1.3);
+  } else if (ch === '║') {
+    line(cx - D, y, cx - D, y + H, 1.3); line(cx + D, y, cx + D, y + H, 1.3);
+  } else if (dbl[ch]) {
+    const [hx, vy] = dbl[ch];
+    const ex = hx > 0 ? x + W : x, ey = vy > 0 ? y + H : y;
+    for (const s of [-1, 1]) out.push(`<path d="M${cx + s * hx * D} ${ey}V${cy + s * vy * D}H${ex}" stroke-width="1.3"/>`);
+  } else if (shade[ch]) {
+    out.push(`<rect x="${x}" y="${y + 2}" width="${W}" height="${H - 4}" fill="currentColor" stroke="none" opacity="${shade[ch]}"/>`);
+  } else {
+    const safe = ch.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    out.push(`<text x="${cx}" y="${y + H * 0.72}">${safe}</text>`);
+  }
+}));
+---
+<svg class="ascii-art" viewBox={`0 0 ${cols * W} ${rows.length * H}`} width={cols * W} height={rows.length * H} style={`color: ${color}; max-width: ${Math.round(cols * 8.4 * scale)}px`} aria-hidden="true" data-pagefind-ignore
+  fill="none" stroke="currentColor" stroke-linecap="butt" set:html={out.join('')} />
+<style is:global>
+  .ascii-art { display: block; width: 100%; height: auto; margin: 0 auto; }
+  .ascii-art text { font-family: ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace; font-size: 14.5px; text-anchor: middle; fill: currentColor; stroke: none; }
+</style>

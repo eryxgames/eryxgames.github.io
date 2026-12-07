@@ -1,4 +1,5 @@
 ---
+import AsciiArt from '../../../components/AsciiArt.astro';
 import Base from '../../../layouts/Base.astro';
 import Terminal from '../../../components/Terminal.astro';
 import Slideshow from '../../../components/Slideshow.astro';
@@ -35,7 +36,7 @@ if (game.id === 'eryxian-ttrpg') (jsonLd as any)['@type'] = 'Game';
       {game.image
         ? <div class="game-hero__img"><Slideshow images={[game.image, ...(game.slides ?? [])]} sizes="(max-width: 900px) 100vw, 560px" eager /></div>
         : game.terminal
-          ? <div class="game-hero__side"><pre class="ascii" data-pagefind-ignore aria-hidden="true" style={`color: ${game.asciiColor}`}>{game.ascii}</pre><Terminal /></div>
+          ? <div class="game-hero__side"><AsciiArt text={game.ascii!} color={game.asciiColor} scale={1.25} /><Terminal /></div>
           : null}
     </div>
   </section>
