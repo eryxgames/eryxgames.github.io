@@ -15,6 +15,7 @@ export interface Page {
   kind: 'post' | 'page';
   section: 'tcg' | 'ttrpg' | 'universe' | 'devlog';
   stream?: 'news' | 'notes'; // devlog tab: news for players, notes for developers
+  archived?: boolean; // old article kept for the record: shown with an Archived label
   parent?: string; // slug of the page this one belongs under (adds it to the breadcrumb)
   entry?: CollectionEntry<'posts'>;
 }
@@ -40,6 +41,7 @@ export async function getPages(): Promise<Page[]> {
     kind: e.data.date ? 'post' : 'page',
     section: e.data.section,
     stream: e.data.stream,
+    archived: e.data.archived,
     entry: e,
   }));
   const taken = new Set(legacyPages.map((p) => p.slug));

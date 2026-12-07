@@ -161,7 +161,8 @@
     "tags": [],
     "kind": "post",
     "section": "tcg",
-    "stream": "news"
+    "stream": "news",
+    "archived": true
   },
   {
     "slug": "eryxian-ttrpg-universe-overview",
@@ -246,7 +247,8 @@
     "tags": [],
     "kind": "post",
     "section": "tcg",
-    "stream": "news"
+    "stream": "news",
+    "archived": true
   },
   {
     "slug": "the-story-of-eryx-a-lovecraftian-fable",

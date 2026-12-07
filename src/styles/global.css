@@ -100,6 +100,8 @@ a.card:hover, .card:has(a.card__link:hover) { border-color: var(--line-2); trans
 .card:hover .card__media img { transform: scale(1.04); }
 .card__body { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
 .card p { font-size: 15px; line-height: 1.55; color: var(--muted); }
+.archived-tag { display: inline-block; margin-left: 10px; padding: 2px 8px; border: 1px solid var(--warn); border-radius: 4px; color: var(--warn); font-size: 10px; letter-spacing: 0.14em; }
+.card--archived .card__media img { filter: grayscale(0.7) brightness(0.8); }
 .card--wide { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; }
 .card--wide .card__media { flex: 1 1 420px; height: auto; min-height: 300px; align-items: stretch; }
 .card--wide .card__body { flex: 1 1 380px; padding: 36px; justify-content: center; gap: 16px; }

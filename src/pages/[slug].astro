@@ -20,6 +20,10 @@ const Content = page.entry ? (await render(page.entry)).Content : null;
 const all = await getPages();
 const parent = page.parent ? all.find((p) => p.slug === page.parent) : undefined;
 const crumbs = [...sectionCrumb[page.section], ...(parent ? [{ name: parent.title, href: pageUrl(parent) }] : []), { name: page.title, href: url }];
+// Archived articles point to the newest article of the same devlog tab.
+const latest = page.archived
+  ? all.filter((p) => p.kind === 'post' && !p.archived && p.stream === page.stream).sort((a, b) => (a.date! < b.date! ? 1 : -1))[0]
+  : undefined;
 const navId = page.section === 'tcg' || page.section === 'ttrpg' ? 'games' : page.section;
 const jsonLd = page.kind === 'post'
   ? {
@@ -33,8 +37,14 @@ const jsonLd = page.kind === 'post'
 <Base title={page.title} description={page.description} path={url} type={page.kind === 'post' ? 'article' : 'website'} image={page.image ?? undefined} jsonLd={jsonLd} crumbs={crumbs} nav={navId}>
   <article>
     <header class="wrap narrow page-head">
-      {page.date && <time class="mono muted" datetime={page.date}>{fmtDate(page.date)}</time>}
+      {page.date && <span class="mono muted"><time datetime={page.date}>{fmtDate(page.date)}</time>{page.archived && <span class="archived-tag">Archived</span>}</span>}
       <h1>{page.title}</h1>
+      {page.archived && (
+        <p class="archived-note" data-pagefind-ignore>
+          This article is from {page.date ? page.date.slice(0, 4) : 'an earlier year'} and describes an earlier version. It is kept for the record.
+          {latest && <> For the current state, read <a href={pageUrl(latest)}>{latest.title}</a>.</>}
+        </p>
+      )}
     </header>
     {page.image && (
       <div class="wrap page-figure">
@@ -56,6 +66,8 @@ const jsonLd = page.kind === 'post'
 <style>
   .page-head { padding-top: 40px; padding-bottom: 32px; display: flex; flex-direction: column; gap: 16px; }
   .page-head h1 { font-size: clamp(34px, 5vw, 56px); }
+  .archived-note { margin: 0; padding: 14px 18px; border: 1px solid var(--line-2); border-left: 3px solid var(--warn); border-radius: var(--radius); background: var(--surface); color: var(--text); font-size: 15px; }
+  .archived-note a { color: var(--accent-2); }
   .page-figure img { width: 100%; display: block; border-radius: var(--radius); border: 1px solid var(--line); }
   .page-body { padding-top: 40px; padding-bottom: 88px; }
   .page-foot { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); }

@@ -91,6 +91,7 @@ Do not change an `id` after the page has been shared, because the address would 
 The devlog (`/devlog/`) has three parts.
 
 - **Posts and tabs.** Every dated article appears under All. Add `stream: news` (for players: releases, betas, events) or `stream: notes` (for developers: how things are made) to the front matter of a Markdown article to put it on the News or Developer notes tab. For carried-over articles the same word is in `src/data/pages.json`.
+- **Archived articles.** An old article that should stay online but no longer describes the current state gets `archived: true` in its front matter (or `"archived": true` in `src/data/pages.json` for carried-over articles). It then shows an Archived label on its card and a note on top that links to the newest article of the same tab. Remove the line to take the label off.
 - **Development progress.** The timeline on the right is the `progress` list in `src/data/progress.ts`: one line per release or milestone with `date`, `project`, `title`, and optionally `text` and `href`. Dated articles are added by themselves. Add `planned: true` for a date that is announced but has not happened yet. The filter chips and the chip that is selected first are `progressFilters` and `progressDefault` in the same file; after the `until` day the timeline opens on All.
 - **Roadmap.** The `roadmap` list in the same file has one row per project. To move a phase forward, change its `status` word to `done`, `active`, `next` or `planned`. A new project is a new row.
 

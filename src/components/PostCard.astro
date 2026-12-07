@@ -3,12 +3,12 @@ import { fmtDate, pageUrl, tagNames, type Page } from '../data/content';
 interface Props { post: Page }
 const { post } = Astro.props;
 ---
-<a class="card" href={pageUrl(post)}>
+<a class:list={['card', { 'card--archived': post.archived }]} href={pageUrl(post)}>
   {post.image && (
     <div class="card__media"><img src={post.image.replace('.webp', '-800.webp')} alt={post.imageAlt ?? ''} loading="lazy" width="800" height="342" /></div>
   )}
   <div class="card__body">
-    <span class="mono muted">{post.date && fmtDate(post.date)}{post.tags[0] && ` · ${tagNames[post.tags[0]] ?? post.tags[0]}`}</span>
+    <span class="mono muted">{post.date && fmtDate(post.date)}{post.tags[0] && ` · ${tagNames[post.tags[0]] ?? post.tags[0]}`}{post.archived && <span class="archived-tag">Archived</span>}</span>
     <h3>{post.title}</h3>
     <p>{post.description}</p>
   </div>

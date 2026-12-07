@@ -18,6 +18,8 @@ const posts = defineCollection({
     section: z.enum(['tcg', 'ttrpg', 'universe', 'devlog']).default('devlog'),
     // Devlog tab: 'news' for players (releases, events), 'notes' for developers (how it is made).
     stream: z.enum(['news', 'notes']).optional(),
+    // true marks an article as archived: it stays online with an Archived label and a note on top.
+    archived: z.boolean().default(false),
   }),
 });
 
