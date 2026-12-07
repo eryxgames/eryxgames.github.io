@@ -1,0 +1,42 @@
+---
+// One page per gallery topic that has pictures, at /gallery/<topic>/.
+import Base from '../../../layouts/Base.astro';
+import Gallery from '../../../components/Gallery.astro';
+import { site } from '../../../data/site';
+import { activeTopics, itemsOf, coverOf, fullOf, itemAlt, galleryHub, type GalleryTopic } from '../../../data/gallery';
+
+export function getStaticPaths() {
+  return activeTopics().map((topic) => ({ params: { topic: topic.id }, props: { topic } }));
+}
+const { topic } = Astro.props as { topic: GalleryTopic };
+const url = `/gallery/${topic.id}/`;
+const items = itemsOf(topic.id);
+const cover = coverOf(topic);
+const others = activeTopics().filter((t) => t.id !== topic.id);
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'ImageGallery', name: `${topic.title} gallery`, description: topic.description, url: site.url + url,
+  isPartOf: { '@type': 'CollectionPage', name: 'Worldbuilding Gallery', url: site.url + galleryHub },
+  image: items.filter((i) => !i.model && !i.video && !i.youtube).map((i) => ({
+    '@type': 'ImageObject', name: i.title, description: itemAlt(i), contentUrl: new URL(fullOf(i), site.url).href, creditText: site.author, creator: { '@type': 'Organization', name: site.author },
+  })),
+};
+---
+<Base title={`${topic.title}: concept art and design gallery`} description={topic.description} path={url} image={fullOf(cover)} imageAlt={itemAlt(cover)} jsonLd={jsonLd} crumbs={[{ name: 'Gallery', href: galleryHub }, { name: topic.title, href: url }]} nav="gallery">
+  <section class="section" style="padding-top: 40px">
+    <div class="wrap">
+      <div class="stack" style="gap: 16px; margin-bottom: 36px; max-width: 760px">
+        <span class="mono eyebrow">Gallery</span>
+        <h1 style="font-size: clamp(36px, 5vw, 60px)">{topic.title}</h1>
+        <p class="muted">{topic.intro}</p>
+        {topic.more && <div class="btn-row">{topic.more.map((l) => <a class="btn btn--ghost btn--small" href={l.href}>{l.label}</a>)}</div>}
+      </div>
+      <Gallery items={items} />
+    </div>
+  </section>
+  <section class="section section--alt" style="border-bottom: 0">
+    <div class="wrap">
+      <div class="section-head"><h2>More galleries</h2><a class="btn btn--ghost btn--small" href={galleryHub}>Whole gallery</a></div>
+      <ul class="linklist">{others.map((t) => <li><a href={`/gallery/${t.id}/`}>{t.title}<span>{itemsOf(t.id).length} items</span></a></li>)}</ul>
+    </div>
+  </section>
+</Base>

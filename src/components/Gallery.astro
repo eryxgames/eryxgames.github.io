@@ -1,0 +1,116 @@
+---
+// Grid of gallery items with type filters and a full view. Pictures open in a dialog;
+// videos and 3D models load only after a click, so nothing is requested from other sites before that.
+import { galleryTypes, typeLabel, thumbOf, fullOf, itemAlt, type GalleryItem, type GalleryType } from '../data/gallery';
+interface Props { items: GalleryItem[] }
+const { items } = Astro.props;
+const types = (Object.keys(galleryTypes) as GalleryType[]).filter((t) => items.some((i) => i.type === t));
+const ratio = (i: GalleryItem) => (i.width && i.height ? `${i.width} / ${i.height}` : i.shape === 'portrait' ? '3 / 4' : '16 / 10');
+---
+<div class="gal" data-gallery>
+  {types.length > 1 && (
+    <div class="gal__filters" role="group" aria-label="Filter by type">
+      <button type="button" class="chip is-on" data-filter="all" aria-pressed="true">All <span>{items.length}</span></button>
+      {types.map((t) => <button type="button" class="chip" data-filter={t} aria-pressed="false">{galleryTypes[t]} <span>{items.filter((i) => i.type === t).length}</span></button>)}
+    </div>
+  )}
+  <div class="gal__grid">
+    {items.map((i) => (
+      <figure class="gal__item" id={i.id} data-type={i.type}>
+        <a class="gal__open" href={i.model ? `https://sketchfab.com/3d-models/${i.model}` : i.youtube ? `https://www.youtube.com/watch?v=${i.youtube}` : i.video ?? fullOf(i)}
+          data-kind={i.model ? 'model' : i.youtube ? 'youtube' : i.video ? 'video' : 'image'} data-ref={i.model ?? i.youtube ?? i.video ?? fullOf(i)}
+          data-caption={i.note ? `${i.title}. ${i.note}` : i.title} style={`aspect-ratio: ${ratio(i)}`}>
+          <img src={thumbOf(i)} alt={itemAlt(i)} loading="lazy" decoding="async" width={i.width} height={i.height} />
+          <span class="gal__type mono">{typeLabel[i.type]}</span>
+          {(i.model || i.video || i.youtube) && <span class="gal__play" aria-hidden="true">{i.model ? '⟳' : '▶'}</span>}
+        </a>
+        <figcaption><strong>{i.title}</strong>{i.note && <span>{i.note}</span>}</figcaption>
+      </figure>
+    ))}
+  </div>
+  <dialog class="gal__view" aria-label="Full view">
+    <button type="button" class="gal__btn gal__close" aria-label="Close">✕</button>
+    <button type="button" class="gal__btn gal__prev" aria-label="Previous">‹</button>
+    <button type="button" class="gal__btn gal__next" aria-label="Next">›</button>
+    <div class="gal__stage"></div>
+    <p class="gal__cap"></p>
+  </dialog>
+</div>
+<script is:inline>
+  document.querySelectorAll('[data-gallery]').forEach(function (root) {
+    if (root.dataset.ready) return; root.dataset.ready = '1';
+    var items = [].slice.call(root.querySelectorAll('.gal__item'));
+    var chips = [].slice.call(root.querySelectorAll('.chip'));
+    var dlg = root.querySelector('.gal__view'), stage = dlg.querySelector('.gal__stage'), cap = dlg.querySelector('.gal__cap');
+    var current = -1;
+    function visible() { return items.filter(function (i) { return !i.hidden; }); }
+    function setFilter(f) {
+      items.forEach(function (i) { i.hidden = f !== 'all' && i.dataset.type !== f; });
+      chips.forEach(function (c) { var on = c.dataset.filter === f; c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    }
+    chips.forEach(function (c) { c.addEventListener('click', function () { setFilter(c.dataset.filter); }); });
+    function show(n) {
+      var list = visible(); if (!list.length) return;
+      current = (n + list.length) % list.length;
+      var a = list[current].querySelector('.gal__open'), kind = a.dataset.kind, ref = a.dataset.ref, el;
+      stage.textContent = '';
+      if (kind === 'image') { el = document.createElement('img'); el.src = ref; el.alt = a.querySelector('img').alt; }
+      else if (kind === 'video') { el = document.createElement('video'); el.src = ref; el.controls = true; el.autoplay = true; el.playsInline = true; }
+      else {
+        el = document.createElement('iframe'); el.allow = 'autoplay; fullscreen; xr-spatial-tracking'; el.allowFullscreen = true;
+        el.src = kind === 'model'
+          ? 'https://sketchfab.com/models/' + ref + '/embed?ui_theme=dark&ui_infos=0&ui_controls=1&autostart=1'
+          : 'https://www.youtube-nocookie.com/embed/' + ref + '?autoplay=1&rel=0';
+      }
+      stage.appendChild(el); cap.textContent = a.dataset.caption;
+      if (!dlg.open) dlg.showModal();
+    }
+    root.addEventListener('click', function (e) {
+      var a = e.target.closest('.gal__open');
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey || !dlg.showModal) return;
+      e.preventDefault(); show(visible().indexOf(a.closest('.gal__item')));
+    });
+    dlg.querySelector('.gal__close').addEventListener('click', function () { dlg.close(); });
+    dlg.querySelector('.gal__prev').addEventListener('click', function () { show(current - 1); });
+    dlg.querySelector('.gal__next').addEventListener('click', function () { show(current + 1); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', function () { stage.textContent = ''; });
+    dlg.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') show(current - 1); if (e.key === 'ArrowRight') show(current + 1); });
+    var m = location.hash.match(/^#type-(\w+)$/);
+    if (m && chips.some(function (c) { return c.dataset.filter === m[1]; })) setFilter(m[1]);
+  });
+</script>
+<style is:global>
+  .gal__filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+  .chip { font: inherit; font-size: 14px; font-weight: 500; color: var(--text); background: transparent; border: 1px solid var(--line-2); border-radius: 999px; padding: 8px 16px; cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+  .chip span { color: var(--muted); margin-left: 4px; font-size: 12px; }
+  .chip:hover { border-color: var(--accent-2); }
+  .chip.is-on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .chip.is-on span { color: inherit; opacity: 0.8; }
+  .gal__grid { columns: 3 300px; column-gap: 20px; }
+  .gal__item { margin: 0 0 20px; break-inside: avoid; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: border-color 0.2s; }
+  .gal__item[hidden] { display: none; }
+  .gal__item:hover { border-color: var(--line-2); }
+  .gal__open { display: block; position: relative; overflow: hidden; background: #05070b; }
+  .gal__open img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+  .gal__open:hover img { transform: scale(1.03); }
+  .gal__type { position: absolute; left: 10px; top: 10px; font-size: 11px; background: rgba(7, 9, 15, 0.78); color: var(--ok); border: 1px solid rgba(111, 224, 204, 0.35); border-radius: 3px; padding: 4px 8px; }
+  .gal__play { position: absolute; inset: 0; margin: auto; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; background: rgba(7, 9, 15, 0.72); border: 1px solid var(--line-2); color: #fff; font-size: 20px; }
+  .gal__item figcaption { padding: 12px 14px 14px; font-size: 15px; display: flex; flex-direction: column; gap: 2px; }
+  .gal__item figcaption strong { color: var(--heading); font-weight: 600; }
+  .gal__item figcaption span { color: var(--muted); font-size: 13px; }
+  .gal__view { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; color: var(--text); }
+  .gal__view::backdrop { background: rgba(3, 5, 9, 0.92); }
+  .gal__view[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 56px 64px 24px; }
+  .gal__stage { min-height: 0; flex: 0 1 auto; display: flex; align-items: center; justify-content: center; max-height: calc(100vh - 140px); }
+  .gal__stage img, .gal__stage video { max-width: 100%; max-height: calc(100vh - 140px); border-radius: 6px; display: block; }
+  .gal__stage iframe { width: min(88vw, 1100px); aspect-ratio: 16 / 9; max-height: calc(100vh - 140px); border: 0; border-radius: 6px; }
+  .gal__cap { margin: 0; font-size: 15px; color: #c9ced8; text-align: center; }
+  .gal__btn { position: fixed; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-2); background: rgba(7, 9, 15, 0.8); color: #fff; font-size: 20px; cursor: pointer; display: grid; place-items: center; }
+  .gal__btn:hover { border-color: var(--accent-2); }
+  .gal__close { top: 12px; right: 12px; }
+  .gal__prev { left: 12px; top: 50%; transform: translateY(-50%); }
+  .gal__next { right: 12px; top: 50%; transform: translateY(-50%); }
+  @media (max-width: 640px) { .gal__view[open] { padding: 64px 8px 72px; } .gal__prev, .gal__next { top: auto; bottom: 12px; transform: none; } .gal__prev { left: calc(50% - 56px); } .gal__next { right: calc(50% - 56px); } }
+  @media (prefers-reduced-motion: reduce) { .gal__open img { transition: none; } }
+</style>

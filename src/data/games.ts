@@ -78,6 +78,7 @@ export const games: Game[] = [
       { label: 'Design the game world', href: '/eryx-design-the-game-world.html', note: 'Worldbuilding and making your own cards' },
       { label: 'Public beta announcement', href: '/public-beta-of-eryx-tcg-new-factions-and-strategies.html', note: 'New factions and strategies' },
       { label: 'Pre-alpha announcement', href: '/eryx-tcg-alpha.html', note: 'Where it started' },
+      { label: 'Gallery: Eryxian TCG', href: '/gallery/tcg/', note: 'Concept art, blueprints and renders' },
     ],
     universe:
       'The card game is the front line of the Eryxian story: the factions, creatures and artifacts on the cards are the same ones documented in the Xenotikon and the lore wiki.',
@@ -129,6 +130,9 @@ export const games: Game[] = [
       { label: 'itch.io', href: 'https://eryxgames.itch.io/eryxian-civilizations', primary: true },
       { label: 'GitHub', href: 'https://github.com/eryxgames/Eryxian' },
     ],
+    related: [
+      { label: 'Gallery: Eryxian Civilizations', href: '/gallery/civilizations/', note: 'Concept art, blueprints and renders' },
+    ],
     universe:
       'Civilizations is the second part of the Eryxian trilogy that begins with Eryxian TCG, and shares its factions and world.',
   },
@@ -156,6 +160,9 @@ export const games: Game[] = [
       { label: 'Cargo 2', href: 'https://github.com/eryxgames/Cargo-2' },
       { label: 'Cargo 3', href: 'https://github.com/eryxgames/Cargo-3' },
       { label: 'Ship manual', href: 'https://github.com/eryxgames/Cargo/wiki/Cargo-Hauler-Ship-Operation-and-Technical-Manual' },
+    ],
+    related: [
+      { label: 'Gallery: Cargo', href: '/gallery/cargo/', note: 'Concept art, blueprints and renders' },
     ],
     universe:
       'Cargo shows the Eryxian universe from the trade lanes: the Hauler Hansa, its captains and the centuries the trilogy spans.',

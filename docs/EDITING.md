@@ -45,7 +45,7 @@ Pictures hosted elsewhere (Cloudinary) can be used with their full `https://` ad
 
 - A video file: `<video src="https://.../clip.mp4" poster="https://.../clip.jpg" controls muted playsinline preload="none"></video>`
 - A YouTube video in an `.astro` page: `<VideoEmbed id="YOUTUBE_ID" title="Trailer" poster="/media/..." />`. It loads YouTube only after a click.
-- Gallery panels, TCG cards, roadmap and catalog items: copy an existing block from a file in `src/content/legacy/` and change its text and addresses. Their styles are in `src/styles/legacy-content.css`.
+- TCG cards, roadmap and catalog items: copy an existing block from a file in `src/content/legacy/` and change its text and addresses. Their styles are in `src/styles/legacy-content.css`.
 
 ## Add screenshots and videos to a game
 
@@ -54,6 +54,22 @@ Pictures hosted elsewhere (Cloudinary) can be used with their full `https://` ad
 3. For a YouTube video, add `{ id: 'YOUTUBE_ID', title: 'Eryxian TCG gameplay', poster: '/media/games/eryxian-tcg/shot.webp' }` to the game's `videos` list. The `id` is the part after `v=` in the video's address.
 
 The game page and the press kit (`/press/`) show them as soon as the lists are not empty.
+
+## Add pictures to the gallery
+
+The gallery is one list in `src/data/gallery.ts`. The hub (`/development-and-worldbuilding-gallery.html`) shows everything, and each topic has its own page at `/gallery/<topic>/`, for example `/gallery/cargo/`.
+
+A picture from your computer:
+
+```
+npm run add-gallery -- "C:\path\picture.png" --title "Labyrinth gate" --topics labyrinths --type concept --note "Concept, first pass"
+```
+
+This converts the picture, saves it in `public/media/gallery/` and adds the entry. Types are `concept`, `sketch`, `blueprint`, `render` and `screenshot`. Several topics are separated by commas. Then commit and push as usual.
+
+A picture hosted elsewhere, a video or a 3D model: copy an existing line in `galleryItems` and change it. Use `video: 'https://.../clip.mp4'`, `youtube: 'VIDEO_ID'` or `model: 'SKETCHFAB_ID'`, with `src` as the poster picture. Add `shape: 'portrait'` for a tall picture whose size is not given.
+
+A new topic: add it to `galleryTopics` with a title, a description and an intro. Its page and its card on the hub appear once one picture uses it. Do not change a topic `id` after its page has been shared.
 
 ## Add or change a tool
 
@@ -80,6 +96,7 @@ Never rename a file of a published article. Its address would change and links f
 | --- | --- |
 | Announcement bar, links, active skin, analytics ID | `src/data/site.ts` |
 | Games: text, status, links, slideshow pictures (`slides`, up to two extra) | `src/data/games.ts` |
+| Gallery: pictures, topics | `src/data/gallery.ts` |
 | Tools and research: text, links, citation | `src/data/tools.ts` |
 | Menu | `src/components/Header.astro` |
 | Footer | `src/components/Footer.astro` |

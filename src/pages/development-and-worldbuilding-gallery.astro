@@ -1,0 +1,64 @@
+---
+// Gallery hub. It keeps the address of the old gallery article. The pictures are in src/data/gallery.ts.
+import Base from '../layouts/Base.astro';
+import Gallery from '../components/Gallery.astro';
+import { site } from '../data/site';
+import { legacyPages } from '../data/content';
+import { galleryItems, galleryTopics, activeTopics, itemsOf, coverOf, thumbOf, fullOf, itemAlt, galleryHub } from '../data/gallery';
+
+const page = legacyPages.find((p) => p.slug === 'development-and-worldbuilding-gallery')!;
+const title = 'Worldbuilding Gallery';
+const description = 'Concept art, blueprints, sketches, renders and 3D models from the development of the Eryxian universe and its games.';
+const topics = activeTopics();
+const apps = galleryTopics.filter((t) => t.more && itemsOf(t.id).length === 0);
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': ['CollectionPage', 'ImageGallery'], name: title, description, url: site.url + galleryHub,
+  hasPart: topics.map((t) => ({ '@type': 'ImageGallery', name: t.title, url: `${site.url}/gallery/${t.id}/` })),
+  image: galleryItems.filter((i) => !i.model && !i.video && !i.youtube).slice(0, 12).map((i) => ({
+    '@type': 'ImageObject', name: i.title, description: itemAlt(i), contentUrl: new URL(fullOf(i), site.url).href, creditText: site.author, creator: { '@type': 'Organization', name: site.author },
+  })),
+};
+---
+<Base title={title} description={description} path={galleryHub} image={page.image ?? undefined} jsonLd={jsonLd} crumbs={[{ name: 'Gallery', href: galleryHub }]} nav="gallery">
+  <section class="section" style="padding-top: 40px; padding-bottom: 56px">
+    <div class="wrap">
+      <div class="stack" style="gap: 16px; margin-bottom: 40px; max-width: 760px">
+        <h1 style="font-size: clamp(38px, 5.5vw, 64px)">{title}</h1>
+        <p class="muted">A look into how the Eryxian world is made: concept art, sketches, blueprints, AI-augmented renders and 3D models. The design process is iterative, so the gallery keeps growing with the world.</p>
+      </div>
+      <div class="grid topic-grid">
+        {topics.map((t) => {
+          const c = coverOf(t);
+          return (
+            <a class="card" href={`/gallery/${t.id}/`}>
+              <div class="card__media"><img src={thumbOf(c)} alt={itemAlt(c)} loading="lazy" /></div>
+              <div class="card__body">
+                <h2>{t.title}</h2>
+                <span class="mono muted">{itemsOf(t.id).length} items</span>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+      {apps.length > 0 && (
+        <div class="apps">
+          <span class="mono eyebrow">Interactive</span>
+          <div class="btn-row">{apps.flatMap((t) => t.more!).map((l) => <a class="btn btn--ghost btn--small" href={l.href}>{l.label.replace(/^Open /, '')}</a>)}</div>
+        </div>
+      )}
+    </div>
+  </section>
+  <section class="section section--alt" style="border-bottom: 0">
+    <div class="wrap">
+      <div class="section-head"><h2>Everything</h2></div>
+      <Gallery items={galleryItems} />
+    </div>
+  </section>
+</Base>
+<style>
+  .topic-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+  .topic-grid .card__media { height: 150px; }
+  .topic-grid .card__body { padding: 16px 18px; gap: 6px; }
+  .topic-grid h2 { font-size: 19px; }
+  .apps { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+</style>
