@@ -55,6 +55,18 @@ Pictures hosted elsewhere (Cloudinary) can be used with their full `https://` ad
 
 The game page and the press kit (`/press/`) show them as soon as the lists are not empty.
 
+## Add or change a tool
+
+Each tool has one entry in `src/data/tools.ts`. An entry makes a page at `/tools/<id>/` and a card on `/tools/`.
+
+1. Copy an existing entry and change the text. Keep it short: a one-line `tagline`, one or two paragraphs in `what`, one paragraph in `research` and, if you like, one in `why`.
+2. Make the preview image at 1200 by 630 pixels and save it as `public/media/tools/<id>-card.jpg`. This is the picture social networks show when the page is shared. To replace a preview, save the new picture under the same name.
+3. A screenshot or GIF: save it in `public/media/tools/` and set `shot: { src, alt, width, height }`. A YouTube clip: set `video: { id, title }`.
+4. Buttons come from `demo`, `repo` and `docs`. The "How to cite" block appears when `cite` is set. Add `doi: '10.5281/zenodo...'` there once a release is archived, and update `version` and `released` with each release.
+5. `related` lists the ids of other tools shown at the bottom.
+
+Do not change an `id` after the page has been shared, because the address would change. After the site is live, a new preview can be checked with the post preview of the network, and some networks keep the old picture for a few days.
+
 ## Change an existing article
 
 - Articles carried over from the old site: the text is in `src/content/legacy/<slug>.html`, and the title, description, date and tags are in `src/data/pages.json`.
@@ -68,6 +80,7 @@ Never rename a file of a published article. Its address would change and links f
 | --- | --- |
 | Announcement bar, links, active skin, analytics ID | `src/data/site.ts` |
 | Games: text, status, links, slideshow pictures (`slides`, up to two extra) | `src/data/games.ts` |
+| Tools and research: text, links, citation | `src/data/tools.ts` |
 | Menu | `src/components/Header.astro` |
 | Footer | `src/components/Footer.astro` |
 | Colours and skins | `src/styles/global.css` |

@@ -10,13 +10,15 @@ interface Props {
   description?: string;
   path: string; // canonical path, e.g. "/news.html" or "/games/"
   image?: string;
+  imageSize?: [number, number]; // width and height of the image, when known
+  imageAlt?: string;
   type?: 'website' | 'article';
   jsonLd?: object | object[];
   crumbs?: { name: string; href: string }[];
   noindex?: boolean;
   nav?: string;
 }
-const { title, description = site.description, path, image = site.socialImage, type = 'website', jsonLd, crumbs, noindex, nav } = Astro.props;
+const { title, description = site.description, path, image = site.socialImage, type = 'website', imageSize, imageAlt, jsonLd, crumbs, noindex, nav } = Astro.props;
 const fullTitle = title ? `${title} - ${site.name}` : `${site.name}: ${site.tagline}`;
 const canonical = new URL(path, site.url).href;
 const abs = (p: string) => new URL(p, site.url).href;
@@ -49,6 +51,10 @@ if (crumbs?.length) {
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content={type} />
     <meta property="og:image" content={abs(image)} />
+    {imageSize && <meta property="og:image:width" content={String(imageSize[0])} />}
+    {imageSize && <meta property="og:image:height" content={String(imageSize[1])} />}
+    {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
+    <meta name="twitter:image" content={abs(image)} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@eryxians" />
     <meta name="theme-color" content="#07090f" />

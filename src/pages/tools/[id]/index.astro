@@ -1,0 +1,143 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ToolCard from '../../../components/ToolCard.astro';
+import VideoEmbed from '../../../components/VideoEmbed.astro';
+import { site } from '../../../data/site';
+import { tools, toolGroups, getTool, citation, author, type Tool } from '../../../data/tools';
+
+export function getStaticPaths() {
+  return tools.map((tool) => ({ params: { id: tool.id }, props: { tool } }));
+}
+const { tool } = Astro.props as { tool: Tool };
+const url = `/tools/${tool.id}/`;
+const group = toolGroups.find((g) => g.id === tool.group)!;
+const cite = citation(tool);
+const related = tool.related.map(getTool).filter((t): t is Tool => !!t);
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: tool.name, description: tool.summary, url: site.url + url,
+  image: site.url + tool.card,
+  applicationCategory: tool.group === 'sound' ? 'MultimediaApplication' : 'DeveloperApplication',
+  operatingSystem: 'Any (web browser)',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  softwareVersion: tool.version, datePublished: tool.released, license: tool.license ? `https://spdx.org/licenses/${tool.license}.html` : undefined,
+  sameAs: [tool.repo, tool.demo?.href].filter(Boolean),
+  author: { '@type': 'Person', name: author.name, identifier: `https://orcid.org/${author.orcid}` },
+  publisher: { '@type': 'Organization', name: site.author },
+};
+---
+<Base title={`${tool.name}: ${tool.tagline.replace(/\.$/, '')}`} description={tool.summary} path={url} image={tool.card} imageSize={[1200, 630]} imageAlt={tool.cardAlt} jsonLd={jsonLd} crumbs={[{ name: 'Tools', href: '/tools/' }, { name: tool.name, href: url }]} nav="tools">
+  <section>
+    <div class="wrap tool-hero">
+      <div class="tool-hero__text stack">
+        <a class="mono eyebrow" href={`/tools/#${group.id}`}>{group.title}</a>
+        <h1>{tool.name}</h1>
+        <p class="lead">{tool.tagline}</p>
+        <div class="btn-row">
+          {tool.demo && <a class="btn btn--primary" href={tool.demo.href}>{tool.demo.label}</a>}
+          <a class="btn btn--ghost" href={tool.repo}>GitHub</a>
+          {tool.docs && <a class="btn btn--ghost" href={tool.docs.href}>{tool.docs.label}</a>}
+          {cite && <a class="btn btn--ghost" href="#cite">How to cite</a>}
+        </div>
+        <div class="mono tags">{tool.facts.map((f) => <span>{f}</span>)}</div>
+      </div>
+      <div class="tool-hero__img"><img src={tool.card} alt={tool.cardAlt} width="1200" height="630" /></div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap tool-cols">
+      <div class="stack" style="gap: 16px">
+        <h2>What it is</h2>
+        {tool.what.map((p) => <p>{p}</p>)}
+      </div>
+      <div class="stack" style="gap: 16px">
+        <h2>The research behind it</h2>
+        <p>{tool.research}</p>
+        {tool.why && <><h3>Why this matters</h3><p>{tool.why}</p></>}
+      </div>
+    </div>
+  </section>
+
+  {(tool.shot || tool.video) && (
+    <section class="section">
+      <div class="wrap narrow stack" style="gap: 20px">
+        <h2>See it</h2>
+        {tool.video && <VideoEmbed id={tool.video.id} title={tool.video.title} poster={tool.shot?.src ?? tool.card} />}
+        {tool.shot && (
+          <figure class="tool-shot">
+            <img src={tool.shot.src} alt={tool.shot.alt} width={tool.shot.width} height={tool.shot.height} loading="lazy" />
+            {tool.shot.caption && <figcaption class="muted">{tool.shot.caption}</figcaption>}
+          </figure>
+        )}
+      </div>
+    </section>
+  )}
+
+  {cite && (
+    <section class="section" id="cite" style={tool.shot || tool.video ? 'padding-top: 0' : ''}>
+      <div class="wrap narrow stack" style="gap: 16px">
+        <h2>How to cite</h2>
+        <p class="muted">If you use {tool.name} in research or a publication, please cite it like this.</p>
+        <div class="cite">
+          <p id="cite-text">{cite.text}</p>
+          <button type="button" class="btn btn--ghost btn--small" data-copy="cite-text">Copy</button>
+        </div>
+        <details class="cite-more">
+          <summary class="mono">BibTeX</summary>
+          <div class="cite">
+            <pre id="cite-bib">{cite.bibtex}</pre>
+            <button type="button" class="btn btn--ghost btn--small" data-copy="cite-bib">Copy</button>
+          </div>
+        </details>
+        <p class="muted" style="font-size: 14px">
+          {author.name}, <a href={`https://orcid.org/${author.orcid}`}>ORCID {author.orcid}</a>.
+          {tool.cite?.doi && <> DOI <a href={`https://doi.org/${tool.cite.doi}`}>{tool.cite.doi}</a>.</>}
+          {tool.cite?.cff && <> The repository has a <a href={tool.cite.cff}>CITATION.cff</a> file for reference managers.</>}
+        </p>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--alt" style="border-bottom: 0">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Related tools</h2>
+        <a class="btn btn--ghost btn--small" href="/tools/">All tools</a>
+      </div>
+      <div class="grid">{related.map((t) => <ToolCard tool={t} />)}</div>
+      {group.home && <p class="muted" style="margin-top: 32px">{tool.name} is part of <a href={group.home.href}>{group.home.label}</a>, where the sound research is collected.</p>}
+    </div>
+  </section>
+</Base>
+<script is:inline>
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var el = document.getElementById(b.getAttribute('data-copy'));
+      if (!el || !navigator.clipboard) return;
+      navigator.clipboard.writeText(el.textContent.trim()).then(function () {
+        var old = b.textContent; b.textContent = 'Copied';
+        setTimeout(function () { b.textContent = old; }, 1600);
+      });
+    });
+  });
+</script>
+<style>
+  .tool-hero { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-top: 32px; padding-bottom: 64px; }
+  .tool-hero__text { flex: 1 1 420px; gap: 20px; align-items: flex-start; }
+  .tool-hero h1 { font-size: clamp(40px, 5.5vw, 68px); line-height: 1.02; }
+  .lead { font-size: 20px; color: #c9ced8; max-width: 520px; }
+  .tool-hero__img { flex: 1 1 480px; min-width: 0; border-radius: var(--radius); border: 1px solid var(--line); overflow: hidden; }
+  .tool-hero__img img { display: block; width: 100%; height: auto; }
+  .tool-cols { display: grid; gap: 48px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .tool-cols p { font-size: 17px; color: #d5d9e0; }
+  .tool-cols h3 { font-size: 20px; margin-top: 12px; }
+  .tool-shot { margin: 0; }
+  .tool-shot img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+  .tool-shot figcaption { font-size: 14px; margin-top: 10px; }
+  .cite { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+  .cite p, .cite pre { margin: 0; font-size: 15px; color: var(--heading); overflow-wrap: anywhere; min-width: 0; }
+  .cite pre { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; white-space: pre-wrap; }
+  .cite .btn { flex: none; }
+  .cite-more summary { cursor: pointer; color: var(--muted); margin-bottom: 12px; }
+  @media (max-width: 640px) { .tool-hero { padding-bottom: 40px; gap: 28px; } .cite { flex-direction: column; } }
+</style>
