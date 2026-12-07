@@ -4,6 +4,7 @@ import { site, announcement } from '../data/site';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Consent from '../components/Consent.astro';
+import { shareImage, SHARE_SIZE } from '../data/share';
 
 interface Props {
   title?: string;
@@ -19,6 +20,10 @@ interface Props {
   nav?: string;
 }
 const { title, description = site.description, path, image = site.socialImage, type = 'website', imageSize, imageAlt, jsonLd, crumbs, noindex, nav } = Astro.props;
+// Link previews use the 1200 x 630 JPG version of the picture when the build has made one.
+const share = shareImage(image);
+const ogImage = share ?? image;
+const ogSize = share ? SHARE_SIZE : imageSize;
 const fullTitle = title ? `${title} - ${site.name}` : `${site.name}: ${site.tagline}`;
 const canonical = new URL(path, site.url).href;
 const abs = (p: string) => new URL(p, site.url).href;
@@ -50,11 +55,11 @@ if (crumbs?.length) {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content={type} />
-    <meta property="og:image" content={abs(image)} />
-    {imageSize && <meta property="og:image:width" content={String(imageSize[0])} />}
-    {imageSize && <meta property="og:image:height" content={String(imageSize[1])} />}
+    <meta property="og:image" content={abs(ogImage)} />
+    {ogSize && <meta property="og:image:width" content={String(ogSize[0])} />}
+    {ogSize && <meta property="og:image:height" content={String(ogSize[1])} />}
     {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
-    <meta name="twitter:image" content={abs(image)} />
+    <meta name="twitter:image" content={abs(ogImage)} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@eryxians" />
     <meta name="theme-color" content="#07090f" />
