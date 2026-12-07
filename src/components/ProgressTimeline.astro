@@ -1,58 +1,72 @@
 ---
 // Vertical timeline of development progress: entries from src/data/progress.ts plus every dated article.
-import { progress, projects, type ProgressEntry } from '../data/progress';
+// Filter chips choose the project; without JavaScript every entry is shown.
+import { progress, projects, progressFilters, progressDefault, type ProgressEntry } from '../data/progress';
 import { getPosts, pageUrl } from '../data/content';
 interface Props { limit?: number }
 const { limit = 8 } = Astro.props;
 const sectionProject: Record<string, ProgressEntry['project']> = { tcg: 'tcg', ttrpg: 'ttrpg', universe: 'universe', devlog: 'site' };
 const posts: ProgressEntry[] = (await getPosts()).map((p) => ({ date: p.date!.slice(0, 10), project: sectionProject[p.section], title: p.title, href: pageUrl(p) }));
 const all = [...progress, ...posts].sort((a, b) => (a.date < b.date ? 1 : -1));
-const fmt = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
-const withYear = all.map((e, i) => ({ ...e, year: i === 0 || all[i - 1].date.slice(0, 4) !== e.date.slice(0, 4) ? e.date.slice(0, 4) : null }));
-const head = withYear.slice(0, limit), rest = withYear.slice(limit);
+const fmt = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const filters = progressFilters.filter((f) => !f.projects || all.some((e) => f.projects!.includes(e.project)));
 ---
-<div class="tl">
+<div class="tl" data-timeline data-limit={limit} data-default={progressDefault.filter} data-until={progressDefault.until}>
+  <div class="tl__filters" role="group" aria-label="Filter by project">
+    {filters.map((f) => <button type="button" class="tl__chip" data-projects={f.projects?.join(' ') ?? ''} data-id={f.id} aria-pressed={f.id === 'all' ? 'true' : 'false'}>{f.label}</button>)}
+  </div>
   <ol class="tl__list">
-    {head.map((e) => (
-      <>
-        {e.year && <li class="tl__year mono">{e.year}</li>}
-        <li class="tl__item" style={`--dot: ${projects[e.project].color}`}>
-          <span class="tl__meta mono"><time datetime={e.date}>{fmt(e.date)}</time><span style="color: var(--dot)">{projects[e.project].label}</span></span>
-          {e.href ? <a class="tl__title" href={e.href}>{e.title}</a> : <span class="tl__title">{e.title}</span>}
-          {e.text && <p>{e.text}</p>}
-        </li>
-      </>
+    {all.map((e) => (
+      <li class:list={['tl__item', { 'is-planned': e.planned }]} data-project={e.project} style={`--dot: ${projects[e.project].color}`}>
+        <span class="tl__meta mono"><time datetime={e.date}>{fmt(e.date)}</time><span style="color: var(--dot)">{projects[e.project].label}</span>{e.planned && <span>Planned</span>}</span>
+        {e.href ? <a class="tl__title" href={e.href}>{e.title}</a> : <span class="tl__title">{e.title}</span>}
+        {e.text && <p>{e.text}</p>}
+      </li>
     ))}
   </ol>
-  {rest.length > 0 && (
-    <details class="tl__more">
-      <summary class="mono">Earlier ({rest.length})</summary>
-      <ol class="tl__list">
-        {rest.map((e) => (
-          <>
-            {e.year && <li class="tl__year mono">{e.year}</li>}
-            <li class="tl__item" style={`--dot: ${projects[e.project].color}`}>
-              <span class="tl__meta mono"><time datetime={e.date}>{fmt(e.date)}</time><span style="color: var(--dot)">{projects[e.project].label}</span></span>
-              {e.href ? <a class="tl__title" href={e.href}>{e.title}</a> : <span class="tl__title">{e.title}</span>}
-              {e.text && <p>{e.text}</p>}
-            </li>
-          </>
-        ))}
-      </ol>
-    </details>
-  )}
+  <button type="button" class="tl__more mono" hidden>Show earlier</button>
 </div>
+<script is:inline>
+  document.querySelectorAll('[data-timeline]').forEach(function (root) {
+    if (root.dataset.ready) return; root.dataset.ready = '1';
+    var items = [].slice.call(root.querySelectorAll('.tl__item'));
+    var chips = [].slice.call(root.querySelectorAll('.tl__chip'));
+    var more = root.querySelector('.tl__more');
+    var limit = Number(root.dataset.limit) || 8, current = null, open = false;
+    function apply() {
+      var wanted = current.dataset.projects ? current.dataset.projects.split(' ') : null, shown = 0, hiddenByLimit = 0;
+      items.forEach(function (i) {
+        var match = !wanted || wanted.indexOf(i.dataset.project) >= 0;
+        if (match) shown++;
+        var over = match && !open && shown > limit;
+        if (over) hiddenByLimit++;
+        i.hidden = !match || over;
+      });
+      more.hidden = hiddenByLimit === 0;
+      more.textContent = 'Show earlier (' + hiddenByLimit + ')';
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', c === current ? 'true' : 'false'); });
+    }
+    function pick(id) { current = chips.filter(function (c) { return c.dataset.id === id; })[0] || chips[chips.length - 1]; open = false; apply(); }
+    chips.forEach(function (c) { c.addEventListener('click', function () { pick(c.dataset.id); }); });
+    more.addEventListener('click', function () { open = true; apply(); });
+    var today = new Date().toISOString().slice(0, 10);
+    pick(root.dataset.until && today <= root.dataset.until ? root.dataset.default : 'all');
+  });
+</script>
 <style>
+  .tl__filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .tl__chip { font: inherit; font-size: 13px; font-weight: 500; color: var(--text); background: transparent; border: 1px solid var(--line-2); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+  .tl__chip:hover { border-color: var(--accent-2); }
+  .tl__chip[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .tl__list { list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 1px solid var(--line-2); display: flex; flex-direction: column; gap: 22px; }
-  .tl__year { margin-left: -22px; padding-left: 22px; font-size: 12px; color: var(--heading); position: relative; }
-  .tl__year::before { content: ''; position: absolute; left: -4px; top: 50%; width: 8px; height: 1px; background: var(--line-2); }
   .tl__item { position: relative; display: flex; flex-direction: column; gap: 4px; }
+  .tl__item[hidden] { display: none; }
   .tl__item::before { content: ''; position: absolute; left: -27px; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 4px var(--bg); }
+  .tl__item.is-planned::before { background: var(--bg); border: 2px solid var(--dot); width: 7px; height: 7px; }
   .tl__meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11px; color: var(--muted); }
   .tl__title { font-weight: 600; color: var(--heading); font-size: 16px; }
   a.tl__title:hover { color: var(--accent-2); }
   .tl__item p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
-  .tl__more { margin-top: 22px; }
-  .tl__more summary { cursor: pointer; color: var(--muted); font-size: 12px; margin-bottom: 22px; }
-  .tl__more summary:hover { color: var(--heading); }
+  .tl__more { margin-top: 22px; background: transparent; border: 0; padding: 0; cursor: pointer; color: var(--muted); font-size: 12px; }
+  .tl__more:hover { color: var(--heading); }
 </style>
