@@ -16,6 +16,8 @@ const posts = defineCollection({
     imageAlt: z.string().optional(),
     tags: z.array(z.string()).default([]),
     section: z.enum(['tcg', 'ttrpg', 'universe', 'devlog']).default('devlog'),
+    // Devlog tab: 'news' for players (releases, events), 'notes' for developers (how it is made).
+    stream: z.enum(['news', 'notes']).optional(),
   }),
 });
 

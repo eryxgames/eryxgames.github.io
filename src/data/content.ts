@@ -14,6 +14,7 @@ export interface Page {
   tags: string[];
   kind: 'post' | 'page';
   section: 'tcg' | 'ttrpg' | 'universe' | 'devlog';
+  stream?: 'news' | 'notes'; // devlog tab: news for players, notes for developers
   parent?: string; // slug of the page this one belongs under (adds it to the breadcrumb)
   entry?: CollectionEntry<'posts'>;
 }
@@ -38,6 +39,7 @@ export async function getPages(): Promise<Page[]> {
     tags: e.data.tags,
     kind: e.data.date ? 'post' : 'page',
     section: e.data.section,
+    stream: e.data.stream,
     entry: e,
   }));
   const taken = new Set(legacyPages.map((p) => p.slug));

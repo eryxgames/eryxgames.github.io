@@ -116,7 +116,8 @@
       "download"
     ],
     "kind": "post",
-    "section": "tcg"
+    "section": "tcg",
+    "stream": "news"
   },
   {
     "slug": "equipment-catalog",
@@ -144,7 +145,8 @@
     "imageH": 960,
     "tags": [],
     "kind": "post",
-    "section": "tcg"
+    "section": "tcg",
+    "stream": "notes"
   },
   {
     "slug": "eryx-tcg-alpha",
@@ -158,7 +160,8 @@
     "imageH": 727,
     "tags": [],
     "kind": "post",
-    "section": "tcg"
+    "section": "tcg",
+    "stream": "news"
   },
   {
     "slug": "eryxian-ttrpg-universe-overview",
@@ -242,7 +245,8 @@
     "imageH": 960,
     "tags": [],
     "kind": "post",
-    "section": "tcg"
+    "section": "tcg",
+    "stream": "news"
   },
   {
     "slug": "the-story-of-eryx-a-lovecraftian-fable",

@@ -86,6 +86,14 @@ Each tool has one entry in `src/data/tools.ts`. An entry makes a page at `/tools
 
 Do not change an `id` after the page has been shared, because the address would change. After the site is live, a new preview can be checked with the post preview of the network, and some networks keep the old picture for a few days.
 
+## Devlog
+
+The devlog (`/devlog/`) has three parts.
+
+- **Posts and tabs.** Every dated article appears under All. Add `stream: news` (for players: releases, betas, events) or `stream: notes` (for developers: how things are made) to the front matter of a Markdown article to put it on the News or Developer notes tab. For carried-over articles the same word is in `src/data/pages.json`.
+- **Development progress.** The timeline on the right is the `progress` list in `src/data/progress.ts`: one line per release or milestone with `date`, `project`, `title`, and optionally `text` and `href`. Dated articles are added by themselves.
+- **Roadmap.** The `roadmap` list in the same file has one row per project. To move a phase forward, change its `status` word to `done`, `active`, `next` or `planned`. A new project is a new row.
+
 ## Search
 
 The search page (`/search/`) uses an index that `npm run build` makes from the finished pages, so new pages are found without any extra step. It works on the live site and in `npm run preview`, and not in `npm run dev`. Pages marked `noindex` are left out.

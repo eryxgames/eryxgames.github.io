@@ -1,0 +1,40 @@
+---
+// Roadmap: one row per project, phases as chips. Data in src/data/progress.ts.
+import { roadmap, statusLabel, type PhaseStatus } from '../data/progress';
+const order: PhaseStatus[] = ['done', 'active', 'next', 'planned'];
+---
+<div class="rmap">
+  {roadmap.map((t) => (
+    <div class="rmap__row">
+      <div class="rmap__label">
+        {t.href ? <a href={t.href}>{t.label}</a> : <span>{t.label}</span>}
+        {t.milestone && <span class="mono muted">toward {t.milestone}</span>}
+      </div>
+      <ol class="rmap__phases">
+        {t.phases.map((p) => <li class={`rmap__phase is-${p.status}`}><span class="sr">{statusLabel[p.status]}: </span>{p.name}</li>)}
+      </ol>
+    </div>
+  ))}
+  <div class="rmap__legend mono">{order.map((s) => <span><i class={`rmap__phase is-${s}`} />{statusLabel[s]}</span>)}</div>
+</div>
+<style>
+  .rmap { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .rmap__row { display: grid; grid-template-columns: 200px 1fr; gap: 12px 24px; align-items: center; padding: 20px 24px; border-bottom: 1px solid var(--line); }
+  .rmap__label { display: flex; flex-direction: column; gap: 2px; font-weight: 600; font-family: var(--font-head, inherit); font-size: 17px; }
+  .rmap__label a { color: var(--heading); }
+  .rmap__label a:hover { color: var(--accent-2); }
+  .rmap__label .mono { font-size: 11px; font-weight: 400; }
+  .rmap__phases { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .rmap__phase { font-size: 13px; font-weight: 500; padding: 7px 12px; border-radius: 4px; border: 1px solid transparent; position: relative; }
+  .rmap__phase.is-done { background: rgba(255, 255, 255, 0.09); color: #c9ced8; }
+  .rmap__phase.is-done::before { content: '✓ '; color: var(--ok); }
+  .rmap__phase.is-active { background: rgba(240, 100, 47, 0.16); border-color: var(--accent); color: var(--heading); }
+  .rmap__phase.is-next { border: 1px dashed var(--line-2); color: var(--text); }
+  .rmap__phase.is-planned { border: 1px dashed var(--line); color: var(--muted); opacity: 0.75; }
+  .rmap__legend { display: flex; flex-wrap: wrap; gap: 10px 24px; padding: 14px 24px; font-size: 11px; color: var(--muted); }
+  .rmap__legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .rmap__legend i { display: inline-block; width: 14px; height: 14px; padding: 0; }
+  .rmap__legend i::before { content: none !important; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @media (max-width: 720px) { .rmap__row { grid-template-columns: 1fr; padding: 18px; } .rmap__legend { padding: 14px 18px; } }
+</style>

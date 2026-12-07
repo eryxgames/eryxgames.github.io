@@ -6,6 +6,7 @@ image: /media/posts/20/xenotikon-illus02.webp
 imageAlt: Describe the picture for people who cannot see it.
 tags: [story]
 section: devlog
+stream: news
 ---
 
 This file is a draft because its name starts with an underscore. Copy it, rename the copy
