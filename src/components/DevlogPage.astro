@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import PostCard from './PostCard.astro';
 import Roadmap from './Roadmap.astro';
 import ProgressTimeline from './ProgressTimeline.astro';
+import Sticker from './Sticker.astro';
 import { getPosts, getTags, tagNames, pageUrl, fmtDate } from '../data/content';
 interface Props { stream?: 'news' | 'notes' }
 const { stream } = Astro.props;
@@ -41,7 +42,7 @@ const crumbs = [{ name: 'Devlog', href: '/devlog/' }, ...(stream ? [{ name: meta
               <a class="dl-lead card" href={pageUrl(first)}>
                 {first.image && <div class="card__media"><img src={first.image} alt={first.imageAlt ?? ''} width={first.imageW ?? undefined} height={first.imageH ?? undefined} fetchpriority="high" /></div>}
                 <div class="card__body">
-                  <span class="mono muted">{first.date && fmtDate(first.date)}{first.stream && ` · ${first.stream === 'news' ? 'News' : 'Developer notes'}`}{first.archived && <span class="archived-tag">Archived</span>}</span>
+                  <span class="mono muted">{first.date && fmtDate(first.date)}{first.stream && ` · ${first.stream === 'news' ? 'News' : 'Developer notes'}`}<Sticker post={first} /></span>
                   <h2>{first.title}</h2>
                   <p>{first.description}</p>
                 </div>

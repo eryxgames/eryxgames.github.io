@@ -1,0 +1,8 @@
+---
+// The small label next to an article date: Archived, Updated or New.
+// Archived is set by hand. Updated and New appear by themselves and expire after 30 days.
+import { stickerOf, type Page } from '../data/content';
+interface Props { post: Page }
+const s = stickerOf(Astro.props.post);
+---
+{s && <span class:list={['sticker', `sticker--${s.kind}`]} data-until={s.until}>{s.label}</span>}

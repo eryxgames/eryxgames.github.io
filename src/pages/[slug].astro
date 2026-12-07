@@ -3,6 +3,7 @@
 // Carried-over pages: metadata in src/data/pages.json, body in src/content/legacy/<slug>.html.
 // New articles: Markdown files in src/content/posts/.
 import Base from '../layouts/Base.astro';
+import Sticker from '../components/Sticker.astro';
 import Prose from '../components/Prose.astro';
 import { site } from '../data/site';
 import { render } from 'astro:content';
@@ -37,7 +38,7 @@ const jsonLd = page.kind === 'post'
 <Base title={page.title} description={page.description} path={url} type={page.kind === 'post' ? 'article' : 'website'} image={page.image ?? undefined} jsonLd={jsonLd} crumbs={crumbs} nav={navId}>
   <article>
     <header class="wrap narrow page-head">
-      {page.date && <span class="mono muted"><time datetime={page.date}>{fmtDate(page.date)}</time>{page.archived && <span class="archived-tag">Archived</span>}</span>}
+      {page.date && <span class="mono muted"><time datetime={page.date}>{fmtDate(page.date)}</time><Sticker post={page} /></span>}
       <h1>{page.title}</h1>
       {page.archived && (
         <p class="archived-note" data-pagefind-ignore>

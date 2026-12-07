@@ -11,7 +11,8 @@ const posts = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date().optional(),
-    updated: z.string().optional(),
+    // Date of the last real revision, for example 2026-12-20. Shows an Updated sticker for 30 days.
+    updated: z.union([z.string(), z.date()]).optional(),
     image: z.string().optional(),
     imageAlt: z.string().optional(),
     tags: z.array(z.string()).default([]),

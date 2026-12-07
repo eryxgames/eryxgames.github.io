@@ -38,6 +38,6 @@ The builds from 2024 were a first look at Eryxian TCG. Since then rules were add
 
 ## Platforms
 
-The game now has builds for iPhone and iPad, next to Android, Windows and Mac. The beta runs on iOS TestFlight and itch.io from 12 to 17 December. See [how to join](/beta/).
+The game now has builds for iPhone and iPad, next to Android, Windows and Mac. The beta opens on iOS TestFlight and itch.io in the week of 12 December. See [how to join](/beta/).
 
 The articles from 2024 stay on the site and are marked as archived. They describe an earlier version of the game.

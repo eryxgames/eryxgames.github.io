@@ -1,0 +1,74 @@
+---
+// Lists the events from src/data/events.ts under Now, Upcoming and (optionally) Past.
+// The groups are set when the site is built and checked again in the browser,
+// so an event changes group on the right day even without a rebuild.
+import { events, eventTypes, eventState, type GameEvent } from '../data/events';
+interface Props { past?: boolean }
+const { past = false } = Astro.props;
+const fmt = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const when = (e: GameEvent) => e.when ?? (e.end && e.end !== e.start ? `${fmt(e.start)} to ${fmt(e.end)}` : e.end ? fmt(e.start) : `From ${fmt(e.start)}`);
+const groups = [
+  { id: 'now', title: 'Now', empty: 'No event is running right now.' },
+  { id: 'upcoming', title: 'Upcoming', empty: 'Nothing is scheduled yet. New events are announced on Discord first.' },
+  ...(past ? [{ id: 'past', title: 'Past', empty: 'No past events yet.' }] : []),
+];
+const sorted = [...events].sort((a, b) => (a.start < b.start ? -1 : 1));
+---
+<div class="ev" data-events data-past={past ? '1' : '0'}>
+  {groups.map((g) => {
+    const list = sorted.filter((e) => eventState(e) === g.id);
+    if (g.id === 'past') list.reverse();
+    return (
+      <section class="ev__group" data-group={g.id}>
+        <h3 class="mono ev__head">{g.title}</h3>
+        <ul class="ev__list">
+          {list.map((e) => (
+            <li class="ev__item" data-start={e.start} data-end={e.end ?? ''}>
+              <span class="mono ev__meta"><span class="ev__type">{eventTypes[e.type]}</span>{e.game && <span>{e.game}</span>}</span>
+              <strong class="ev__title">{e.title}</strong>
+              <span class="ev__when">{when(e)}</span>
+              <p>{e.text}</p>
+              {e.href && <a class="ev__link" href={e.href}>{e.cta ?? 'Details'}</a>}
+            </li>
+          ))}
+        </ul>
+        <p class="muted ev__empty" hidden={list.length > 0}>{g.empty}</p>
+      </section>
+    );
+  })}
+</div>
+<script is:inline>
+  document.querySelectorAll('[data-events]').forEach(function (root) {
+    var DAY = 86400000, now = Date.now(), keepPast = root.dataset.past === '1';
+    var lists = {};
+    root.querySelectorAll('[data-group]').forEach(function (g) { lists[g.dataset.group] = g; });
+    root.querySelectorAll('.ev__item').forEach(function (li) {
+      var start = Date.parse(li.dataset.start + 'T00:00:00Z');
+      var end = li.dataset.end ? Date.parse(li.dataset.end + 'T00:00:00Z') + DAY : Infinity;
+      var state = now < start ? 'upcoming' : now >= end ? 'past' : 'now';
+      var group = li.closest('[data-group]');
+      if (group.dataset.group === state) return;
+      if (state === 'past' && !keepPast) { li.remove(); return; }
+      var ul = lists[state].querySelector('.ev__list');
+      if (state === 'past') ul.prepend(li); else ul.append(li);
+    });
+    Object.keys(lists).forEach(function (k) {
+      lists[k].querySelector('.ev__empty').hidden = lists[k].querySelectorAll('.ev__item').length > 0;
+    });
+  });
+</script>
+<style is:global>
+  .ev { display: grid; gap: 40px; }
+  .ev__head { color: var(--accent-2); margin: 0 0 16px; font-size: 12px; }
+  .ev__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+  .ev__item { display: flex; flex-direction: column; gap: 8px; padding: 22px 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  [data-group='now'] .ev__item { border-left: 3px solid var(--ok); }
+  [data-group='past'] .ev__item { opacity: 0.7; }
+  .ev__meta { display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--muted); font-size: 11px; }
+  .ev__type { color: var(--ok); }
+  .ev__title { font-family: var(--font-display); font-size: 22px; color: var(--heading); line-height: 1.2; }
+  .ev__when { font-size: 15px; color: var(--text); }
+  .ev__item p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); }
+  .ev__link { margin-top: 4px; font-weight: 600; color: var(--accent-2); }
+  .ev__empty { margin: 0; font-size: 15px; }
+</style>

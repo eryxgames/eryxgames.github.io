@@ -69,7 +69,7 @@ export interface ProgressEntry {
 
 // Newest first is not required; the page sorts by date. Dated articles are added automatically.
 export const progress: ProgressEntry[] = [
-  { date: '2026-12-12', project: 'tcg', title: 'Eryxian TCG beta', text: 'Beta on TestFlight and itch.io, planned for 12 to 17 December.', href: '/beta/', planned: true },
+  { date: '2026-12-12', project: 'tcg', title: 'Eryxian TCG beta', text: 'Beta on TestFlight and itch.io. It opens between 12 and 17 December and continues after that.', href: '/beta/', planned: true },
   { date: '2026-12-07', project: 'site', title: 'New eryxian.com', text: 'Rebuilt site with game pages, a tools section, a gallery with topics, and search.', href: '/tools/' },
   { date: '2026-12-06', project: 'tools', title: 'Quadwork 0.6.1', text: 'Quad-clean primitives and quad-preserving mesh operators for Blender.', href: '/tools/quadwork/' },
   { date: '2026-12-01', project: 'tools', title: 'Kurator 0.21', text: 'Local asset manager for artists and game developers.', href: '/tools/kurator/' },

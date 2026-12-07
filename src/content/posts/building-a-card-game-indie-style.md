@@ -34,6 +34,6 @@ For the digital game the system was simplified to a standard trading card game s
 - **August 2026.** A new faction, the first iOS build, events and tournaments, and twelve AI levels.
 - **September 2026.** The battle lab for automated balance testing, then garrisons, vehicles and bosses.
 - **October and November 2026.** All campaigns playable, localisation, items, perks and crafting.
-- **December 2026.** The beta, from 12 to 17 December.
+- **December 2026.** The beta opens in the week of 12 December.
 
 The full list is on the [development timeline](/devlog/). The task was large for a small team: singleplayer, balancing of mechanics, multiplayer, and the art. How we kept it testable is the subject of [Battle lab and custom tools](/battle-lab-and-custom-tools.html).

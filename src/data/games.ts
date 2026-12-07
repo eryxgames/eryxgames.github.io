@@ -40,7 +40,7 @@ export const games: Game[] = [
     id: 'eryxian-tcg',
     name: 'Eryxian TCG',
     status: 'beta',
-    statusLabel: 'Beta · 12–17 December',
+    statusLabel: 'Beta · opens week of 12 December',
     tagline: 'A strategic deckbuilding card game of cosmic horror.',
     summary:
       'A strategic deckbuilding card game of cosmic horror. Build a deck for your faction and play solo, arena and adventure modes, on phone, tablet and desktop. Print and play drafts let you try it at the table.',

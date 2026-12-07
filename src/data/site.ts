@@ -34,7 +34,7 @@ export const site = {
 export const announcement = {
   enabled: true,
   id: 'tcg-beta-2026-12',
-  text: 'Eryxian TCG beta opens 12 to 17 December.',
+  text: 'Eryxian TCG beta opens the week of 12 December.',
   cta: 'Join the beta',
   href: '/beta/',
 };

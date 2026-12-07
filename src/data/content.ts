@@ -32,7 +32,7 @@ export async function getPages(): Promise<Page[]> {
     title: e.data.title,
     description: e.data.description,
     date: e.data.date ? e.data.date.toISOString().slice(0, 16) : null,
-    updated: e.data.updated ?? null,
+    updated: e.data.updated instanceof Date ? fmtDate(e.data.updated.toISOString()) : e.data.updated ?? null,
     image: e.data.image ?? null,
     imageAlt: e.data.imageAlt ?? null,
     imageW: null,
@@ -57,6 +57,23 @@ export const tagNames: Record<string, string> = { story: 'Stories', development:
 
 const raw = import.meta.glob('../content/legacy/*.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 export const pageHtml = (slug: string) => raw[`../content/legacy/${slug}.html`];
+
+// Article stickers. Only one shows: Archived (set by hand), then Updated, then New.
+// Updated and New last 30 days. The page also hides them in the browser once they expire,
+// so they do not linger when the site is not rebuilt for a while.
+const STICKER_DAYS = 30;
+const DAY = 86400000;
+export function stickerOf(p: Page, now = Date.now()): { kind: 'archived' | 'updated' | 'new'; label: string; until?: string } | null {
+  if (p.kind !== 'post' || !p.date) return null;
+  if (p.archived) return { kind: 'archived', label: 'Archived' };
+  const published = Date.parse(p.date + (p.date.length === 16 ? 'Z' : ''));
+  const updated = p.updated ? Date.parse(p.updated.length === 10 ? p.updated : p.updated + ' UTC') : NaN;
+  if (updated - published > DAY && now < updated + STICKER_DAYS * DAY)
+    return { kind: 'updated', label: 'Updated', until: new Date(updated + STICKER_DAYS * DAY).toISOString() };
+  if (now < published + STICKER_DAYS * DAY)
+    return { kind: 'new', label: 'New', until: new Date(published + STICKER_DAYS * DAY).toISOString() };
+  return null;
+}
 
 export const fmtDate = (iso: string) =>
   new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });

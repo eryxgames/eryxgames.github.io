@@ -90,6 +90,10 @@ if (crumbs?.length) {
     <Footer />
     <Consent />
     <script is:inline>
+      // Hide New and Updated stickers whose 30 days have passed since the site was last built.
+      document.querySelectorAll('.sticker[data-until]').forEach(function (el) {
+        if (Date.now() > Date.parse(el.dataset.until)) el.remove();
+      });
       (function () {
         var bar = document.getElementById('announce');
         if (!bar) return;

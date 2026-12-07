@@ -1,0 +1,19 @@
+---
+// All events: now, upcoming and past. Entries are in src/data/events.ts.
+import Base from '../../../layouts/Base.astro';
+import Events from '../../../components/Events.astro';
+import { site } from '../../../data/site';
+const description = 'Events in the Eryxian games: beta tests, ranked duels, tournaments and other in-game events, with what is running now, what is coming and what has passed.';
+---
+<Base title="Events" description={description} path="/community/events/" crumbs={[{ name: 'Community', href: '/community/' }, { name: 'Events', href: '/community/events/' }]} nav="community">
+  <section class="section" style="padding-top: 40px; border-bottom: 0">
+    <div class="wrap">
+      <div class="stack" style="gap: 16px; margin-bottom: 48px; max-width: 720px">
+        <h1 style="font-size: clamp(38px, 5.5vw, 64px)">Events</h1>
+        <p class="muted">What is running in the games now, what is coming, and what has passed. Rules, standings and last-minute changes are announced on <a href={site.links.discord} style="color: var(--accent-2); font-weight: 600">Discord</a>.</p>
+      </div>
+      <Events past />
+      <p class="muted" style="margin-top: 48px">Looking for the design competitions? They are on the <a href="/community/#competitions" style="color: var(--accent-2); font-weight: 600">Community page</a>.</p>
+    </div>
+  </section>
+</Base>

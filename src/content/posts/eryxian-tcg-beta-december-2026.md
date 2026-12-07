@@ -1,6 +1,6 @@
 ---
-title: "Eryxian TCG beta opens 12 to 17 December"
-description: The beta of Eryxian TCG runs from 12 to 17 December on iOS TestFlight and itch.io, with the multiplayer server online for duels and more than 200 cards to play.
+title: "Eryxian TCG beta opens the week of 12 December"
+description: The beta of Eryxian TCG opens between 12 and 17 December on iOS TestFlight and itch.io, with the multiplayer server online for duels and more than 200 cards to play.
 date: 2026-12-07T12:00
 image: /media/posts/2/eryxgame-illustration01.webp
 imageAlt: Three Eryxian TCG cards showing drones and a war machine
@@ -9,11 +9,11 @@ section: tcg
 stream: news
 ---
 
-The beta of Eryxian TCG opens on **12 December** and runs until **17 December**. Builds go out on iOS through TestFlight and on itch.io.
+The beta of Eryxian TCG opens **between 12 and 17 December** and continues after that. Builds go out in stages during that week, on iOS through TestFlight and on itch.io.
 
 ## What is in the beta
 
-- **Multiplayer duels.** The multiplayer server will be online for the whole beta, with several modes of duels between players.
+- **Multiplayer duels.** The multiplayer server will be online, with several modes of duels between players. Ranked duels are part of the first week.
 - **Singleplayer adventures.** Adventures you play alone against the game.
 - **Solo arena.** Arena battles you play alone.
 - **Campaign scenarios.** Scenarios from the campaigns, to be tested from start to end.

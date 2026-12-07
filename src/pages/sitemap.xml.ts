@@ -11,7 +11,7 @@ export async function GET() {
   const allTags = await getTags();
   const pics = (list: GalleryItem[]) => list.filter((i) => !i.model && !i.video && !i.youtube);
   const urls: { loc: string; lastmod?: string; images?: GalleryItem[] }[] = [
-    { loc: '/' }, { loc: '/universe/' }, { loc: '/games/' }, { loc: '/tools/' }, { loc: '/devlog/' }, { loc: '/devlog/news/' }, { loc: '/devlog/notes/' }, { loc: '/beta/' }, { loc: '/tags/' }, { loc: '/press/' }, { loc: '/privacy/' },
+    { loc: '/' }, { loc: '/universe/' }, { loc: '/games/' }, { loc: '/tools/' }, { loc: '/devlog/' }, { loc: '/devlog/news/' }, { loc: '/devlog/notes/' }, { loc: '/beta/' }, { loc: '/community/' }, { loc: '/community/events/' }, { loc: '/tags/' }, { loc: '/press/' }, { loc: '/privacy/' },
     ...games.map((g) => ({ loc: `/games/${g.id}/` })),
     ...tools.map((t) => ({ loc: `/tools/${t.id}/`, lastmod: t.released })),
     ...activeTopics().map((t) => ({ loc: `/gallery/${t.id}/`, images: pics(itemsOf(t.id)) })),

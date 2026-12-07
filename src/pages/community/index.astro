@@ -1,0 +1,73 @@
+---
+// Community hub: where to talk, events and competitions.
+// Channels come from src/data/site.ts, events and competitions from src/data/events.ts.
+import Base from '../../layouts/Base.astro';
+import Events from '../../components/Events.astro';
+import { site } from '../../data/site';
+import { competitions } from '../../data/events';
+const L = site.links;
+const description = 'The Eryxian community: where to talk to the developer and other players, in-game events for Eryxian TCG, and design competitions from the Eryxian universe.';
+const channels = [
+  { name: 'Discord', href: L.discord, text: 'The main place. Beta access, event announcements, bug reports and talk with the developer.', primary: true },
+  { name: 'Telegram', href: L.telegram, text: 'News and announcements.' },
+  { name: 'itch.io', href: L.itch, text: 'Game builds and downloads.' },
+  { name: 'GitHub', href: L.github, text: 'Source code of the open games and tools.' },
+  { name: 'GitHub Discussions', href: L.discussions, text: 'Questions and ideas about the universe and the open projects.' },
+  { name: 'Lore wiki', href: L.wiki, text: 'The world, civilisations, eras and technology.' },
+  { name: 'YouTube', href: L.youtube, text: 'Videos.' },
+  { name: 'Instagram', href: L.instagram, text: 'Art and pictures.' },
+  { name: 'X', href: L.x, text: 'Short updates.' },
+];
+---
+<Base title="Community" description={description} path="/community/" crumbs={[{ name: 'Community', href: '/community/' }]} nav="community">
+  <section class="section" style="padding-top: 40px">
+    <div class="wrap">
+      <div class="stack" style="gap: 16px; margin-bottom: 48px; max-width: 720px">
+        <h1 style="font-size: clamp(38px, 5.5vw, 64px)">Community</h1>
+        <p class="muted">Talk to the developer and other players, follow the events, and hear about new builds first.</p>
+      </div>
+      <div class="section-head"><div class="stack"><span class="mono eyebrow">Where to talk</span><h2>Channels</h2></div></div>
+      <ul class="linklist">
+        {channels.map((c) => <li><a href={c.href} class:list={{ 'is-primary': c.primary }}>{c.name}<span>{c.text}</span></a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="events">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="stack">
+          <span class="mono eyebrow">Events</span>
+          <h2>In-game events</h2>
+          <p class="muted" style="max-width: 640px">Beta tests, ranked duels and other events in the games. Rules, standings and last-minute changes are announced on Discord.</p>
+        </div>
+        <a class="btn btn--ghost btn--small" href="/community/events/">All events</a>
+      </div>
+      <Events />
+    </div>
+  </section>
+
+  <section class="section" id="competitions" style="border-bottom: 0">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="stack">
+          <span class="mono eyebrow">Competitions</span>
+          <h2>Design competitions</h2>
+          <span class="mono" style="color: var(--warn)">{competitions.status}</span>
+          <p class="muted" style="max-width: 640px">{competitions.intro}</p>
+        </div>
+      </div>
+      <ul class="comp">
+        {competitions.sections.map((s) => <li><strong>{s.title}</strong><span>{s.text}</span></li>)}
+      </ul>
+      <p class="muted" style="margin-top: 28px">Would you take part? Tell us on <a href={L.discord} style="color: var(--accent-2); font-weight: 600">Discord</a>. It helps us decide what to run first.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .linklist a.is-primary { border-color: var(--accent); }
+  .comp { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .comp li { display: flex; flex-direction: column; gap: 8px; padding: 22px 24px; border: 1px dashed var(--line-2); border-radius: var(--radius); }
+  .comp strong { font-family: var(--font-display); font-size: 19px; color: var(--heading); }
+  .comp span { font-size: 15px; color: var(--muted); line-height: 1.55; }
+</style>
