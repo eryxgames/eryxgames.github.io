@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolCard from '../../components/ToolCard.astro';
+import { site } from '../../data/site';
+import { tools, toolGroups, moreTools } from '../../data/tools';
+const description = 'Free, open-source tools and research from the Eryxian workshop: rule-based character animation, map and card utilities, and research tools for game sound and music.';
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Tools and research', description, url: site.url + '/tools/',
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: tools.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: `${site.url}/tools/${t.id}/` })),
+  },
+};
+---
+<Base title="Tools and research" description={description} path="/tools/" jsonLd={jsonLd} crumbs={[{ name: 'Tools', href: '/tools/' }]} nav="tools">
+  <section class="section" style="padding-top: 40px">
+    <div class="wrap">
+      <div class="stack" style="gap: 16px; margin-bottom: 48px; max-width: 720px">
+        <h1 style="font-size: clamp(38px, 5.5vw, 64px)">Tools and research</h1>
+        <p class="muted">Tools made while building the Eryxian games, and the research behind them. All of them are free and open source. Each one has a short page here with a demo, the code and how to cite it.</p>
+      </div>
+      {toolGroups.map((g) => (
+        <div class="tool-group" id={g.id}>
+          <div class="section-head">
+            <div class="stack">
+              <h2>{g.title}</h2>
+              <p class="muted" style="max-width: 640px">{g.intro}</p>
+            </div>
+            {g.home && <a class="btn btn--ghost btn--small" href={g.home.href}>{g.home.label}</a>}
+          </div>
+          <div class="grid">{tools.filter((t) => t.group === g.id).map((t) => <ToolCard tool={t} />)}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="section section--alt" style="border-bottom: 0">
+    <div class="wrap">
+      <div class="section-head"><div class="stack"><span class="mono eyebrow">More</span><h2>Other utilities and sources</h2></div></div>
+      <ul class="linklist">{moreTools.map((t) => <li><a href={t.href}>{t.label}<span>{t.note}</span></a></li>)}</ul>
+    </div>
+  </section>
+</Base>
+<style>
+  .tool-group + .tool-group { margin-top: 72px; }
+</style>

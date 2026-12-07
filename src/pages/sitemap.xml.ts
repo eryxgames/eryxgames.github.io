@@ -1,13 +1,15 @@
 import { site } from '../data/site';
 import { games } from '../data/games';
+import { tools } from '../data/tools';
 import { getPages, getTags, pageUrl } from '../data/content';
 
 export async function GET() {
   const pages = await getPages();
   const allTags = await getTags();
   const urls: { loc: string; lastmod?: string }[] = [
-    { loc: '/' }, { loc: '/universe/' }, { loc: '/games/' }, { loc: '/devlog/' }, { loc: '/beta/' }, { loc: '/tags/' }, { loc: '/press/' }, { loc: '/privacy/' },
+    { loc: '/' }, { loc: '/universe/' }, { loc: '/games/' }, { loc: '/tools/' }, { loc: '/devlog/' }, { loc: '/beta/' }, { loc: '/tags/' }, { loc: '/press/' }, { loc: '/privacy/' },
     ...games.map((g) => ({ loc: `/games/${g.id}/` })),
+    ...tools.map((t) => ({ loc: `/tools/${t.id}/`, lastmod: t.released })),
     ...pages.map((p) => ({ loc: pageUrl(p), lastmod: p.date ? p.date.slice(0, 10) : undefined })),
     ...allTags.map((t) => ({ loc: `/tags/${t}/` })),
   ];
