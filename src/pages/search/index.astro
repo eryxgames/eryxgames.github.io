@@ -1,0 +1,47 @@
+---
+// Site search. The index is made by Pagefind at the end of "npm run build" from the built pages,
+// so the search works on the built site (npm run preview) and not in "npm run dev".
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Search" description="Search the Eryxian site: games, lore, tools, devlog and gallery." path="/search/" crumbs={[{ name: 'Search', href: '/search/' }]} nav="search" noindex>
+  <section class="section" style="padding-top: 40px">
+    <div class="wrap narrow stack" style="gap: 24px">
+      <h1 style="font-size: clamp(36px, 5vw, 56px)">Search</h1>
+      <div id="search"></div>
+      <p class="muted" id="search-off" hidden>Search is available on the published site. In the local preview, run <code>npm run build</code> and <code>npm run preview</code> first.</p>
+      <noscript><p class="muted">Search needs JavaScript. You can also browse the <a href="/tags/">tags</a>.</p></noscript>
+    </div>
+  </section>
+</Base>
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+<script is:inline>
+  (function () {
+    var s = document.createElement('script');
+    s.src = '/pagefind/pagefind-ui.js';
+    s.onload = function () {
+      new PagefindUI({ element: '#search', showSubResults: true, showImages: false, resetStyles: false, autofocus: true, pageSize: 8 });
+      var q = new URLSearchParams(location.search).get('q');
+      var input = document.querySelector('#search input');
+      if (q && input) { input.value = q; input.dispatchEvent(new Event('input', { bubbles: true })); }
+    };
+    s.onerror = function () { document.getElementById('search-off').hidden = false; };
+    document.head.appendChild(s);
+  })();
+</script>
+<style is:global>
+  #search {
+    --pagefind-ui-scale: 0.9;
+    --pagefind-ui-primary: var(--accent-2);
+    --pagefind-ui-text: var(--text);
+    --pagefind-ui-background: var(--surface);
+    --pagefind-ui-border: var(--line-2);
+    --pagefind-ui-tag: var(--surface);
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: 6px;
+    --pagefind-ui-font: inherit;
+  }
+  #search .pagefind-ui__result-link { color: var(--heading); }
+  #search .pagefind-ui__result-excerpt { color: var(--muted); }
+  #search mark { background: rgba(240, 100, 47, 0.28); color: var(--heading); border-radius: 2px; padding: 0 2px; }
+  #search .pagefind-ui__search-input { color: var(--heading); }
+</style>

@@ -125,12 +125,19 @@ export const galleryItems: GalleryItem[] = [
   { id: 'surface-forgehauler-3d-model', title: 'Surface Forgehauler (TAM-FH Mk. I)', note: '3D model', type: 'model', topics: ['ships-and-vehicles'], src: 'https://res.cloudinary.com/dnfbskuf4/image/upload/v1774213625/haulerforge-jpg-sketchfab-model_tbruob.jpg', model: '4fd0c290089f41da9a7ee0db9059f78a' },
   { id: 'surface-forgehauler-front', title: 'Surface Forgehauler (TAM-FH Mk. I)', note: 'Render, front view', type: 'render', topics: ['ships-and-vehicles'], src: 'https://res.cloudinary.com/dnfbskuf4/image/upload/v1774213740/01_bya9pk.jpg' },
   { id: 'surface-forgehauler-back', title: 'Surface Forgehauler (TAM-FH Mk. I)', note: 'Render, back view', type: 'render', topics: ['ships-and-vehicles'], src: 'https://res.cloudinary.com/dnfbskuf4/image/upload/v1774213738/01back_jzuzyg.jpg' },
-  { id: 'collective-cyborg-3d-model', title: 'Collective cyborg', note: '3D model', type: 'model', topics: ['characters', 'the-collective'], src: 'https://res.cloudinary.com/dnfbskuf4/image/upload/v1774226513/corecyborg-sketchfab-model_gxkbgb.jpg', model: '11cdc4347d38485897bcfc398b9d839c' },
+  { id: 'meltdown-enforcer-3d-model', title: 'Meltdown Enforcer', note: '3D model', type: 'model', topics: ['characters', 'the-collective'], src: 'https://res.cloudinary.com/dnfbskuf4/image/upload/v1774226513/corecyborg-sketchfab-model_gxkbgb.jpg', model: '11cdc4347d38485897bcfc398b9d839c' },
   { id: 'neurokron-master-3d-model', title: 'Neurokron Master', note: '3D model, conceptual sketch', type: 'model', topics: ['characters', 'the-collective'], src: 'https://res.cloudinary.com/dnfbskuf4/image/upload/v1774283104/neurokron_c618gb.png', model: 'b481ba2b6e27409aaa75464b4fd465b5' },
   // add-gallery puts new entries above this line
 ];
 
 export const galleryHub = '/development-and-worldbuilding-gallery.html';
+
+// Large picture at the top of the gallery hub. It is also the preview when the gallery is shared.
+// One picture is shown as it is; with two or three the hub cross-fades between them.
+// Each needs a smaller "-800.webp" version beside it (npm run add-image makes both).
+export const galleryHero = [
+  { src: '/media/posts/7/worldbuilding-bp-illus05bc.webp', alt: 'Eryxian cyborg exosuit design for Eryxian TTRPG, blueprint illustration.', width: 1570, height: 672 },
+];
 export const itemsOf = (topic: string) => galleryItems.filter((i) => i.topics.includes(topic));
 export const activeTopics = () => galleryTopics.filter((t) => itemsOf(t.id).length > 0);
 export const getTopic = (id: string) => galleryTopics.find((t) => t.id === id);

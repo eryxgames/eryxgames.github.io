@@ -2,11 +2,11 @@
 // Gallery hub. It keeps the address of the old gallery article. The pictures are in src/data/gallery.ts.
 import Base from '../layouts/Base.astro';
 import Gallery from '../components/Gallery.astro';
+import Slideshow from '../components/Slideshow.astro';
 import { site } from '../data/site';
-import { legacyPages } from '../data/content';
-import { galleryItems, galleryTopics, activeTopics, itemsOf, coverOf, thumbOf, fullOf, itemAlt, galleryHub } from '../data/gallery';
+import { galleryItems, galleryTopics, activeTopics, itemsOf, coverOf, thumbOf, fullOf, itemAlt, galleryHub, galleryHero } from '../data/gallery';
 
-const page = legacyPages.find((p) => p.slug === 'development-and-worldbuilding-gallery')!;
+const hero = galleryHero[0];
 const title = 'Worldbuilding Gallery';
 const description = 'Concept art, blueprints, sketches, renders and 3D models from the development of the Eryxian universe and its games.';
 const topics = activeTopics();
@@ -19,12 +19,15 @@ const jsonLd = {
   })),
 };
 ---
-<Base title={title} description={description} path={galleryHub} image={page.image ?? undefined} jsonLd={jsonLd} crumbs={[{ name: 'Gallery', href: galleryHub }]} nav="gallery">
+<Base title={title} description={description} path={galleryHub} image={hero.src} imageSize={[hero.width, hero.height]} imageAlt={hero.alt} jsonLd={jsonLd} crumbs={[{ name: 'Gallery', href: galleryHub }]} nav="gallery">
   <section class="section" style="padding-top: 40px; padding-bottom: 56px">
     <div class="wrap">
-      <div class="stack" style="gap: 16px; margin-bottom: 40px; max-width: 760px">
+      <div class="stack" style="gap: 16px; margin-bottom: 32px; max-width: 760px">
         <h1 style="font-size: clamp(38px, 5.5vw, 64px)">{title}</h1>
         <p class="muted">A look into how the Eryxian world is made: concept art, sketches, blueprints, AI-augmented renders and 3D models. The design process is iterative, so the gallery keeps growing with the world.</p>
+      </div>
+      <div class="gal-hero" style={`aspect-ratio: ${hero.width} / ${hero.height}`}>
+        <Slideshow images={galleryHero} sizes="(max-width: 1200px) 100vw, 1136px" eager />
       </div>
       <div class="grid topic-grid">
         {topics.map((t) => {
@@ -56,6 +59,7 @@ const jsonLd = {
   </section>
 </Base>
 <style>
+  .gal-hero { margin-bottom: 40px; border-radius: var(--radius); border: 1px solid var(--line); overflow: hidden; }
   .topic-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
   .topic-grid .card__media { height: 150px; }
   .topic-grid .card__body { padding: 16px 18px; gap: 6px; }

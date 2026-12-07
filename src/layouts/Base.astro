@@ -73,7 +73,7 @@ if (crumbs?.length) {
       </div>
     )}
     <Header current={nav} />
-    <main id="main">
+    <main id="main" data-pagefind-body={noindex ? undefined : true}>
       {crumbs?.length && (
         <nav class="wrap crumbs mono" aria-label="Breadcrumb">
           <a href="/">Home</a>

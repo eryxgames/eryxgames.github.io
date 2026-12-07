@@ -69,6 +69,8 @@ This converts the picture, saves it in `public/media/gallery/` and adds the entr
 
 A picture hosted elsewhere, a video or a 3D model: copy an existing line in `galleryItems` and change it. Use `video: 'https://.../clip.mp4'`, `youtube: 'VIDEO_ID'` or `model: 'SKETCHFAB_ID'`, with `src` as the poster picture. Add `shape: 'portrait'` for a tall picture whose size is not given.
 
+The large picture at the top of the gallery is `galleryHero` in the same file. Prepare a new one with `npm run add-image -- "C:\path\picture.png" gallery` and put its address there. With two or three pictures in the list the gallery cross-fades between them.
+
 A new topic: add it to `galleryTopics` with a title, a description and an intro. Its page and its card on the hub appear once one picture uses it. Do not change a topic `id` after its page has been shared.
 
 ## Add or change a tool
@@ -80,8 +82,13 @@ Each tool has one entry in `src/data/tools.ts`. An entry makes a page at `/tools
 3. A screenshot or GIF: save it in `public/media/tools/` and set `shot: { src, alt, width, height }`. A YouTube clip: set `video: { id, title }`.
 4. Buttons come from `demo`, `repo` and `docs`. The "How to cite" block appears when `cite` is set. Add `doi: '10.5281/zenodo...'` there once a release is archived, and update `version` and `released` with each release.
 5. `related` lists the ids of other tools shown at the bottom.
+6. `group` puts the tool into a section of `/tools/`. The sections are in `toolGroups` at the top of the file. To add one, for example AI tools, add an entry there and add its id to the `group` line of the `Tool` type.
 
 Do not change an `id` after the page has been shared, because the address would change. After the site is live, a new preview can be checked with the post preview of the network, and some networks keep the old picture for a few days.
+
+## Search
+
+The search page (`/search/`) uses an index that `npm run build` makes from the finished pages, so new pages are found without any extra step. It works on the live site and in `npm run preview`, and not in `npm run dev`. Pages marked `noindex` are left out.
 
 ## Change an existing article
 

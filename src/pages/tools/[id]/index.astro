@@ -16,8 +16,8 @@ const related = tool.related.map(getTool).filter((t): t is Tool => !!t);
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: tool.name, description: tool.summary, url: site.url + url,
   image: site.url + tool.card,
-  applicationCategory: tool.group === 'sound' ? 'MultimediaApplication' : 'DeveloperApplication',
-  operatingSystem: 'Any (web browser)',
+  applicationCategory: { game: 'DeveloperApplication', sound: 'MultimediaApplication', productivity: 'UtilitiesApplication', '3d': 'DesignApplication' }[tool.group],
+  operatingSystem: tool.os ?? 'Any (web browser)',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   softwareVersion: tool.version, datePublished: tool.released, license: tool.license ? `https://spdx.org/licenses/${tool.license}.html` : undefined,
   sameAs: [tool.repo, tool.demo?.href].filter(Boolean),
@@ -34,7 +34,7 @@ const jsonLd = {
         <p class="lead">{tool.tagline}</p>
         <div class="btn-row">
           {tool.demo && <a class="btn btn--primary" href={tool.demo.href}>{tool.demo.label}</a>}
-          <a class="btn btn--ghost" href={tool.repo}>GitHub</a>
+          <a class:list={['btn', tool.demo ? 'btn--ghost' : 'btn--primary']} href={tool.repo}>GitHub</a>
           {tool.docs && <a class="btn btn--ghost" href={tool.docs.href}>{tool.docs.label}</a>}
           {cite && <a class="btn btn--ghost" href="#cite">How to cite</a>}
         </div>
@@ -105,7 +105,7 @@ const jsonLd = {
         <a class="btn btn--ghost btn--small" href="/tools/">All tools</a>
       </div>
       <div class="grid">{related.map((t) => <ToolCard tool={t} />)}</div>
-      {group.home && <p class="muted" style="margin-top: 32px">{tool.name} is part of <a href={group.home.href}>{group.home.label}</a>, where the sound research is collected.</p>}
+      {group.home && <p class="muted" style="margin-top: 32px">{tool.name} is part of <a href={group.home.href}>{group.home.label}</a>{group.homeNote && `, ${group.homeNote}`}.</p>}
     </div>
   </section>
 </Base>
