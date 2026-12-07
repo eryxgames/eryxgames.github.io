@@ -1,0 +1,62 @@
+---
+// Every article page, published at /<slug>.html.
+// Carried-over pages: metadata in src/data/pages.json, body in src/content/legacy/<slug>.html.
+// New articles: Markdown files in src/content/posts/.
+import Base from '../layouts/Base.astro';
+import Prose from '../components/Prose.astro';
+import { site } from '../data/site';
+import { render } from 'astro:content';
+import '../styles/prose.css';
+import '../styles/legacy-content.css';
+import { getPages, pageHtml, pageUrl, fmtDate, sectionCrumb, tagNames, type Page } from '../data/content';
+
+export async function getStaticPaths() {
+  return (await getPages()).map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+const { page } = Astro.props as { page: Page };
+const url = pageUrl(page);
+const Content = page.entry ? (await render(page.entry)).Content : null;
+const all = await getPages();
+const parent = page.parent ? all.find((p) => p.slug === page.parent) : undefined;
+const crumbs = [...sectionCrumb[page.section], ...(parent ? [{ name: parent.title, href: pageUrl(parent) }] : []), { name: page.title, href: url }];
+const navId = page.slug === 'development-and-worldbuilding-gallery' ? 'gallery' : page.section === 'tcg' || page.section === 'ttrpg' ? 'games' : page.section;
+const jsonLd = page.kind === 'post'
+  ? {
+      '@context': 'https://schema.org', '@type': 'Article', headline: page.title, description: page.description,
+      datePublished: page.date, mainEntityOfPage: site.url + url,
+      image: page.image ? site.url + page.image : undefined,
+      author: { '@type': 'Person', name: site.creator }, publisher: { '@type': 'Organization', name: site.author },
+    }
+  : { '@context': 'https://schema.org', '@type': 'WebPage', name: page.title, description: page.description, url: site.url + url };
+---
+<Base title={page.title} description={page.description} path={url} type={page.kind === 'post' ? 'article' : 'website'} image={page.image ?? undefined} jsonLd={jsonLd} crumbs={crumbs} nav={navId}>
+  <article>
+    <header class="wrap narrow page-head">
+      {page.date && <time class="mono muted" datetime={page.date}>{fmtDate(page.date)}</time>}
+      <h1>{page.title}</h1>
+    </header>
+    {page.image && (
+      <div class="wrap page-figure">
+        <img src={page.image} srcset={page.imageW ? `${page.image.replace('.webp', '-800.webp')} 800w, ${page.image} ${page.imageW}w` : undefined} sizes={page.imageW ? '(max-width: 1200px) 100vw, 1136px' : undefined} width={page.imageW} height={page.imageH} alt={page.imageAlt ?? ''} fetchpriority="high" />
+      </div>
+    )}
+    <div class="wrap narrow page-body">
+      {Content ? <div class="prose"><Content /></div> : <Prose html={pageHtml(page.slug)} />}
+      {Content && <script is:inline src="/js/content.js" defer></script>}
+      {(page.updated || page.tags.length > 0) && (
+        <footer class="page-foot mono muted">
+          {page.updated && <span>Updated {page.updated}</span>}
+          {page.tags.map((t) => <a href={`/tags/${t}/`}>#{tagNames[t] ?? t}</a>)}
+        </footer>
+      )}
+    </div>
+  </article>
+</Base>
+<style>
+  .page-head { padding-top: 40px; padding-bottom: 32px; display: flex; flex-direction: column; gap: 16px; }
+  .page-head h1 { font-size: clamp(34px, 5vw, 56px); }
+  .page-figure img { width: 100%; display: block; border-radius: var(--radius); border: 1px solid var(--line); }
+  .page-body { padding-top: 40px; padding-bottom: 88px; }
+  .page-foot { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .page-foot a { color: var(--accent-2); }
+</style>

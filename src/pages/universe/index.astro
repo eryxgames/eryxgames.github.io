@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+import { games } from '../../data/games';
+import { legacyPages as pages, pageUrl } from '../../data/content';
+const pick = (slug: string) => pages.find((p) => p.slug === slug)!;
+const lore = ['the-story-of-eryx-a-lovecraftian-fable', 'xenotikon-eryxian-ecosystem-2', 'eryxian-xenotikon', 'eryxian-ttrpg-universe-overview', 'equipment-catalog', 'development-and-worldbuilding-gallery'].map(pick);
+---
+<Base title="The Eryxian universe" description="The Eryxian universe: an open-source science fantasy setting grounded in physics. Start with the story of Eryxia, the Xenotikon of its lifeforms and the lore wiki." path="/universe/" image="/media/posts/20/xenotikon-illus02.webp" crumbs={[{ name: 'Universe', href: '/universe/' }]} nav="universe">
+  <section class="section" style="padding-top: 40px">
+    <div class="wrap">
+      <div class="stack" style="gap: 18px; max-width: 760px; margin-bottom: 40px">
+        <h1 style="font-size: clamp(38px, 5.5vw, 64px)">The Eryxian universe</h1>
+        <p style="font-size: 19px; color: #c9ced8">A sci-fi fantasy world grounded in physics and explorative science. This open-source universe is the backdrop for a series of free-to-play games, interactive fiction and stories, and it is constantly expanding.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href={site.links.wiki}>Open the lore wiki</a>
+          <a class="btn btn--ghost" href="/the-story-of-eryx-a-lovecraftian-fable.html">Read the story</a>
+        </div>
+      </div>
+      <img src="/media/posts/20/xenotikon-illus02.webp" srcset="/media/posts/20/xenotikon-illus02-800.webp 800w, /media/posts/20/xenotikon-illus02.webp 1571w" sizes="(max-width: 1200px) 100vw, 1136px" width="1571" height="672" alt="Lifeforms of Eryxia: giant gastropoids, winged insects and a red xenohyena" style="width: 100%; display: block; border-radius: var(--radius); border: 1px solid var(--line)" fetchpriority="high" />
+    </div>
+  </section>
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="section-head"><div class="stack"><span class="mono eyebrow">Lore</span><h2>Start here</h2></div></div>
+      <ul class="linklist">{lore.map((p) => <li><a href={pageUrl(p)}>{p.title}<span>{p.description}</span></a></li>)}</ul>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div class="stack"><span class="mono eyebrow">How the games fit</span><h2>One story, told six ways</h2></div></div>
+      <ul class="linklist">{games.map((g) => <li><a href={`/games/${g.id}/`}>{g.name}<span>{g.universe}</span></a></li>)}</ul>
+    </div>
+  </section>
+</Base>

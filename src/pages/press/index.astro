@@ -1,0 +1,109 @@
+---
+import Base from '../../layouts/Base.astro';
+import MediaSection from '../../components/MediaSection.astro';
+import { site } from '../../data/site';
+import { games, getGame } from '../../data/games';
+const tcg = getGame('eryxian-tcg');
+const L = site.links;
+const facts = [
+  ['Game', tcg.name],
+  ['Developer', `${site.author} (${site.creator})`],
+  ['Genre', tcg.genre],
+  ['Setting', 'The Eryxian universe, an open-source science fantasy world'],
+  ['Platforms', tcg.platforms!.join(', ')],
+  ['Price', 'Free to play'],
+  ['Beta', '12 to 17 December 2026, on iOS TestFlight and itch.io'],
+  ['Website', 'eryxian.com'],
+];
+const assets = [
+  { file: 'eryxian-logo.png', label: 'Eryxian logo', note: 'PNG, transparent, 1293 × 400', dark: true },
+  { file: 'eryxian-tcg-key-art-cards.jpg', label: 'Eryxian TCG key art: cards', note: 'JPG, 1600 × 960' },
+  { file: 'eryxian-tcg-key-art-beta.jpg', label: 'Eryxian TCG key art: beta', note: 'JPG, 1600 × 960' },
+  { file: 'eryxian-universe-lifeforms.jpg', label: 'Lifeforms of Eryxia', note: 'JPG, 1571 × 672' },
+  { file: 'eryxian-exosuit-blueprint.jpg', label: 'Exosuit blueprint', note: 'JPG, 1570 × 672' },
+];
+---
+<Base title="Press kit" description="Press kit for Eryxian TCG and the Eryxian universe: fact sheet, descriptions, logo, key art, screenshots, videos and contact." path="/press/" image={tcg.image!.src} crumbs={[{ name: 'Press kit', href: '/press/' }]}>
+  <section class="section" style="padding-top: 40px">
+    <div class="wrap">
+      <div class="stack" style="gap: 16px; max-width: 760px; margin-bottom: 40px">
+        <h1 style="font-size: clamp(38px, 5.5vw, 64px)">Press kit</h1>
+        <p style="font-size: 19px; color: #c9ced8">Facts, descriptions and images for writing about Eryxian TCG and the other games of the Eryxian universe.</p>
+      </div>
+      <div class="press">
+        <div class="press__facts">
+          <h2 style="font-size: 26px; margin-bottom: 20px">Fact sheet</h2>
+          <dl>{facts.map(([k, v]) => <><dt class="mono">{k}</dt><dd>{v}</dd></>)}</dl>
+          <div class="btn-row" style="margin-top: 24px">
+            <a class="btn btn--primary btn--small" href="/games/eryxian-tcg/">Game page</a>
+            <a class="btn btn--ghost btn--small" href={L.itch}>itch.io</a>
+            <a class="btn btn--ghost btn--small" href={L.youtube}>YouTube</a>
+          </div>
+        </div>
+        <div class="press__text stack">
+          <h2 style="font-size: 26px">Description</h2>
+          <p class="mono eyebrow">In one sentence</p>
+          <p>{tcg.summary}</p>
+          <p class="mono eyebrow" style="margin-top: 12px">In full</p>
+          {tcg.body.map((p) => <p>{p}</p>)}
+          <p class="mono eyebrow" style="margin-top: 12px">The universe</p>
+          <p>{site.description}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="stack"><span class="mono eyebrow">Downloads</span><h2>Logo and key art</h2></div>
+      </div>
+      <div class="assets">
+        {assets.map((a) => (
+          <a class="card" href={`/press/${a.file}`} download>
+            <div class:list={['asset__img', { 'asset__img--logo': a.dark }]}><img src={`/press/${a.file}`} alt={a.label} loading="lazy" /></div>
+            <div class="card__body" style="padding: 18px 20px; gap: 6px"><h3 style="font-size: 17px">{a.label}</h3><span class="mono muted">{a.note} · Download</span></div>
+          </a>
+        ))}
+      </div>
+      <p class="muted" style="margin-top: 28px; font-size: 15px; max-width: 760px">These images may be used in articles, videos and streams about Eryxian games. Please do not alter the logo.</p>
+    </div>
+  </section>
+
+  <MediaSection game={tcg} />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div class="stack"><span class="mono eyebrow">More</span><h2>All games in the universe</h2></div></div>
+      <ul class="linklist">{games.map((g) => <li><a href={`/games/${g.id}/`}>{g.name}<span>{g.tagline}</span></a></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section section--alt" style="border-bottom: 0">
+    <div class="wrap narrow stack" style="gap: 16px">
+      <h2>Contact</h2>
+      {site.contactEmail
+        ? <p>For interviews, review builds and other requests, write to <a href={`mailto:${site.contactEmail}`} style="text-decoration: underline">{site.contactEmail}</a>.</p>
+        : <p class="muted">For interviews, review builds and other requests, reach the developer on Discord or GitHub Discussions.</p>}
+      <div class="btn-row">
+        <a class="btn btn--ghost btn--small" href={L.discord}>Discord</a>
+        <a class="btn btn--ghost btn--small" href={L.discussions}>GitHub Discussions</a>
+        <a class="btn btn--ghost btn--small" href={L.x}>X</a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .press { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
+  .press__facts { flex: 1 1 360px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; }
+  .press__text { flex: 1.4 1 420px; gap: 14px; color: #d5d9e0; }
+  dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 12px 20px; }
+  dt { color: var(--muted); padding-top: 5px; }
+  dd { margin: 0; font-size: 16px; }
+  .assets { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+  .asset__img { height: 160px; background: #05070b; overflow: hidden; }
+  .asset__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .asset__img--logo { display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .asset__img--logo img { object-fit: contain; }
+  @media (max-width: 640px) { .press__facts { padding: 24px; } dl { grid-template-columns: 1fr; gap: 2px; } dd { margin-bottom: 12px; } }
+</style>

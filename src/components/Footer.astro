@@ -1,0 +1,51 @@
+---
+import { site } from '../data/site';
+const L = site.links;
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <div class="stack" style="gap: 10px">
+      <span class="mono eyebrow">Explore</span>
+      <a href="/universe/">Universe</a>
+      <a href="/games/">Games</a>
+      <a href="/devlog/">Devlog</a>
+      <a href="/development-and-worldbuilding-gallery.html">Gallery</a>
+      <a href="/beta/">Join the beta</a>
+    </div>
+    <div class="stack" style="gap: 10px">
+      <span class="mono eyebrow">Sources</span>
+      <a href="/tools/">Tools</a>
+      <a href={L.wiki}>Lore wiki</a>
+      <a href={L.github}>GitHub</a>
+      <a href={L.itch}>itch.io</a>
+      <a href="/github-and-wiki-sources.html">All sources</a>
+    </div>
+    <div class="stack" style="gap: 10px">
+      <span class="mono eyebrow">Follow</span>
+      <a href={L.discord}>Discord</a>
+      <a href={L.telegram}>Telegram</a>
+      <a href={L.youtube}>YouTube</a>
+      <a href={L.instagram}>Instagram</a>
+      <a href={L.x}>X</a>
+    </div>
+    <div class="stack" style="gap: 10px">
+      <span class="mono eyebrow">Site</span>
+      <a href="/feed.xml">RSS feed</a>
+      <a href="/press/">Press kit</a>
+      <a href="/privacy/">Privacy</a>
+      <button type="button" class="linkish" data-consent-open>Cookie settings</button>
+    </div>
+  </div>
+  <div class="wrap site-footer__base">
+    <span>© {year} {site.author}. Created by {site.creator}.</span>
+  </div>
+</footer>
+<style>
+  .site-footer { border-top: 1px solid var(--line); font-size: 15px; }
+  .site-footer__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 32px; padding-top: 48px; padding-bottom: 32px; }
+  .site-footer a, .linkish { color: var(--muted); padding: 4px 0; }
+  .site-footer a:hover, .linkish:hover { color: var(--accent-2); }
+  .linkish { background: none; border: 0; font: inherit; text-align: left; cursor: pointer; }
+  .site-footer__base { padding-top: 20px; padding-bottom: 32px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+</style>

@@ -1,0 +1,114 @@
+---
+import Base from '../layouts/Base.astro';
+import GameCard from '../components/GameCard.astro';
+import Fireflies from '../components/Fireflies.astro';
+import PostCard from '../components/PostCard.astro';
+import { site } from '../data/site';
+import { games } from '../data/games';
+import { getPosts } from '../data/content';
+const posts = await getPosts();
+const [featured, ...rest] = games;
+const L = site.links;
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url, description: site.description },
+  {
+    '@context': 'https://schema.org', '@type': 'Organization', name: site.author, url: site.url,
+    logo: site.url + '/media/website/eryxian-new-edit-up.webp',
+    sameAs: [L.x, L.instagram, L.youtube, L.github, L.itch, L.discord, L.telegram],
+  },
+];
+---
+<Base path="/" jsonLd={jsonLd}>
+  <section class="hero" id="intro">
+    <Fireflies />
+    <div class="wrap hero__in">
+      <span class="mono eyebrow">An open-source science fiction universe</span>
+      <h1>Explore. Encounter. Evolve.</h1>
+      <p class="hero__lead">A sci-fi fantasy world grounded in physics and explorative science. It is the backdrop for free-to-play card games, a tabletop RPG, terminal games and stories.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/beta/">Join the Eryxian TCG beta</a>
+        <a class="btn btn--ghost" href="/universe/">Enter the universe</a>
+      </div>
+      <div class="mono tags"><span style="color: var(--ok)">Beta opens 12–17 December</span><span>iOS TestFlight</span><span>itch.io</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="games">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="stack"><span class="mono eyebrow">Games</span><h2>One universe, many ways in</h2></div>
+        <a href="/games/" style="font-weight: 600; color: var(--accent-2)">All games and tools</a>
+      </div>
+      <div class="grid">
+        <GameCard game={featured} wide />
+        {rest.map((g) => <GameCard game={g} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="universe">
+    <div class="wrap split">
+      <img class="split__img" src="/media/posts/20/xenotikon-illus02.webp" srcset="/media/posts/20/xenotikon-illus02-800.webp 800w, /media/posts/20/xenotikon-illus02.webp 1571w" sizes="(max-width: 900px) 100vw, 580px" width="1571" height="672" loading="lazy" alt="Lifeforms of Eryxia: giant gastropoids, winged insects and a red xenohyena" />
+      <div class="split__text stack">
+        <span class="mono eyebrow">The universe</span>
+        <h2>A world that selects for the extraordinary</h2>
+        <p class="muted">On the wastelands and jungles of Eryxia, humanity clings to survival beside the legacy of an ancient race. Every game here tells part of the same story.</p>
+        <ul class="linklist" style="grid-template-columns: repeat(2, minmax(0, 1fr))">
+          <li><a href="/xenotikon-eryxian-ecosystem-2.html">Xenotikon<span>What lives on Eryxia</span></a></li>
+          <li><a href="/the-story-of-eryx-a-lovecraftian-fable.html">The story<span>An evolving universe</span></a></li>
+          <li><a href="/development-and-worldbuilding-gallery.html">Gallery<span>Concept art and 3D models</span></a></li>
+          <li><a href={L.wiki}>Lore wiki<span>The full archive on GitHub</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="devlog">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="stack"><span class="mono eyebrow">Devlog</span><h2>Latest from development</h2></div>
+        <a href="/devlog/" style="font-weight: 600; color: var(--accent-2)">All posts and news</a>
+      </div>
+      <div class="grid">{posts.slice(0, 3).map((p) => <PostCard post={p} />)}</div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="community" style="border-bottom: 0">
+    <div class="wrap split" style="align-items: center">
+      <div class="split__text stack" style="gap: 14px">
+        <h2>Join the crew</h2>
+        <p class="muted">Talk to the developer, report bugs, and hear about new builds first.</p>
+      </div>
+      <div class="btn-row" style="flex: 1 1 420px">
+        <a class="btn btn--primary" href={L.discord}>Discord</a>
+        <a class="btn btn--ghost" href={L.telegram}>Telegram</a>
+        <a class="btn btn--ghost" href={L.youtube}>YouTube</a>
+        <a class="btn btn--ghost" href={L.instagram}>Instagram</a>
+        <a class="btn btn--ghost" href={L.x}>X</a>
+        <a class="btn btn--ghost" href={L.itch}>itch.io</a>
+        <a class="btn btn--ghost" href={L.github}>GitHub</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    position: relative; overflow: hidden;
+    background-image: linear-gradient(90deg, rgba(7, 9, 15, 0.92) 0%, rgba(7, 9, 15, 0.55) 55%, rgba(7, 9, 15, 0.15) 100%), linear-gradient(0deg, var(--bg) 0%, rgba(7, 9, 15, 0) 28%), var(--hero-image);
+    background-size: cover; background-position: var(--hero-position);
+  }
+  .hero__in { position: relative; padding-top: 96px; padding-bottom: 64px; display: flex; flex-direction: column; gap: 26px; align-items: flex-start; }
+  .hero h1 { font-size: clamp(44px, 7vw, 88px); line-height: 1; max-width: 760px; }
+  .hero__lead { font-size: 19px; color: #c9ced8; max-width: 560px; }
+  .split { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+  .split__img { flex: 1 1 480px; min-width: 0; width: 100%; height: 400px; object-fit: cover; border-radius: var(--radius); }
+  .split__text { flex: 1 1 400px; gap: 20px; }
+  @media (max-width: 640px) {
+    .hero { background-position: 62% 20%; background-image: linear-gradient(0deg, var(--bg) 4%, rgba(7, 9, 15, 0.6) 55%, rgba(7, 9, 15, 0.4) 100%), var(--hero-image); }
+    .hero__in { padding-top: 72px; padding-bottom: 40px; gap: 18px; }
+    .hero__lead { font-size: 16px; }
+    .hero .btn { width: 100%; }
+    .split__img { height: 200px; }
+  }
+</style>

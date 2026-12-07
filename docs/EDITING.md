@@ -1,0 +1,115 @@
+# Editing eryxian.com
+
+This guide is for anyone changing the site by hand, and for an LLM asked to do it. Follow it step by step.
+
+## Before you start
+
+```
+git checkout main
+git pull
+npm install
+npm run dev
+```
+
+`npm run dev` shows the site at http://localhost:4321 and updates as you save files. Stop it with Ctrl+C.
+
+## Add a new article
+
+1. Copy `src/content/posts/_example.md` and rename the copy. The file name is the address: `ionthara-storyline.md` is published at `https://eryxian.com/ionthara-storyline.html`. Use lower-case letters, digits and hyphens only.
+2. Fill in the block between the `---` lines at the top:
+
+   | Field | Required | Meaning |
+   | --- | --- | --- |
+   | `title` | yes | Shown as the heading and in the browser tab |
+   | `description` | yes | One or two sentences, under 160 characters. Shown in search results and link previews |
+   | `date` | no | `2026-12-05`. With a date the article appears in the devlog, on the home page and in the feed. Without one it is a standalone page |
+   | `image` | no | Main picture, a path from `npm run add-image` |
+   | `imageAlt` | with `image` | What the picture shows |
+   | `tags` | no | `[story]`, `[development]`, `[download]`, or a new one |
+   | `section` | no | `devlog` (default), `universe`, `tcg` or `ttrpg`. Sets the breadcrumb and the highlighted menu item |
+
+3. Write the article below the block in Markdown. HTML is allowed too.
+4. A file whose name starts with `_` is a draft and is not published.
+
+## Add a picture
+
+```
+npm run add-image -- "C:\path\to\picture.png" posts/21
+```
+
+This writes `public/media/posts/21/picture.webp` and `picture-800.webp` and prints the lines to paste into the article. Use a new folder number, or a short name, for each article. Always write real alt text. Do not put PNG or JPG originals into the repository.
+
+Pictures hosted elsewhere (Cloudinary) can be used with their full `https://` address.
+
+## Add a video or a 3D model
+
+- A video file: `<video src="https://.../clip.mp4" poster="https://.../clip.jpg" controls muted playsinline preload="none"></video>`
+- A YouTube video in an `.astro` page: `<VideoEmbed id="YOUTUBE_ID" title="Trailer" poster="/media/..." />`. It loads YouTube only after a click.
+- Gallery panels, TCG cards, roadmap and catalog items: copy an existing block from a file in `src/content/legacy/` and change its text and addresses. Their styles are in `src/styles/legacy-content.css`.
+
+## Add screenshots and videos to a game
+
+1. Prepare each screenshot: `npm run add-image -- "C:\path\to\shot.png" games/eryxian-tcg`
+2. In `src/data/games.ts`, add it to the game's `screenshots` list: `{ src: '/media/games/eryxian-tcg/shot.webp', alt: 'What the screenshot shows' }`
+3. For a YouTube video, add `{ id: 'YOUTUBE_ID', title: 'Eryxian TCG gameplay', poster: '/media/games/eryxian-tcg/shot.webp' }` to the game's `videos` list. The `id` is the part after `v=` in the video's address.
+
+The game page and the press kit (`/press/`) show them as soon as the lists are not empty.
+
+## Add or change a tool
+
+Each tool has one entry in `src/data/tools.ts`. An entry makes a page at `/tools/<id>/` and a card on `/tools/`.
+
+1. Copy an existing entry and change the text. Keep it short: a one-line `tagline`, one or two paragraphs in `what`, one paragraph in `research` and, if you like, one in `why`.
+2. Make the preview image at 1200 by 630 pixels and save it as `public/media/tools/<id>-card.jpg`. This is the picture social networks show when the page is shared. To replace a preview, save the new picture under the same name.
+3. A screenshot or GIF: save it in `public/media/tools/` and set `shot: { src, alt, width, height }`. A YouTube clip: set `video: { id, title }`.
+4. Buttons come from `demo`, `repo` and `docs`. The "How to cite" block appears when `cite` is set. Add `doi: '10.5281/zenodo...'` there once a release is archived, and update `version` and `released` with each release.
+5. `related` lists the ids of other tools shown at the bottom.
+
+Do not change an `id` after the page has been shared, because the address would change. After the site is live, a new preview can be checked with the post preview of the network, and some networks keep the old picture for a few days.
+
+## Change an existing article
+
+- Articles carried over from the old site: the text is in `src/content/legacy/<slug>.html`, and the title, description, date and tags are in `src/data/pages.json`.
+- Articles written in Markdown: edit the file in `src/content/posts/`.
+
+Never rename a file of a published article. Its address would change and links from search engines would break. To retire a page, replace it with a redirect stub like `public/test-post.html`.
+
+## Change other things
+
+| What | Where |
+| --- | --- |
+| Announcement bar, links, active skin, analytics ID | `src/data/site.ts` |
+| Games: text, status, links, slideshow pictures (`slides`, up to two extra) | `src/data/games.ts` |
+| Tools and research: text, links, citation | `src/data/tools.ts` |
+| Menu | `src/components/Header.astro` |
+| Footer | `src/components/Footer.astro` |
+| Colours and skins | `src/styles/global.css` |
+| Home page | `src/pages/index.astro` |
+
+## Check and publish
+
+```
+npm run build
+```
+
+The build must finish without errors. Then:
+
+```
+git add -A
+git commit -m "Add article: Ionthara storyline"
+git push
+```
+
+A push to `main` rebuilds and publishes the site in about two minutes. Progress is under the Actions tab on GitHub.
+
+## Rules for an LLM editing this repository
+
+- Read this file first. Make the smallest change that does the job.
+- Keep every published address working. Do not rename or delete files in `src/content/legacy/`, `src/content/posts/` or entries in `src/data/pages.json` unless asked, and add a redirect stub if a page is removed.
+- Every page needs a unique `title` and `description`. Every image needs alt text that describes it.
+- Use names consistently: "Eryxian TCG", "Eryxian TTRPG", "Xenotikon", "CLIo".
+- Do not invent facts about the games, dates or lore. Ask, or take them from the project READMEs and the lore wiki.
+- Images go through `npm run add-image`. No PNG or JPG files over 200 KB in the repository.
+- Do not add tracking scripts, external fonts or other third-party requests. Analytics is loaded only by `src/components/Consent.astro` after consent.
+- Do not commit secrets, bot tokens or webhook addresses.
+- Run `npm run build` before committing and fix any error or warning it reports.

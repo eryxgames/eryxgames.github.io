@@ -1,0 +1,22 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+// New articles: one Markdown file per article in src/content/posts/.
+// The file name is the address: my-article.md is published at /my-article.html.
+// Files whose name starts with "_" are drafts and are not published.
+const posts = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/posts' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    date: z.coerce.date().optional(),
+    updated: z.string().optional(),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
+    tags: z.array(z.string()).default([]),
+    section: z.enum(['tcg', 'ttrpg', 'universe', 'devlog']).default('devlog'),
+  }),
+});
+
+export const collections = { posts };

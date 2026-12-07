@@ -1,0 +1,95 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Terminal from '../../../components/Terminal.astro';
+import Slideshow from '../../../components/Slideshow.astro';
+import MediaSection from '../../../components/MediaSection.astro';
+import { site } from '../../../data/site';
+import { games, statusColor, type Game } from '../../../data/games';
+
+export function getStaticPaths() {
+  return games.map((game) => ({ params: { id: game.id }, props: { game } }));
+}
+const { game } = Astro.props as { game: Game };
+const url = `/games/${game.id}/`;
+const primary = game.links.find((l) => l.primary) ?? game.links[0];
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'VideoGame', name: game.name, description: game.summary, url: site.url + url,
+  genre: game.genre, gamePlatform: game.platforms,
+  image: game.image ? site.url + game.image.src : undefined,
+  author: { '@type': 'Person', name: site.creator }, publisher: { '@type': 'Organization', name: site.author },
+};
+if (game.id === 'eryxian-ttrpg') (jsonLd as any)['@type'] = 'Game';
+---
+<Base title={game.name} description={game.summary} path={url} image={game.image?.src} jsonLd={jsonLd} crumbs={[{ name: 'Games', href: '/games/' }, { name: game.name, href: url }]} nav="games">
+  <section id="intro">
+    <div class="wrap game-hero">
+      <div class="game-hero__text stack">
+        <span class="mono badge" style={`color: ${statusColor[game.status]}`}>{game.statusLabel}</span>
+        <h1>{game.name}</h1>
+        <p class="lead">{game.tagline}</p>
+        <div class="btn-row">
+          {game.links.map((l) => <a class:list={['btn', l === primary ? 'btn--primary' : 'btn--ghost']} href={l.href}>{l.label}</a>)}
+        </div>
+        {game.platforms && <div class="mono tags">{game.platforms.map((p) => <span>{p}</span>)}</div>}
+      </div>
+      {game.image
+        ? <div class="game-hero__img"><Slideshow images={[game.image, ...(game.slides ?? [])]} sizes="(max-width: 900px) 100vw, 560px" eager /></div>
+        : game.terminal
+          ? <div class="game-hero__side"><pre class="ascii" aria-hidden="true" style={`color: ${game.asciiColor}`}>{game.ascii}</pre><Terminal /></div>
+          : null}
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap narrow stack" style="gap: 20px">
+      <h2>About {game.name}</h2>
+      {game.body.map((p) => <p style="font-size: 18px; color: #d5d9e0">{p}</p>)}
+    </div>
+  </section>
+
+  <MediaSection game={game} />
+
+  {game.features && (
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head"><h2>{game.id === 'clio' ? 'The games' : 'What you play'}</h2></div>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr))">
+          {game.features.map((f) => (
+            <div class="card"><div class="card__body" style="padding: 28px"><span class="mono eyebrow">{f.label}</span><h3 style="font-size: 20px">{f.title}</h3><p>{f.text}</p></div></div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {game.related && (
+    <section class="section" style={game.features ? 'padding-top: 0' : ''}>
+      <div class="wrap">
+        <div class="section-head"><h2>Read more</h2></div>
+        <ul class="linklist">{game.related.map((r) => <li><a href={r.href}>{r.label}{r.note && <span>{r.note}</span>}</a></li>)}</ul>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--alt" style="border-bottom: 0">
+    <div class="wrap narrow stack" style="gap: 16px">
+      <span class="mono eyebrow">In the Eryxian universe</span>
+      <p style="font-size: 20px; color: var(--heading)">{game.universe}</p>
+      <div class="btn-row" style="margin-top: 8px">
+        <a class="btn btn--ghost btn--small" href="/universe/">Explore the universe</a>
+        <a class="btn btn--ghost btn--small" href={site.links.wiki}>Lore wiki</a>
+        <a class="btn btn--ghost btn--small" href={site.links.discord}>Discuss on Discord</a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .game-hero { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-top: 32px; padding-bottom: 64px; }
+  .game-hero__text { flex: 1 1 440px; gap: 22px; align-items: flex-start; }
+  .game-hero h1 { font-size: clamp(42px, 6vw, 76px); line-height: 1; }
+  .lead { font-size: 19px; color: #c9ced8; max-width: 520px; }
+  .badge { border: 1px solid currentColor; border-radius: 3px; padding: 8px 12px; }
+  .game-hero__img { flex: 1 1 480px; min-width: 0; width: 100%; height: 380px; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--line); }
+  .game-hero__side { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px; align-items: center; overflow: hidden; }
+  @media (max-width: 640px) { .game-hero { padding-bottom: 40px; gap: 28px; } .game-hero__img { height: 220px; } .game-hero__side .ascii { font-size: 11px; } }
+</style>

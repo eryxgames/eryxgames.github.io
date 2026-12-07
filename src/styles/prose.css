@@ -1,0 +1,46 @@
+/* Base typography for long-form content. Component styles live in legacy-content.css. */
+.prose { --color: var(--accent-2); font-size: 18px; line-height: 1.7; color: #d5d9e0; overflow-wrap: break-word; }
+.prose > * + * { margin-top: 1.1em; }
+.prose h2 { font-size: clamp(26px, 3vw, 32px); margin-top: 2em; scroll-margin-top: 24px; }
+.prose h3 { font-size: 23px; margin-top: 1.7em; }
+.prose h4 { font: 600 19px var(--font-display); color: var(--heading); margin: 1.5em 0 0; }
+.prose h5, .prose h6 { font: 500 13px var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-2); margin: 1.5em 0 0; }
+.prose p:empty { display: none; }
+.prose a { color: var(--accent-2); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.prose a:hover { color: var(--heading); }
+.prose strong { color: var(--heading); font-weight: 600; }
+.prose ul, .prose ol { padding-left: 1.3em; }
+.prose li + li { margin-top: 0.35em; }
+.prose li > ul, .prose li > ol { margin-top: 0.35em; }
+.prose img { border-radius: var(--radius); }
+.prose figure { margin-left: 0; margin-right: 0; }
+.prose figure.post__image, .prose figure.align-center { text-align: center; }
+.prose blockquote { margin-left: 0; margin-right: 0; }
+.prose pre { background: #05070b; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; overflow-x: auto; font: 14px/1.5 var(--font-mono); }
+.prose pre code { background: none; border: 0; padding: 0; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 15px; display: block; overflow-x: auto; }
+.prose th, .prose td { border-bottom: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+.prose th { font: 500 12px var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.prose iframe { max-width: 100%; border: 0; }
+.prose .button, .prose a.button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; margin: 4px 8px 4px 0;
+  border: 1px solid #5c6677; border-radius: 4px; color: var(--heading); font: 600 15px var(--font-body); text-decoration: none; letter-spacing: 0;
+}
+.prose .button:hover { border-color: var(--accent-2); color: var(--accent-2); }
+.prose .btn-group { display: inline; }
+.prose .msg { border: 1px solid var(--line-2); border-left: 3px solid var(--accent-2); border-radius: 4px; padding: 16px 20px; background: var(--surface); }
+.prose .msg--info { border-left-color: var(--ok); }
+.prose .msg--warning { border-left-color: var(--warn); }
+.prose .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.prose .gallery__item { margin: 0; }
+.prose .gallery__item img { width: 100%; height: 220px; object-fit: cover; display: block; transition: transform 0.3s; }
+.prose .gallery__item a { display: block; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--line); }
+.prose .gallery__item a:hover img { transform: scale(1.04); }
+.prose .align-center { text-align: center; }
+.prose .align-right { text-align: right; }
+/* Page navigation lists inside articles (Card Codex). */
+.prose .linklist { padding-left: 0; margin-top: 3em; }
+.prose .linklist li + li { margin-top: 0; }
+.prose .linklist a { color: var(--text); text-decoration: none; }
+/* Template items whose image has not been added yet. */
+.prose img:not([src]) { visibility: hidden; }
