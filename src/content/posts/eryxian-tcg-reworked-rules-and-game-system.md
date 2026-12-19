@@ -2,6 +2,10 @@
 title: "A reworked game system: what changed since the 2024 alpha"
 description: Rules were added and the game system of Eryxian TCG was reworked to carry new features and mechanics, from multiplayer duels to items, perks and crafting.
 date: 2026-12-06T12:00
+image: /media/posts/21/eryxian-tcg-jungle-tactics-cards.webp
+imageAlt: An armoured soldier and two scientists in a jungle firefight, with the Area Damage and Burn cards in front
+imageSide: /media/posts/21/eryxian-recruit-vertical.webp
+imageSideAlt: A recruit with a shovel under a towering clawed creature in the jungle
 tags: []
 section: tcg
 stream: news
@@ -38,6 +42,6 @@ The builds from 2024 were a first look at Eryxian TCG. Since then rules were add
 
 ## Platforms
 
-The game now has builds for iPhone and iPad, next to Android, Windows and Mac. The beta opens on iOS TestFlight and itch.io in the week of 12 December. See [how to join](/beta/).
+The game now has builds for iPhone and iPad, next to Android, Windows and Mac. The beta is open: round 1 started on 17 December. See [how to join](/beta/).
 
 The articles from 2024 stay on the site and are marked as archived. They describe an earlier version of the game.

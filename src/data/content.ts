@@ -11,6 +11,8 @@ export interface Page {
   imageAlt: string | null;
   imageW: number | null;
   imageH: number | null;
+  imageSide?: string | null; // tall picture beside the title, instead of the wide one under it
+  imageSideAlt?: string | null;
   tags: string[];
   kind: 'post' | 'page';
   section: 'tcg' | 'ttrpg' | 'universe' | 'devlog';
@@ -35,6 +37,8 @@ export async function getPages(): Promise<Page[]> {
     updated: e.data.updated instanceof Date ? fmtDate(e.data.updated.toISOString()) : e.data.updated ?? null,
     image: e.data.image ?? null,
     imageAlt: e.data.imageAlt ?? null,
+    imageSide: e.data.imageSide ?? null,
+    imageSideAlt: e.data.imageSideAlt ?? null,
     imageW: null,
     imageH: null,
     tags: e.data.tags,

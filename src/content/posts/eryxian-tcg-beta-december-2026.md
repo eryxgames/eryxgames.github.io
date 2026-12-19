@@ -1,19 +1,28 @@
 ---
-title: "Eryxian TCG beta opens the week of 12 December"
-description: The beta of Eryxian TCG opens between 12 and 17 December on iOS TestFlight and itch.io, with the multiplayer server online for duels and more than 200 cards to play.
+title: "The Eryxian TCG beta is open"
+description: Round 1 of the Eryxian TCG beta started on 17 December. Join on Discord to get a key for the desktop and Android builds and a link to join TestFlight on iOS.
 date: 2026-12-07T12:00
-image: /media/posts/2/eryxgame-illustration01.webp
-imageAlt: Three Eryxian TCG cards showing drones and a war machine
+updated: 2026-12-17
+image: /media/posts/21/eryxian-tcg-beta-recruit-and-swarm.webp
+imageAlt: A recruit with a shovel faces a giant clawed creature and its swarm in a jungle swamp
 tags: []
 section: tcg
 stream: news
 ---
 
-The beta of Eryxian TCG opens **between 12 and 17 December** and continues after that. Builds go out in stages during that week, on iOS through TestFlight and on itch.io.
+The beta program of Eryxian TCG is open. **Round 1 started on 17 December.**
+
+## How to join
+
+1. Join the [Eryx Games Discord](https://discord.gg/byK5wznYqX). The invite opens the #welcome-rules channel. Read the rules there.
+2. Go to #get-access and use the button panel. You get a key for the desktop and Android builds, and a link to join TestFlight on iOS.
+3. Play and tell us what you find.
+
+The steps are also on the [beta page](/beta/).
 
 ## What is in the beta
 
-- **Multiplayer duels.** The multiplayer server will be online, with several modes of duels between players. Ranked duels are part of the first week.
+- **Multiplayer duels.** The multiplayer server is online, with several modes of duels between players, including ranked duels.
 - **Singleplayer adventures.** Adventures you play alone against the game.
 - **Solo arena.** Arena battles you play alone.
 - **Campaign scenarios.** Scenarios from the campaigns, to be tested from start to end.
@@ -23,10 +32,4 @@ The beta of Eryxian TCG opens **between 12 and 17 December** and continues after
 
 A beta is a test. We want to know which duel modes hold up with real players, where the singleplayer scenarios are too easy or too hard, and what breaks. Every report helps, including the short ones.
 
-## How to join
-
-1. Join the [Eryx Games Discord](https://discord.gg/WWyYzHBKHu) and say which platforms you play on.
-2. Get your build. iOS testers receive a TestFlight invite, and the beta build is also published on [itch.io](https://eryxgames.itch.io/).
-3. Play and tell us what you find.
-
-The steps are also on the [beta page](/beta/). If you want to know what changed since the first public builds in 2024, read [A reworked game system](/eryxian-tcg-reworked-rules-and-game-system.html).
+If you want to know what changed since the first public builds in 2024, read [A reworked game system](/eryxian-tcg-reworked-rules-and-game-system.html).

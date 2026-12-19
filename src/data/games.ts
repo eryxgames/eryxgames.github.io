@@ -40,13 +40,13 @@ export const games: Game[] = [
     id: 'eryxian-tcg',
     name: 'Eryxian TCG',
     status: 'beta',
-    statusLabel: 'Beta · opens week of 12 December',
+    statusLabel: 'Beta · open now',
     tagline: 'A strategic deckbuilding card game of cosmic horror.',
     summary:
       'A strategic deckbuilding card game of cosmic horror. Build a deck for your faction and play solo, arena and adventure modes, on phone, tablet and desktop. Print and play drafts let you try it at the table.',
     body: [
       'Eryxian TCG is a free-to-play deckbuilding card game set on Eryxia, where frail scientist-scavengers, hardened military outposts and the heirs of an ancient race fight over what the planet has left behind.',
-      'The beta brings the game to iOS through TestFlight and to itch.io. Print and play edition drafts are available to try at the table and to design your own cards. Their final form and rules will follow the final version of Eryxian TCG.',
+      'The beta is open. Round 1 started on 17 December 2026, with builds for desktop and Android and an iOS build on TestFlight. Access is handed out on the Eryx Games Discord. Print and play edition drafts are available to try at the table and to design your own cards. Their final form and rules will follow the final version of Eryxian TCG.',
     ],
     features: [
       { label: 'Factions', title: 'Humans, Eryxians, The Collective', text: 'Each faction has its own base deck. Hero cards have their own section in the Codex.' },
@@ -62,7 +62,10 @@ export const games: Game[] = [
     // Add beta screenshots and videos here. Examples:
     //   { src: '/media/games/eryxian-tcg/battle.webp', alt: 'A battle in progress with five cards on the board' },
     //   { id: 'YOUTUBE_ID', title: 'Eryxian TCG gameplay', poster: '/media/games/eryxian-tcg/battle.webp' },
-    screenshots: [],
+    screenshots: [
+      { src: '/media/games/eryxian-tcg/eryxian-tcg-battle-exoskeleton.webp', alt: 'A battle in Eryxian TCG: an Exoskeleton card faces Commander Thane and a Soldier on a desert board' },
+      { src: '/media/games/eryxian-tcg/eryxian-tcg-select-mission-scout.webp', alt: 'The mission scout selection screen with three scouts to choose from' },
+    ],
     videos: [],
     platforms: ['iOS', 'Android', 'Windows', 'Print and play (drafts)'],
     genre: 'Deckbuilding card game',

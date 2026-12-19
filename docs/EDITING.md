@@ -39,6 +39,23 @@ npm run add-image -- "C:\path\to\picture.png" posts/21
 
 This writes `public/media/posts/21/picture.webp` and `picture-800.webp` and prints the lines to paste into the article. Use a new folder number, or a short name, for each article. Always write real alt text. Do not put PNG or JPG originals into the repository.
 
+**A tall picture beside the title.** To show a tall illustration next to the title and intro text, instead of the wide picture under the title, add two lines to the front matter of the article:
+
+```
+imageSide: /media/posts/21/picture.webp
+imageSideAlt: Describe the picture
+```
+
+Keep the wide `image` line as well. It is still used on the devlog cards and in link previews, where a tall picture would be cropped badly. The intro text beside the picture is the article's `description`. Remove the two lines to go back to the normal layout.
+
+**A vertical picture at the side of the text.** For a tall illustration, put this line between two paragraphs of a Markdown article. The text flows around the picture on wide screens, and on phones the picture sits centred between the paragraphs. Use `class="side side--left"` to put it on the left. A caption is optional.
+
+```html
+<figure class="side"><img src="/media/posts/21/picture.webp" width="1008" height="1792" loading="lazy" alt="Describe the picture" /><figcaption>Optional caption</figcaption></figure>
+```
+
+Tall pictures work best at about 1000 x 1800. Put the line at least two paragraphs before the end of a section, so the text has room to flow around it.
+
 Link previews (Discord, Telegram, X and others) need no extra work. The build makes a 1200 x 630 JPG of every picture in `public/media/` and the pages use it for their preview. It is cropped from the centre, so keep the important part of a main picture in the middle. A picture made at 1600 x 840 fits without cropping.
 
 Pictures hosted elsewhere (Cloudinary) can be used with their full `https://` address.

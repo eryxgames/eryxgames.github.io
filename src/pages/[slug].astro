@@ -37,20 +37,39 @@ const jsonLd = page.kind === 'post'
 ---
 <Base title={page.title} description={page.description} path={url} type={page.kind === 'post' ? 'article' : 'website'} image={page.image ?? undefined} jsonLd={jsonLd} crumbs={crumbs} nav={navId}>
   <article>
-    <header class="wrap narrow page-head">
-      {page.date && <span class="mono muted"><time datetime={page.date}>{fmtDate(page.date)}</time><Sticker post={page} /></span>}
-      <h1>{page.title}</h1>
-      {page.archived && (
-        <p class="archived-note" data-pagefind-ignore>
-          This article is from {page.date ? page.date.slice(0, 4) : 'an earlier year'} and describes an earlier version. It is kept for the record.
-          {latest && <> For the current state, read <a href={pageUrl(latest)}>{latest.title}</a>.</>}
-        </p>
+    {page.imageSide ? (
+      <header class="wrap page-head page-head--side">
+        <div class="page-head__text">
+          {page.date && <span class="mono muted"><time datetime={page.date}>{fmtDate(page.date)}</time><Sticker post={page} /></span>}
+          <h1>{page.title}</h1>
+          {page.archived && (
+            <p class="archived-note" data-pagefind-ignore>
+              This article is from {page.date ? page.date.slice(0, 4) : 'an earlier year'} and describes an earlier version. It is kept for the record.
+              {latest && <> For the current state, read <a href={pageUrl(latest)}>{latest.title}</a>.</>}
+            </p>
+          )}
+          <p class="page-lead">{page.description}</p>
+        </div>
+        <img class="page-head__img" src={page.imageSide} alt={page.imageSideAlt ?? page.imageAlt ?? ''} fetchpriority="high" />
+      </header>
+    ) : (
+      <>
+      <header class="wrap narrow page-head">
+        {page.date && <span class="mono muted"><time datetime={page.date}>{fmtDate(page.date)}</time><Sticker post={page} /></span>}
+        <h1>{page.title}</h1>
+        {page.archived && (
+          <p class="archived-note" data-pagefind-ignore>
+            This article is from {page.date ? page.date.slice(0, 4) : 'an earlier year'} and describes an earlier version. It is kept for the record.
+            {latest && <> For the current state, read <a href={pageUrl(latest)}>{latest.title}</a>.</>}
+          </p>
+        )}
+      </header>
+      {page.image && (
+        <div class="wrap page-figure">
+          <img src={page.image} srcset={page.imageW ? `${page.image.replace('.webp', '-800.webp')} 800w, ${page.image} ${page.imageW}w` : undefined} sizes={page.imageW ? '(max-width: 1200px) 100vw, 1136px' : undefined} width={page.imageW} height={page.imageH} alt={page.imageAlt ?? ''} fetchpriority="high" />
+        </div>
       )}
-    </header>
-    {page.image && (
-      <div class="wrap page-figure">
-        <img src={page.image} srcset={page.imageW ? `${page.image.replace('.webp', '-800.webp')} 800w, ${page.image} ${page.imageW}w` : undefined} sizes={page.imageW ? '(max-width: 1200px) 100vw, 1136px' : undefined} width={page.imageW} height={page.imageH} alt={page.imageAlt ?? ''} fetchpriority="high" />
-      </div>
+      </>
     )}
     <div class="wrap narrow page-body">
       {Content ? <div class="prose"><Content /></div> : <Prose html={pageHtml(page.slug)} />}
@@ -67,6 +86,15 @@ const jsonLd = page.kind === 'post'
 <style>
   .page-head { padding-top: 40px; padding-bottom: 32px; display: flex; flex-direction: column; gap: 16px; }
   .page-head h1 { font-size: clamp(34px, 5vw, 56px); }
+  .page-head--side { flex-direction: row; align-items: center; gap: 56px; padding-bottom: 8px; }
+  .page-head__text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+  .page-head--side h1 { font-size: clamp(32px, 4.2vw, 52px); }
+  .page-lead { margin: 0; font-size: 19px; line-height: 1.55; color: #c9ced8; max-width: 560px; }
+  .page-head__img { flex: 0 0 auto; width: min(400px, 36%); height: auto; max-height: 640px; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); }
+  @media (max-width: 860px) {
+    .page-head--side { flex-direction: column; align-items: flex-start; gap: 28px; }
+    .page-head__img { width: min(100%, 420px); max-height: 520px; align-self: center; }
+  }
   .archived-note { margin: 0; padding: 14px 18px; border: 1px solid var(--line-2); border-left: 3px solid var(--warn); border-radius: var(--radius); background: var(--surface); color: var(--text); font-size: 15px; }
   .archived-note a { color: var(--accent-2); }
   .page-figure img { width: 100%; display: block; border-radius: var(--radius); border: 1px solid var(--line); }

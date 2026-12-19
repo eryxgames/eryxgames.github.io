@@ -17,7 +17,8 @@ export const site = {
   // Contact address shown on the privacy page. Leave empty to point to GitHub Discussions instead.
   contactEmail: '',
   links: {
-    discord: 'https://discord.gg/WWyYzHBKHu',
+    // This invite opens #welcome-rules, where the rules and the way to #get-access are.
+    discord: 'https://discord.gg/byK5wznYqX',
     telegram: 'https://t.me/eryxian',
     x: 'https://x.com/eryxians',
     instagram: 'https://www.instagram.com/eryxian/',
@@ -33,8 +34,8 @@ export const site = {
 // so visitors who closed the previous one see the new one. Set enabled to false to hide it.
 export const announcement = {
   enabled: true,
-  id: 'tcg-beta-2026-12',
-  text: 'Eryxian TCG beta opens the week of 12 December.',
+  id: 'tcg-beta-open-2026-12',
+  text: 'The Eryxian TCG beta is open. Round 1 started on 17 December.',
   cta: 'Join the beta',
   href: '/beta/',
 };

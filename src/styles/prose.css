@@ -44,3 +44,15 @@
 .prose .linklist a { color: var(--text); text-decoration: none; }
 /* Template items whose image has not been added yet. */
 .prose img:not([src]) { visibility: hidden; }
+
+/* Vertical illustration at the side of the text: <figure class="side"> (right) or <figure class="side side--left">.
+   The text flows around it. On phones it sits centred between paragraphs. */
+.prose figure.side { float: right; width: min(300px, 42%); margin: 6px 0 20px 32px; }
+.prose figure.side.side--left { float: left; margin: 6px 32px 20px 0; }
+.prose figure.side img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.prose figure.side figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); text-align: left; }
+.prose h2, .prose h3 { clear: none; }
+.prose > :last-child::after { content: ''; display: block; clear: both; }
+@media (max-width: 700px) {
+  .prose figure.side, .prose figure.side.side--left { float: none; width: min(70%, 320px); margin: 28px auto; }
+}

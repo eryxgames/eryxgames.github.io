@@ -2,6 +2,8 @@
 title: "Building a card game indie style: the timeline so far"
 description: How Eryxian TCG grew from an older print and play card game into a digital game with AI opponents and multiplayer, and what stayed from the original idea.
 date: 2026-12-06T10:00
+image: /media/posts/21/eryxian-tcg-courier-cards.webp
+imageAlt: A courier on a hover bike in a red desert, next to the Scientist and Courier cards
 tags: [development]
 section: devlog
 stream: notes
@@ -34,6 +36,6 @@ For the digital game the system was simplified to a standard trading card game s
 - **August 2026.** A new faction, the first iOS build, events and tournaments, and twelve AI levels.
 - **September 2026.** The battle lab for automated balance testing, then garrisons, vehicles and bosses.
 - **October and November 2026.** All campaigns playable, localisation, items, perks and crafting.
-- **December 2026.** The beta opens in the week of 12 December.
+- **December 2026.** The beta opens. Round 1 started on 17 December.
 
 The full list is on the [development timeline](/devlog/). The task was large for a small team: singleplayer, balancing of mechanics, multiplayer, and the art. How we kept it testable is the subject of [Battle lab and custom tools](/battle-lab-and-custom-tools.html).

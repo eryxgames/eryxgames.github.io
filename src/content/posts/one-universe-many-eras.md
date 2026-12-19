@@ -4,6 +4,8 @@ description: The Eryxian games share one original universe. Its locations are ba
 date: 2026-12-05T12:00
 image: /media/posts/7/gallery/eryxian-gallery.webp
 imageAlt: A giant winged insect over a dark swamp, with smaller creatures around it and the Eryxian logo
+imageSide: /media/posts/21/eryxian-cruiser-and-fighters-vertical.webp
+imageSideAlt: A grey wedge-shaped cruiser and three fighters in orbit above a planet
 tags: [story]
 section: universe
 stream: news
@@ -32,4 +34,4 @@ The physics in the narrative is not entirely handwaved. Where there are gaps in 
 
 ## An idea for later
 
-We are thinking about competitions for designs from the Eryxian universe, annual or tied to events, with sections for handcrafted and painted work, 3D models and AI-augmented work. Short stories could follow in a similar manner. Nothing is scheduled yet. If you would take part, tell us on [Discord](https://discord.gg/WWyYzHBKHu).
+We are thinking about competitions for designs from the Eryxian universe, annual or tied to events, with sections for handcrafted and painted work, 3D models and AI-augmented work. Short stories could follow in a similar manner. Nothing is scheduled yet. If you would take part, tell us on [Discord](https://discord.gg/byK5wznYqX).

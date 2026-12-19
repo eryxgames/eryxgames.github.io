@@ -2,6 +2,10 @@
 title: "Battle lab and custom tools: testing a card game on hard numbers"
 description: Why a small team building Eryxian TCG ended up writing its own tools, from asset management to an automated battle lab that tests new rules and effects.
 date: 2026-12-07T10:00
+image: /media/posts/21/eryxian-tcg-cave-cards.webp
+imageAlt: Eryxian TCG cards in front of a cave with a giant gastropoid and two flying drones
+imageSide: /media/posts/21/eryxian-keybot-vertical.webp
+imageSideAlt: A machine core with a glowing red triangle, surrounded by cables and small flying drones
 tags: [development]
 section: devlog
 stream: notes

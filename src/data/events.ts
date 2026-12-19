@@ -29,12 +29,12 @@ export const eventTypes: Record<EventType, string> = {
 export const events: GameEvent[] = [
   {
     id: 'tcg-beta-2026-12',
-    title: 'Eryxian TCG beta',
+    title: 'Eryxian TCG beta, round 1',
     type: 'beta',
     game: 'Eryxian TCG',
-    start: '2026-12-12',
-    when: 'Opens the week of 12 December 2026',
-    text: 'The beta opens between 12 and 17 December on iOS TestFlight and itch.io, and continues after that. Ranked duels are part of the first week.',
+    start: '2026-12-17',
+    when: 'Open since 17 December 2026',
+    text: 'The beta is open. Join on Discord to get a key for the desktop and Android builds and a link to join TestFlight on iOS.',
     href: '/beta/',
     cta: 'Join the beta',
   },

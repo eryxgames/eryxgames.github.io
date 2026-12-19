@@ -3,18 +3,18 @@ import Base from '../../layouts/Base.astro';
 import { site } from '../../data/site';
 const endpoint = site.betaFormEndpoint;
 const steps = [
-  { t: 'Join the Discord', d: 'The beta runs on the Eryx Games Discord. Say which platforms you play on and you get the Beta Tester role.' },
-  { t: 'Get your build', d: 'iOS testers get a TestFlight invite. The beta build is also published on itch.io.' },
+  { t: 'Join the Discord', d: 'The invite opens the #welcome-rules channel of the Eryx Games Discord. Read the rules there.' },
+  { t: 'Get access', d: 'Go to #get-access and use the button panel. You get a key for the desktop and Android builds, and a link to join TestFlight on iOS.' },
   { t: 'Play and report', d: 'Share bugs and balance feedback in the beta channels. Early feedback shapes the game.' },
 ];
 ---
-<Base title="Join the Eryxian TCG beta" description="Join the beta of Eryxian TCG, a free deckbuilding card game of cosmic horror. The beta opens between 12 and 17 December on iOS TestFlight and itch.io, and continues after that." path="/beta/" image="/media/posts/2/eryxgame-illustration01.webp" crumbs={[{ name: 'Games', href: '/games/' }, { name: 'Eryxian TCG', href: '/games/eryxian-tcg/' }, { name: 'Beta', href: '/beta/' }]} nav="games">
+<Base title="Join the Eryxian TCG beta" description="Join the beta of Eryxian TCG, a free deckbuilding card game of cosmic horror. The beta is open on desktop, Android and iOS TestFlight. Get access on Discord." path="/beta/" image="/media/posts/21/eryxia-dropships-unloading.webp" crumbs={[{ name: 'Games', href: '/games/' }, { name: 'Eryxian TCG', href: '/games/eryxian-tcg/' }, { name: 'Beta', href: '/beta/' }]} nav="games">
   <section class="section" style="padding-top: 40px">
     <div class="wrap beta">
       <div class="beta__text stack">
-        <span class="mono" style="color: var(--ok)">Beta opens the week of 12 December</span>
+        <span class="mono" style="color: var(--ok)">Beta is open · Round 1 since 17 December</span>
         <h1>Play first. Shape the game.</h1>
-        <p style="font-size: 19px; color: #c9ced8">Eryxian TCG is entering beta on iOS through TestFlight and on itch.io. Testers get the builds first and a direct line to the developer.</p>
+        <p style="font-size: 19px; color: #c9ced8">The Eryxian TCG beta is open on desktop, Android and iOS. Testers get the builds first and a direct line to the developer.</p>
         <ol class="steps">
           {steps.map((s, i) => (
             <li><span class="mono eyebrow">0{i + 1}</span><div><h3 style="font-size: 20px">{s.t}</h3><p class="muted" style="margin-top: 6px">{s.d}</p></div></li>
@@ -38,8 +38,8 @@ const steps = [
           </form>
         ) : (
           <>
-            <h2 style="font-size: 26px">Sign up on Discord</h2>
-            <p class="muted">Beta access is handed out on the Eryx Games Discord. Join, pick your platforms, and you are on the list.</p>
+            <h2 style="font-size: 26px">Get access on Discord</h2>
+            <p class="muted">Beta access is handed out on the Eryx Games Discord. Join, read the rules in #welcome-rules, then press the buttons in #get-access.</p>
             <a class="btn btn--primary" href={site.links.discord}>Join the Discord</a>
             <a class="btn btn--ghost" href={site.links.telegram}>Get announcements on Telegram</a>
             <a class="btn btn--ghost" href={site.links.itch}>Follow on itch.io</a>
@@ -52,7 +52,7 @@ const steps = [
     <div class="wrap">
       <ul class="linklist">
         <li><a href="/games/eryxian-tcg/">About Eryxian TCG<span>Factions, modes and platforms</span></a></li>
-        <li><a href="/gameplay-and-rules.html">Gameplay and rules<span>Learn the game before the beta opens</span></a></li>
+        <li><a href="/gameplay-and-rules.html">Gameplay and rules<span>Learn the game before your first duel</span></a></li>
         <li><a href="/coldex-eryxian-legacy-tcg-showcase-of-selected-cards-design-notes-and-lore.html">Card Codex<span>Selected cards with design notes and lore</span></a></li>
       </ul>
     </div>

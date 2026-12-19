@@ -15,6 +15,10 @@ const posts = defineCollection({
     updated: z.union([z.string(), z.date()]).optional(),
     image: z.string().optional(),
     imageAlt: z.string().optional(),
+    // A tall picture shown beside the title and intro instead of the wide picture under the title.
+    // The wide `image` is still used on cards and in link previews.
+    imageSide: z.string().optional(),
+    imageSideAlt: z.string().optional(),
     tags: z.array(z.string()).default([]),
     section: z.enum(['tcg', 'ttrpg', 'universe', 'devlog']).default('devlog'),
     // Devlog tab: 'news' for players (releases, events), 'notes' for developers (how it is made).
