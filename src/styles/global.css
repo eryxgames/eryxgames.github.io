@@ -92,10 +92,20 @@ p { margin: 0; }
 .card {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
   display: flex; flex-direction: column; overflow: hidden; color: var(--text);
-  transition: border-color 0.2s, transform 0.2s;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.3s;
+  position: relative;
 }
+/* Light sweep across a tile on hover. */
+a.card::after, .card:has(a.card__link)::after, .linklist a::after {
+  content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.09), transparent);
+  transition: left 0.55s ease; pointer-events: none;
+}
+a.card:hover::after, a.card:focus-visible::after, .card:has(a.card__link:hover)::after, .linklist a:hover::after, .linklist a:focus-visible::after { left: 100%; }
+a.card:hover, .card:has(a.card__link:hover) { box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4); }
 a.card:hover, .card:has(a.card__link:hover) { border-color: var(--line-2); transform: translateY(-2px); color: var(--text); }
 .card__media { height: 180px; overflow: hidden; background: #05070b; display: flex; align-items: center; justify-content: center; }
+.card__media--post { height: auto; aspect-ratio: 1.9 / 1; } /* article pictures are 1.9 to 1: show them whole */
 .card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
 .card:hover .card__media img { transform: scale(1.04); }
 .card__body { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
@@ -114,7 +124,7 @@ a.card:hover, .card:has(a.card__link:hover) { border-color: var(--line-2); trans
   font-size: 14px; line-height: 1.2; white-space: pre; text-align: left;
 }
 .linklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-.linklist a { display: block; border: 1px solid #2a3547; border-radius: 4px; padding: 16px; font-weight: 600; height: 100%; }
+.linklist a { position: relative; overflow: hidden; display: block; border: 1px solid #2a3547; border-radius: 4px; padding: 16px; font-weight: 600; height: 100%; }
 .linklist a:hover { border-color: var(--accent-2); }
 .linklist span { display: block; font-weight: 400; font-size: 14px; color: var(--muted); }
 .crumbs { color: var(--muted); padding: 24px 0 0; }

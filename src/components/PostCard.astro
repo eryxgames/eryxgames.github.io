@@ -6,7 +6,7 @@ const { post } = Astro.props;
 ---
 <a class:list={['card', { 'card--archived': post.archived }]} href={pageUrl(post)}>
   {post.image && (
-    <div class="card__media"><img src={post.image.replace('.webp', '-800.webp')} alt={post.imageAlt ?? ''} loading="lazy" width="800" height="342" /></div>
+    <div class="card__media card__media--post"><img src={post.image.replace('.webp', '-800.webp')} alt={post.imageAlt ?? ''} loading="lazy" width="800" height="421" /></div>
   )}
   <div class="card__body">
     <span class="mono muted">{post.date && fmtDate(post.date)}{post.tags[0] && ` · ${tagNames[post.tags[0]] ?? post.tags[0]}`}<Sticker post={post} /></span>
