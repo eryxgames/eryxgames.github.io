@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ToolCard from '../../components/ToolCard.astro';
+import Deco from '../../components/Deco.astro';
 import { site } from '../../data/site';
 import { tools, toolGroups, moreTools } from '../../data/tools';
 const description = 'Free, open-source tools and research from the Eryxian workshop: rule-based character animation, map and card utilities, and research tools for game sound and music.';
@@ -15,9 +16,12 @@ const jsonLd = {
 <Base title="Tools and research" description={description} path="/tools/" jsonLd={jsonLd} crumbs={[{ name: 'Tools', href: '/tools/' }]} nav="tools">
   <section class="section" style="padding-top: 40px">
     <div class="wrap">
-      <div class="stack" style="gap: 16px; margin-bottom: 48px; max-width: 720px">
-        <h1 style="font-size: clamp(38px, 5.5vw, 64px)">Tools and research</h1>
-        <p class="muted">Tools made while building the Eryxian games, and the research behind them. All of them are free and open source. Each one has a short page here with a demo or download, the code and how to cite it.</p>
+      <div class="head-deco" style="margin-bottom: 48px">
+        <div class="stack" style="gap: 16px; max-width: 720px">
+          <h1 style="font-size: clamp(38px, 5.5vw, 64px)">Tools and research</h1>
+          <p class="muted">Tools made while building the Eryxian games, and the research behind them. All of them are free and open source. Each one has a short page here with a demo or download, the code and how to cite it.</p>
+        </div>
+        <Deco name="battle-engineer" height={250} wide />
       </div>
       {toolGroups.map((g) => (
         <div class="tool-group" id={g.id}>

@@ -4,8 +4,9 @@
 // New articles: Markdown files in src/content/posts/.
 import Base from '../layouts/Base.astro';
 import Sticker from '../components/Sticker.astro';
+import Deco from '../components/Deco.astro';
 import Prose from '../components/Prose.astro';
-import { site } from '../data/site';
+import { site, articleCta } from '../data/site';
 import { render } from 'astro:content';
 import '../styles/prose.css';
 import '../styles/legacy-content.css';
@@ -21,10 +22,21 @@ const Content = page.entry ? (await render(page.entry)).Content : null;
 const all = await getPages();
 const parent = page.parent ? all.find((p) => p.slug === page.parent) : undefined;
 const crumbs = [...sectionCrumb[page.section], ...(parent ? [{ name: parent.title, href: pageUrl(parent) }] : []), { name: page.title, href: url }];
-// Archived articles point to the newest article of the same devlog tab.
-const latest = page.archived
+// Archived articles point to what replaces them: the "successor" set in the page data,
+// or else the newest article of the same devlog tab.
+const next = page.successor && !page.successor.startsWith('/') ? all.find((p) => p.slug === page.successor) : undefined;
+if (page.successor && !page.successor.startsWith('/') && !next) throw new Error(`${page.slug}: successor "${page.successor}" is not a page`);
+const newest = page.archived && page.stream
   ? all.filter((p) => p.kind === 'post' && !p.archived && p.stream === page.stream).sort((a, b) => (a.date! < b.date! ? 1 : -1))[0]
   : undefined;
+const latest = !page.archived ? undefined
+  : next ? { href: pageUrl(next), title: next.title }
+  : page.successor ? { href: page.successor, title: page.successorTitle ?? 'the current page' }
+  : newest ? { href: pageUrl(newest), title: newest.title }
+  : undefined;
+const archivedText = page.date
+  ? `This article is from ${page.date.slice(0, 4)} and describes an earlier version. It is kept for the record.`
+  : 'This page is no longer updated. It is kept for the record.';
 const navId = page.section === 'tcg' || page.section === 'ttrpg' ? 'games' : page.section;
 const jsonLd = page.kind === 'post'
   ? {
@@ -44,8 +56,8 @@ const jsonLd = page.kind === 'post'
           <h1>{page.title}</h1>
           {page.archived && (
             <p class="archived-note" data-pagefind-ignore>
-              This article is from {page.date ? page.date.slice(0, 4) : 'an earlier year'} and describes an earlier version. It is kept for the record.
-              {latest && <> For the current state, read <a href={pageUrl(latest)}>{latest.title}</a>.</>}
+              {archivedText}
+              {latest && <> For the current state, read <a href={latest.href}>{latest.title}</a>.</>}
             </p>
           )}
           <p class="page-lead">{page.description}</p>
@@ -56,11 +68,12 @@ const jsonLd = page.kind === 'post'
       <>
       <header class="wrap narrow page-head">
         {page.date && <span class="mono muted"><time datetime={page.date}>{fmtDate(page.date)}</time><Sticker post={page} /></span>}
+        {!page.date && page.updated && <span class="mono muted">Updated {page.updated}</span>}
         <h1>{page.title}</h1>
         {page.archived && (
           <p class="archived-note" data-pagefind-ignore>
-            This article is from {page.date ? page.date.slice(0, 4) : 'an earlier year'} and describes an earlier version. It is kept for the record.
-            {latest && <> For the current state, read <a href={pageUrl(latest)}>{latest.title}</a>.</>}
+            {archivedText}
+            {latest && <> For the current state, read <a href={latest.href}>{latest.title}</a>.</>}
           </p>
         )}
       </header>
@@ -74,11 +87,21 @@ const jsonLd = page.kind === 'post'
     <div class="wrap narrow page-body">
       {Content ? <div class="prose"><Content /></div> : <Prose html={pageHtml(page.slug)} />}
       {Content && <script is:inline src="/js/content.js" defer></script>}
-      {(page.updated || page.tags.length > 0) && (
+      {((page.date && page.updated) || page.tags.length > 0) && (
         <footer class="page-foot mono muted">
-          {page.updated && <span>Updated {page.updated}</span>}
+          {page.date && page.updated && <span>Updated {page.updated}</span>}
           {page.tags.map((t) => <a href={`/tags/${t}/`}>#{tagNames[t] ?? t}</a>)}
         </footer>
+      )}
+      {articleCta.enabled && (
+        <aside class="page-cta" data-pagefind-ignore>
+          <div class="page-cta__text">
+            <strong>{articleCta.title}</strong>
+            <span>{articleCta.text}</span>
+            <div class="btn-row">{articleCta.links.map((l, i) => <a class:list={['btn', 'btn--small', i === 0 ? 'btn--primary' : 'btn--ghost']} href={l.href}>{l.label}</a>)}</div>
+          </div>
+          <Deco name="recruit-standing" height={170} wide />
+        </aside>
       )}
     </div>
   </article>
@@ -101,4 +124,11 @@ const jsonLd = page.kind === 'post'
   .page-body { padding-top: 40px; padding-bottom: 88px; }
   .page-foot { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); }
   .page-foot a { color: var(--accent-2); }
+  .page-cta { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-top: 56px; padding: 28px 32px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius); }
+  .page-cta__text { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .page-cta strong { font-family: var(--font-display); font-size: 24px; line-height: 1.2; color: var(--heading); }
+  .page-cta span { color: var(--muted); font-size: 16px; }
+  .page-cta .btn-row { margin-top: 10px; gap: 10px; }
+  .page-cta :global(.deco) { margin: -12px 0; }
+  @media (max-width: 640px) { .page-cta { padding: 22px; } }
 </style>

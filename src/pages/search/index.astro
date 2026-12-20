@@ -2,11 +2,15 @@
 // Site search. The index is made by Pagefind at the end of "npm run build" from the built pages,
 // so the search works on the built site (npm run preview) and not in "npm run dev".
 import Base from '../../layouts/Base.astro';
+import Deco from '../../components/Deco.astro';
 ---
 <Base title="Search" description="Search the Eryxian site: games, lore, tools, devlog and gallery." path="/search/" crumbs={[{ name: 'Search', href: '/search/' }]} nav="search" noindex>
   <section class="section" style="padding-top: 40px">
     <div class="wrap narrow stack" style="gap: 24px">
-      <h1 style="font-size: clamp(36px, 5vw, 56px)">Search</h1>
+      <div class="head-deco" style="margin-bottom: -8px">
+        <h1 style="font-size: clamp(36px, 5vw, 56px)">Search</h1>
+        <Deco name="spybot-3-scan" height={150} flip wide />
+      </div>
       <div id="search"></div>
       <p class="muted" id="search-off" hidden>Search is available on the published site. In the local preview, run <code>npm run build</code> and <code>npm run preview</code> first.</p>
       <noscript><p class="muted">Search needs JavaScript. You can also browse the <a href="/tags/">tags</a>.</p></noscript>

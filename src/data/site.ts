@@ -30,6 +30,19 @@ export const site = {
   },
 };
 
+// Strip shown at the end of every article and lore page, so readers find the way to the game.
+// Set enabled to false to hide it. The first link is the main button.
+export const articleCta = {
+  enabled: true,
+  title: 'The Eryxian TCG beta is open',
+  text: 'Get access on Discord, follow the news on Telegram, or read deeper into the lore on the wiki.',
+  links: [
+    { label: 'Join the beta', href: '/beta/' },
+    { label: 'News on Telegram', href: site.links.telegram },
+    { label: 'Lore wiki', href: site.links.wiki },
+  ],
+};
+
 // Announcement bar shown at the top of every page. Change "id" for each new announcement
 // so visitors who closed the previous one see the new one. Set enabled to false to hide it.
 export const announcement = {

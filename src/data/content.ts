@@ -18,6 +18,8 @@ export interface Page {
   section: 'tcg' | 'ttrpg' | 'universe' | 'devlog';
   stream?: 'news' | 'notes'; // devlog tab: news for players, notes for developers
   archived?: boolean; // old article kept for the record: shown with an Archived label
+  successor?: string; // for archived pages: slug or address ("/devlog/news/") of what replaces it
+  successorTitle?: string; // link text when successor is an address and not an article
   parent?: string; // slug of the page this one belongs under (adds it to the breadcrumb)
   entry?: CollectionEntry<'posts'>;
 }

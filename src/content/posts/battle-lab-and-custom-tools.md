@@ -30,6 +30,8 @@ One of the seed ideas was to provide trained models that let players and game ma
 
 ## The battle lab
 
+<figure class="side side--bare"><img src="/media/deco/crashbots.webp" alt="Crashbots: two yellow machines marked TEST-01 and TEST-02 with two small drones" width="447" height="446" loading="lazy"></figure>
+
 As a small team with time constraints, we needed a way to test new concepts on hard numbers. The battle lab is a harness that runs automated battles across levels and difficulty tiers. It was built, and is still being developed, to give direction on a simple question: which new rules or effects work generally, and which only work for narrative or singleplayer.
 
 The scale explains why. The task ran from singleplayer and the balancing of mechanics to multiplayer gameplay and the art. The starting set had 60 to 80 cards. The beta has over 200, and more than 400 cards are in development.

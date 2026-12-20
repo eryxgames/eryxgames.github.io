@@ -75,12 +75,13 @@ export const games: Game[] = [
       { label: 'Card Codex app', href: 'https://eryxian.com/Eryxian-TCG-Codex/' },
     ],
     related: [
-      { label: 'Gameplay and rules', href: '/gameplay-and-rules.html', note: 'How a game plays, card anatomy, deckbuilding' },
+      { label: 'The reworked game system', href: '/eryxian-tcg-reworked-rules-and-game-system.html', note: 'What changed in the rules since the 2024 alpha' },
       { label: 'Card Codex', href: '/coldex-eryxian-legacy-tcg-showcase-of-selected-cards-design-notes-and-lore.html', note: 'Selected cards by faction, with design notes and lore' },
-      { label: 'Downloads', href: '/download-the-latest-versions.html', note: 'Android, Windows and print and play draft files' },
+      { label: 'How to get the builds', href: '/download-the-latest-versions.html', note: 'Beta access for desktop, Android and iOS, and the print and play draft files' },
       { label: 'Design the game world', href: '/eryx-design-the-game-world.html', note: 'Worldbuilding and making your own cards' },
-      { label: 'Public beta announcement', href: '/public-beta-of-eryx-tcg-new-factions-and-strategies.html', note: 'New factions and strategies' },
-      { label: 'Pre-alpha announcement', href: '/eryx-tcg-alpha.html', note: 'Where it started' },
+      { label: 'Gameplay and rules (2024)', href: '/gameplay-and-rules.html', note: 'Archived overview of the pre-alpha rules' },
+      { label: 'Public beta announcement (2024)', href: '/public-beta-of-eryx-tcg-new-factions-and-strategies.html', note: 'Archived. New factions and strategies' },
+      { label: 'Pre-alpha announcement (2024)', href: '/eryx-tcg-alpha.html', note: 'Archived. Where it started' },
       { label: 'Gallery: Eryxian TCG', href: '/gallery/tcg/', note: 'Concept art, blueprints and renders' },
     ],
     universe:

@@ -103,10 +103,10 @@
   },
   {
     "slug": "download-the-latest-versions",
-    "title": "Download the Latest Versions",
-    "description": "ERYX: Early access for Android and Windows Desktop: Shape the future of Eryx by providing feedback on gameplay mechanics during this pre-alpha phase.",
+    "title": "How to get the Eryxian TCG beta builds",
+    "description": "How to get Eryxian TCG: beta access on Discord with a key for the desktop and Android builds and a TestFlight link for iOS, plus the free print and play edition drafts.",
     "date": "2024-06-13T20:45",
-    "updated": "August 4, 2024",
+    "updated": "December 20, 2026",
     "image": null,
     "imageAlt": null,
     "imageW": null,
@@ -204,7 +204,9 @@
     "imageH": null,
     "tags": [],
     "kind": "post",
-    "section": "tcg"
+    "section": "tcg",
+    "archived": true,
+    "successor": "eryxian-tcg-reworked-rules-and-game-system"
   },
   {
     "slug": "github-and-wiki-sources",
@@ -232,7 +234,10 @@
     "imageH": null,
     "tags": [],
     "kind": "page",
-    "section": "devlog"
+    "section": "devlog",
+    "archived": true,
+    "successor": "/devlog/news/",
+    "successorTitle": "Devlog news"
   },
   {
     "slug": "public-beta-of-eryx-tcg-new-factions-and-strategies",

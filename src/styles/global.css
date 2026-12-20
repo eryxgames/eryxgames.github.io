@@ -143,3 +143,11 @@ a.card:hover, .card:has(a.card__link:hover) { border-color: var(--line-2); trans
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Character cutouts used as decoration (src/components/Deco.astro). */
+.deco { display: block; flex: none; max-width: 100%; height: auto; pointer-events: none; user-select: none; filter: drop-shadow(0 14px 16px rgba(0, 0, 0, 0.45)); }
+.deco--flip { transform: scaleX(-1); }
+/* A page or section heading with a character at its side. */
+.head-deco { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 48px; }
+.head-deco > :first-child { flex: 1 1 0; min-width: 0; }
+@media (max-width: 860px) { .deco--wide { display: none; } }

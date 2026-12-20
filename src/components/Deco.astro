@@ -1,0 +1,14 @@
+---
+// A character cutout used as decoration, for pages and spots that have no picture.
+// The pictures are transparent WebP files in public/media/deco/ (see docs/EDITING.md, "Character decorations").
+// They are decoration only: no alt text, hidden from screen readers, not used for link previews.
+//   <Deco name="battle-engineer" height={300} />
+//   wide  hides the picture on narrow screens, flip  mirrors it.
+import sharp from 'sharp';
+import path from 'node:path';
+interface Props { name: string; height?: number; flip?: boolean; wide?: boolean; class?: string }
+const { name, height = 240, flip = false, wide = false, class: cls } = Astro.props;
+const meta = await sharp(path.resolve('public/media/deco', `${name}.webp`)).metadata();
+const width = Math.round((meta.width! * height) / meta.height!);
+---
+<img class:list={['deco', cls, { 'deco--flip': flip, 'deco--wide': wide }]} src={`/media/deco/${name}.webp`} width={width} height={height} alt="" aria-hidden="true" loading="lazy" decoding="async" />

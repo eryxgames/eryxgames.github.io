@@ -50,6 +50,8 @@
 .prose figure.side { float: right; width: min(300px, 42%); margin: 6px 0 20px 32px; }
 .prose figure.side.side--left { float: left; margin: 6px 32px 20px 0; }
 .prose figure.side img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+/* A transparent character cutout: no frame. */
+.prose figure.side.side--bare img { border: 0; filter: drop-shadow(0 14px 16px rgba(0, 0, 0, 0.45)); }
 .prose figure.side figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); text-align: left; }
 .prose h2, .prose h3 { clear: none; }
 .prose > :last-child::after { content: ''; display: block; clear: both; }

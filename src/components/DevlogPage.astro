@@ -3,6 +3,7 @@
 import Base from '../layouts/Base.astro';
 import PostCard from './PostCard.astro';
 import Roadmap from './Roadmap.astro';
+import Deco from './Deco.astro';
 import ProgressTimeline from './ProgressTimeline.astro';
 import Sticker from './Sticker.astro';
 import { getPosts, getTags, tagNames, pageUrl, fmtDate } from '../data/content';
@@ -64,7 +65,7 @@ const crumbs = [{ name: 'Devlog', href: '/devlog/' }, ...(stream ? [{ name: meta
   {!stream && (
     <section class="section section--alt" id="roadmap">
       <div class="wrap">
-        <div class="section-head"><div class="stack"><span class="mono eyebrow">Roadmap</span><h2>Where each project stands</h2></div></div>
+        <div class="section-head"><div class="stack"><span class="mono eyebrow">Roadmap</span><h2>Where each project stands</h2></div><Deco name="agrobot-2-drill" height={170} wide /></div>
         <Roadmap />
       </div>
     </section>

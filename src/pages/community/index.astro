@@ -3,6 +3,7 @@
 // Channels come from src/data/site.ts, events and competitions from src/data/events.ts.
 import Base from '../../layouts/Base.astro';
 import Events from '../../components/Events.astro';
+import Deco from '../../components/Deco.astro';
 import { site } from '../../data/site';
 import { competitions } from '../../data/events';
 const L = site.links;
@@ -22,9 +23,12 @@ const channels = [
 <Base title="Community" description={description} path="/community/" crumbs={[{ name: 'Community', href: '/community/' }]} nav="community">
   <section class="section" style="padding-top: 40px">
     <div class="wrap">
-      <div class="stack" style="gap: 16px; margin-bottom: 48px; max-width: 720px">
-        <h1 style="font-size: clamp(38px, 5.5vw, 64px)">Community</h1>
-        <p class="muted">Talk to the developer and other players, follow the events, and hear about new builds first.</p>
+      <div class="head-deco" style="margin-bottom: 48px">
+        <div class="stack" style="gap: 16px; max-width: 720px">
+          <h1 style="font-size: clamp(38px, 5.5vw, 64px)">Community</h1>
+          <p class="muted">Talk to the developer and other players, follow the events, and hear about new builds first.</p>
+        </div>
+        <Deco name="supply-crawler" height={190} wide />
       </div>
       <div class="section-head"><div class="stack"><span class="mono eyebrow">Where to talk</span><h2>Channels</h2></div></div>
       <ul class="linklist">

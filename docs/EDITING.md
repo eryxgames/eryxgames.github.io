@@ -60,6 +60,15 @@ Link previews (Discord, Telegram, X and others) need no extra work. The build ma
 
 Pictures hosted elsewhere (Cloudinary) can be used with their full `https://` address.
 
+## Character decorations
+
+Transparent character cutouts (recruit, battle engineer, spybot, crashbots, agrobot, mobile infantry, supply crawler) are in `public/media/deco/`. They are decoration for pages and spots that have no picture. They have no alt text and are not used for link previews.
+
+- **On a page** (`.astro` file): `import Deco from '../components/Deco.astro';` and then `<Deco name="battle-engineer" height={250} wide />`. `wide` hides it on phones, `flip` mirrors it. To set it beside a heading, wrap both: `<div class="head-deco"><div>heading and text</div><Deco ... /></div>`.
+- **In an article**: `<figure class="side side--bare"><img src="/media/deco/crashbots.webp" alt="" width="447" height="446" loading="lazy"></figure>` on its own line. The text flows around it. Add `side--left` to put it on the left.
+- **A new cutout**: save it as a transparent WebP in `public/media/deco/`, about 500 px on the long side. Larger source pictures (1024 px or more) give cleaner edges.
+- The strip at the end of every article ("The Eryxian TCG beta is open", with three buttons) is `articleCta` in `src/data/site.ts`. Change its text and links there, or set `enabled: false`.
+
 ## Add a video or a 3D model
 
 - A video file: `<video src="https://.../clip.mp4" poster="https://.../clip.jpg" controls muted playsinline preload="none"></video>`
@@ -112,7 +121,7 @@ The devlog (`/devlog/`) has three parts.
 - **Posts and tabs.** Every dated article appears under All. Add `stream: news` (for players: releases, betas, events) or `stream: notes` (for developers: how things are made) to the front matter of a Markdown article to put it on the News or Developer notes tab. For carried-over articles the same word is in `src/data/pages.json`.
 - **Events.** In-game events are entries in `src/data/events.ts`: a title, a type, a start day and, when known, an end day, one or two sentences and a link (usually the Discord announcement). Add new ones at the top. The Community page and `/community/events/` sort them into Now, Upcoming and Past from the dates. The planned design competitions are in the same file under `competitions`.
 - **New and Updated stickers.** These need no work. An article shows New for 30 days after its `date`. When you revise an article, add or change `updated: 2026-12-20` (the day of the revision) in its front matter and it shows Updated for 30 days. Only one sticker shows at a time: Archived first, then Updated, then New.
-- **Archived articles.** An old article that should stay online but no longer describes the current state gets `archived: true` in its front matter (or `"archived": true` in `src/data/pages.json` for carried-over articles). It then shows an Archived label on its card and a note on top that links to the newest article of the same tab. Remove the line to take the label off.
+- **Archived articles.** An old article that should stay online but no longer describes the current state gets `archived: true` in its front matter (or `"archived": true` in `src/data/pages.json` for carried-over articles). It then shows an Archived label on its card and a note on top that links to the newest article of the same tab. To link to a specific replacement instead, add `"successor": "address-of-the-new-article"` in `src/data/pages.json` (the article's file name without `.md`), or an address such as `"successor": "/devlog/news/"` together with `"successorTitle": "Devlog news"`. Remove the lines to take the label off.
 - **Development progress.** The timeline on the right is the `progress` list in `src/data/progress.ts`: one line per release or milestone with `date`, `project`, `title`, and optionally `text` and `href`. Dated articles are added by themselves. Add `planned: true` for a date that is announced but has not happened yet. The filter chips and the chip that is selected first are `progressFilters` and `progressDefault` in the same file; after the `until` day the timeline opens on All.
 - **Roadmap.** The `roadmap` list in the same file has one row per project. To move a phase forward, change its `status` word to `done`, `active`, `next` or `planned`. A new project is a new row.
 
