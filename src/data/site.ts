@@ -14,7 +14,7 @@ export const site = {
   gaId: 'G-9YZM2XHGL8',
   // Where the beta signup form posts. Until this is set, the beta page sends people to Discord.
   betaFormEndpoint: '',
-  // Contact address shown on the privacy page. Leave empty to point to GitHub Discussions instead.
+  // Contact address shown on the privacy and terms pages. Leave empty to point to Discord and GitHub Discussions instead.
   contactEmail: '',
   links: {
     // This invite opens #welcome-rules, where the rules and the way to #get-access are.

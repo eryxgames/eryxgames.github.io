@@ -1,0 +1,75 @@
+---
+// Terms of Use and Community Code of Conduct, at /terms/.
+// When the text changes, set "updated" to the day of the change.
+// The section ids (#names, #conduct, #beta ...) are linked from the game and from Discord: keep them.
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+import { fmtDate } from '../../data/content';
+import '../../styles/prose.css';
+const updated = '2026-12-20';
+const L = site.links;
+const description = 'The rules for eryxian.com, Eryxian TCG and the official Eryx Games community spaces: player names, fair play, beta keys, fan creations, enforcement and appeals.';
+---
+<Base title="Terms of Use and Community Code of Conduct" description={description} path="/terms/" crumbs={[{ name: 'Terms and conduct', href: '/terms/' }]}>
+  <section class="section" style="padding-top: 40px">
+    <div class="wrap narrow">
+      <h1 style="font-size: clamp(32px, 4.6vw, 52px); margin-bottom: 16px">Terms of Use and Community Code of Conduct</h1>
+      <p class="mono muted" style="margin-bottom: 32px">Last updated <time datetime={updated}>{fmtDate(updated)}</time></p>
+      <div class="prose">
+        <h2 id="about">About these terms</h2>
+        <p>These Terms of Use and Community Code of Conduct apply to eryxian.com, Eryxian TCG (including beta and release builds), and official Eryx Games community spaces (such as our Discord server and Telegram channel). They are run by {site.author} ({site.creator}). By playing Eryxian TCG, creating a player profile, or joining our community spaces, you agree to follow these rules.</p>
+
+        <h2 id="age">Age and younger players</h2>
+        <p>If you are under the age of digital consent in your country (typically 13 to 16 years old, depending on where you live), please ask a parent or guardian to review and accept these terms with you. We keep player names and public spaces family-friendly and provide reporting tools for any inappropriate content.</p>
+
+        <h2 id="names">Player names and profiles (all languages)</h2>
+        <p>You are responsible for choosing an appropriate player name, username, or nickname across all languages. Names must not contain:</p>
+        <ul>
+          <li>Slurs, hate speech, or extremist symbols or codes</li>
+          <li>Sexual, explicit, or self-harm content</li>
+          <li>Threats, harassment, or personal information of others</li>
+          <li>Impersonation of Eryxian, Eryx Games, staff, moderators, or official bots</li>
+          <li>Deliberate attempts to bypass filters (such as leetspeak, lookalike characters, or spacing tricks)</li>
+        </ul>
+        <p>Eryx Games may automatically block restricted names and may rename any profile to a neutral placeholder (such as <code>Eryxian_XXXX</code>), restrict future name changes, or suspend or ban accounts that break this rule.</p>
+
+        <h2 id="conduct">Community Code of Conduct</h2>
+        <p>When playing Eryxian TCG or taking part in our community spaces:</p>
+        <ul>
+          <li>Treat other players and staff with respect. No harassment, hate speech, discrimination, or spam.</li>
+          <li>Play fairly. Do not cheat, manipulate match results, use unauthorized automation, or intentionally exploit bugs.</li>
+          <li>Report bugs and offensive player names using the in-game report option or our <a href={L.discord}>Discord server</a>.</li>
+          <li>Follow the channel and server rules in our community spaces.</li>
+        </ul>
+
+        <h2 id="beta">Beta access and keys</h2>
+        <p>Beta builds of Eryxian TCG are works in progress. Features, card balance, and game progress may change or reset during testing.</p>
+        <ul>
+          <li>Beta keys and TestFlight invite links are for your personal use only. Do not share, publish, or resell them.</li>
+          <li>Please keep content from private beta channels inside those channels unless we state otherwise.</li>
+        </ul>
+
+        <h2 id="content">Game content and fan creations</h2>
+        <p>Eryxian TCG, its rules, cards, artwork, lore, audio, and software belong to Eryx Games unless noted otherwise. You are welcome to stream, record gameplay, create guides, and make fan art for non-commercial purposes, as long as you respect any private-beta restrictions and do not present your work as official Eryx Games material.</p>
+        <p>The open-source games, tools and lore that we publish on <a href={L.github}>GitHub</a> keep the licences stated in their repositories.</p>
+
+        <h2 id="enforcement">Enforcement and appeals</h2>
+        <p>We enforce these rules proportionally:</p>
+        <ul>
+          <li><strong>Minor or accidental issues</strong> (such as a borderline name or cross-language misunderstanding): we may issue a warning or reset your player name to a neutral placeholder and allow a rename.</li>
+          <li><strong>Severe or repeated violations</strong> (such as hate speech, slurs, harassment, cheating, or ban evasion): we may immediately rename, suspend, or permanently ban your account and community access without prior warning.</li>
+        </ul>
+        <p>If you believe a moderation action was a mistake, you can contact us to review it.</p>
+
+        <h2 id="changes">Service availability and changes</h2>
+        <p>Eryxian TCG and our website are provided on an "as is" and "as available" basis, especially during beta testing. We may update these terms as the game grows; the latest version will always be posted at <a href="/terms/">eryxian.com/terms/</a>.</p>
+
+        <h2 id="contact">Privacy and contact</h2>
+        <p>See the <a href="/privacy/">Privacy page</a> for how we handle personal data.</p>
+        {site.contactEmail
+          ? <p>Questions, reports, and moderation appeals: <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>, our <a href={L.discord}>Discord server</a> or <a href={L.discussions}>GitHub Discussions</a>.</p>
+          : <p>Questions, reports, and moderation appeals can be sent through our <a href={L.discord}>Discord server</a> or <a href={L.discussions}>GitHub Discussions</a>.</p>}
+      </div>
+    </div>
+  </section>
+</Base>
