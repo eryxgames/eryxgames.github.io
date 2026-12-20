@@ -1,14 +1,29 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { site } from '../../data/site';
+import { fmtDate } from '../../data/content';
 import '../../styles/prose.css';
+// Set this to the day of the change when the text changes.
+const updated = '2026-12-21';
 ---
-<Base title="Privacy" description="How eryxian.com handles personal data, cookies and analytics." path="/privacy/" crumbs={[{ name: 'Privacy', href: '/privacy/' }]}>
+<Base title="Privacy" description="How eryxian.com and Eryxian TCG handle personal data: game accounts, cookies and analytics." path="/privacy/" crumbs={[{ name: 'Privacy', href: '/privacy/' }]}>
   <section class="section" style="padding-top: 40px">
     <div class="wrap narrow">
-      <h1 style="font-size: clamp(34px, 5vw, 56px); margin-bottom: 32px">Privacy</h1>
+      <h1 style="font-size: clamp(34px, 5vw, 56px); margin-bottom: 16px">Privacy</h1>
+      <p class="mono muted" style="margin-bottom: 32px">Last updated <time datetime={updated}>{fmtDate(updated)}</time></p>
       <div class="prose">
-        <p>This page explains what data eryxian.com collects and why. The site is run by {site.author} ({site.creator}).</p>
+        <p>This page explains what data eryxian.com and Eryxian TCG collect and why. The site and the game are run by {site.author} ({site.creator}).</p>
+        <h2 id="game">Eryxian TCG accounts</h2>
+        <p>When you create a player profile in Eryxian TCG, the game stores:</p>
+        <ul>
+          <li>Your email address and player name</li>
+          <li>Your collection of cards, items and rewards</li>
+          <li>Your game progress</li>
+        </ul>
+        <p>We use this data to run your account and the game: to sign you in, to keep your collection and progress, and to show your player name to other players, for example in matches and on leaderboards.</p>
+        <p>We also keep records of rule violations and moderation actions, such as warnings, renames, suspensions and bans, as needed to enforce bans and handle appeals. The rules are in the <a href="/terms/">Terms of Use and Community Code of Conduct</a>.</p>
+        <p>If you are under the age of digital consent in your country (15 in the Czech Republic, and between 13 and 16 elsewhere), a parent or guardian must agree to this use of your data.</p>
+        <p>You can ask us to delete your account and its data at any time. Records that are needed to enforce a ban may be kept for as long as that is necessary.</p>
         <h2>Analytics and cookies</h2>
         <p>The site uses Google Analytics to count visits and see which pages are read. Google Analytics is loaded, and sets its cookies, only if you choose Accept in the cookie notice. If you decline, no analytics script is loaded and no cookies are set.</p>
         <p>Your choice is saved in your browser's local storage. You can change it at any time with the "Cookie settings" link in the footer.</p>
@@ -20,9 +35,7 @@ import '../../styles/prose.css';
         <h2>Beta signup</h2>
         <p>If you sign up for a beta, the details you give (such as an email address, Discord name and platforms) are used only to give you access to the beta and to contact you about it. You can ask for them to be deleted at any time.</p>
         <h2>Your rights</h2>
-        <p>Under the GDPR you can ask to see, correct or delete personal data held about you, and you can withdraw consent at any time.</p>
-        <h2>Rules for the game and the community</h2>
-        <p>The rules for Eryxian TCG, player names and the community spaces are in the <a href="/terms/">Terms of Use and Community Code of Conduct</a>.</p>
+        <p>Under the GDPR you can ask to see, correct or delete personal data held about you, and you can withdraw consent at any time. This includes the data of your Eryxian TCG account.</p>
         <h2>Contact</h2>
         {site.contactEmail
           ? <p>Questions and requests: <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>

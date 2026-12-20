@@ -149,7 +149,7 @@ Never rename a file of a published article. Its address would change and links f
 | Colours and skins | `src/styles/global.css` |
 | Home page | `src/pages/index.astro` |
 | Terms of Use and Code of Conduct (set `updated` there and `lastmod` in `src/pages/sitemap.xml.ts` when the text changes; keep the section ids such as `#names`) | `src/pages/terms/index.astro` |
-| Privacy page | `src/pages/privacy/index.astro` |
+| Privacy page (set `updated` there when the text changes) | `src/pages/privacy/index.astro` |
 
 ## Check and publish
 
