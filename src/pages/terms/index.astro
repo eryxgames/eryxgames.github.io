@@ -1,15 +1,15 @@
 ---
 // Terms of Use and Community Code of Conduct, at /terms/.
-// When the text changes, set "updated" to the day of the change.
-// The legal sections (liability, governing law, purchases) are plain-language drafts and were not checked by a lawyer.
-// The section ids (#names, #conduct, #beta ...) are linked from the game and from Discord: keep them.
+// When the text changes, set "updated" to the day of the change (and lastmod for /terms/ in src/pages/sitemap.xml.ts).
+// The section ids (#names, #conduct, #beta, #fan-creations, #appeals ...) are linked from the game and from Discord: keep them.
 import Base from '../../layouts/Base.astro';
 import { site } from '../../data/site';
 import { fmtDate } from '../../data/content';
 import '../../styles/prose.css';
-const updated = '2026-12-20';
+const updated = '2026-12-21';
 const L = site.links;
-const description = 'The rules for eryxian.com, Eryxian TCG and the official Eryx Games community spaces: player names, fair play, beta keys, fan creations, enforcement and appeals.';
+const legal = 'legal@eryxian.com';
+const description = 'The rules for eryxian.com, Eryxian TCG and the official Eryx Games community spaces: player names, fair play, beta keys, fan creations, your content, enforcement and appeals.';
 ---
 <Base title="Terms of Use and Community Code of Conduct" description={description} path="/terms/" crumbs={[{ name: 'Terms and conduct', href: '/terms/' }]}>
   <section class="section" style="padding-top: 40px">
@@ -18,11 +18,14 @@ const description = 'The rules for eryxian.com, Eryxian TCG and the official Ery
       <p class="mono muted" style="margin-bottom: 32px">Last updated <time datetime={updated}>{fmtDate(updated)}</time></p>
       <div class="prose">
         <h2 id="about">About these terms</h2>
-        <p>These Terms of Use and Community Code of Conduct apply to eryxian.com, Eryxian TCG (including beta and release builds), and official Eryx Games community spaces (such as our Discord server and Telegram channel). They are run by {site.author} ({site.creator}). By playing Eryxian TCG, creating a player profile, or joining our community spaces, you agree to follow these rules.</p>
-        <p>{site.author} and Eryxian are names used by {site.creator}, an individual developer, to develop and publish the games. {site.author} is not a registered company at this time.</p>
+        <p>These Terms of Use and Community Code of Conduct apply to eryxian.com, Eryxian TCG (including beta and release builds), and official Eryx Games community spaces (such as our Discord server and Telegram channel). "We", "us" and "Eryx Games" mean the publisher described in the section "<a href="#contact">Who we are, privacy and contact</a>" below.</p>
+        <p>You accept these terms when you confirm them while creating a player profile. Where no confirmation step is shown, you accept them by playing Eryxian TCG, creating a player profile, or joining our community spaces. If you do not agree with these terms, please do not play or join.</p>
+        <p>These terms are an agreement between you and us. We have written them in plain language on purpose. If something is unclear, ask us before you rely on it.</p>
 
         <h2 id="age">Age and younger players</h2>
-        <p>If you are under the age of digital consent in your country (typically 13 to 16 years old, depending on where you live), please ask a parent or guardian to review and accept these terms with you. We keep player names and public spaces family-friendly and provide reporting tools for any inappropriate content.</p>
+        <p>If you are under 18 (or the age of majority where you live), read these terms with a parent or guardian. You may play and join our community spaces only with their permission, and they are responsible for your use of the game.</p>
+        <p>If you are under the age of digital consent in your country (15 in the Czech Republic, and between 13 and 16 elsewhere, depending on where you live), your parent or guardian must also agree to how we handle your personal data. See the <a href="/privacy/">Privacy page</a>.</p>
+        <p>We keep player names and public spaces family-friendly and provide reporting tools for any inappropriate content.</p>
         <p>Discord has its own age limit. You must be at least 13 years old to use Discord, and <a href="https://support.discord.com/hc/en-us/articles/360040724612">older in some countries</a>. If you are below Discord's minimum age for your country, you cannot join our Discord server.</p>
 
         <h2 id="names">Player names and profiles (all languages)</h2>
@@ -31,7 +34,7 @@ const description = 'The rules for eryxian.com, Eryxian TCG and the official Ery
           <li>Slurs, hate speech, or extremist symbols or codes</li>
           <li>Sexual, explicit, or self-harm content</li>
           <li>Threats, harassment, or personal information of others</li>
-          <li>Impersonation of Eryxian, Eryx Games, staff, moderators, or official bots</li>
+          <li>Impersonation of Eryxian, Eryx Games, staff, moderators, official bots, or other players</li>
           <li>Deliberate attempts to bypass filters (such as leetspeak, lookalike characters, or spacing tricks)</li>
         </ul>
         <p>Eryx Games may automatically block restricted names and may rename any profile to a neutral placeholder (such as <code>Eryxian_XXXX</code>), restrict future name changes, or suspend or ban accounts that break this rule.</p>
@@ -41,6 +44,9 @@ const description = 'The rules for eryxian.com, Eryxian TCG and the official Ery
         <ul>
           <li>Treat other players and staff with respect. No harassment, hate speech, discrimination, or spam.</li>
           <li>Play fairly. Do not cheat, manipulate match results, use unauthorized automation, or intentionally exploit bugs.</li>
+          <li>Do not use cheat software, modified game clients, or tools that interfere with the game or its servers.</li>
+          <li>Do not post illegal content, scams, phishing links, or advertising.</li>
+          <li>Do not get around a suspension or ban, for example with a new or borrowed account.</li>
           <li>Report bugs and offensive player names using the in-game report option or our <a href={L.discord}>Discord server</a>.</li>
           <li>Follow the channel and server rules in our community spaces.</li>
         </ul>
@@ -49,25 +55,49 @@ const description = 'The rules for eryxian.com, Eryxian TCG and the official Ery
         <p>Beta builds of Eryxian TCG are works in progress. Features, card balance, and game progress may change or reset during testing.</p>
         <ul>
           <li>Beta keys and TestFlight invite links are for your personal use only. Do not share, publish, or resell them.</li>
-          <li>Please keep content from private beta channels inside those channels unless we state otherwise.</li>
+          <li>Content from private beta channels must stay inside those channels unless we state otherwise.</li>
+          <li>We may end the beta, or anyone's beta access, at any time.</li>
         </ul>
 
         <h2 id="content">Game content and fan creations</h2>
-        <p>Eryxian TCG, its rules, cards, artwork, lore, audio, and software belong to Eryx Games unless noted otherwise. You are welcome to stream, record gameplay, create guides, and make fan art for non-commercial purposes, as long as you respect any private-beta restrictions and do not present your work as official Eryx Games material.</p>
-        <p>The open-source games, tools and lore that we publish on <a href={L.github}>GitHub</a> keep the licences stated in their repositories.</p>
+        <p>Eryxian TCG, its rules, cards, artwork, lore, audio, and software belong to Eryx Games, or to those who have licensed them to us, unless noted otherwise. "Eryxian" and "Eryx Games", with their logos, are our names. Please do not use them in a way that suggests your project is official or endorsed by us.</p>
+        <p id="permission"><strong>Your permission to play.</strong> As long as you follow these terms, you may install and play the game for your own personal, non-commercial enjoyment. This permission is personal to you, cannot be transferred, and ends if your account is closed or banned. Anything these terms do not expressly allow stays reserved to us.</p>
+        <p>For the digital Eryxian TCG, unless the law or a licence we have published expressly allows it, you must not:</p>
+        <ul>
+          <li>Copy, redistribute, sell, or rent the game or its assets</li>
+          <li>Decompile, reverse engineer, mod, or otherwise modify the Eryxian TCG app, or run or use unofficial servers</li>
+          <li>Extract or scrape cards, artwork, lore, or game data in bulk</li>
+          <li>Use the digital game's artwork, lore, or other content to train or fine-tune AI models</li>
+          <li>Use our content in NFTs, crypto tokens, or products offered for sale</li>
+        </ul>
+        <p id="fan-creations"><strong>Fan creations.</strong> You are welcome to stream, record gameplay, create guides, and make fan art, as long as you respect any private-beta restrictions and do not present your work as official Eryx Games material. Fan creations must be non-commercial. You may earn from the normal features of platforms such as YouTube or Twitch (ads, subscriptions, tips). You may not sell our content or products that use it, such as prints, merchandise, or printed cards, without our written permission. We may withdraw this permission for a specific work that breaks these terms or harms the game or its community.</p>
+        <p id="open-editions"><strong>Open editions and mods.</strong> Some of our work is published on <a href={L.github}>GitHub</a> for you to share and build on. Each work keeps the licence stated in its repository:</p>
+        <ul>
+          <li>Print-and-play editions of our card games are published under a Creative Commons licence. You may print, share, and adapt them, including making your own cards and variants, as long as you do so non-commercially, credit the original, and share your version under the same licence.</li>
+          <li>The CLIo engine and its tools are open source. Games you make with them are yours.</li>
+          <li>Anything a repository marks as "all rights reserved" stays reserved.</li>
+        </ul>
+        <p id="art-models"><strong>Art models.</strong> If we publish AI art models for making your own print-and-play cards, you may use them, and the art you make with them, under the terms published with each model.</p>
+        <p>Each licence covers only what its repository says it covers. It does not extend to the digital Eryxian TCG or to our names and logos. Please label mods and variants clearly as unofficial.</p>
 
         <h2 id="your-content">Your content and feedback</h2>
-        <p>You keep the rights to what you create. When you send us feedback, bug reports or suggestions, you allow Eryx Games to use them to improve the games, free of charge and without any obligation to you.</p>
-        <p>Your player name and anything else you post in the game or in our community spaces can be seen by other players. We may store, moderate or remove it under these rules.</p>
+        <p>You keep the rights to what you create.</p>
+        <p id="feedback"><strong>Feedback and ideas.</strong> When you send us feedback, bug reports, suggestions, or ideas (including ideas for cards, mechanics, or lore), you allow Eryx Games to use them in any way, including in the games and commercially. This permission is worldwide, lasts as long as the rights do, cannot be taken back, and can be passed on to people who work with us. It is free of charge and without any obligation to you, such as payment. We may credit contributors where practical.</p>
+        <p>We work on many ideas at once, so something we release may resemble an idea you sent. That does not give you a claim against us. Please do not send us anything you consider confidential or expect to be paid for.</p>
+        <p id="community-cards"><strong>Community cards.</strong> Cards and variants you make from a print-and-play edition carry the same open licence as that edition, so other players can share and build on them. When you submit a card to us, for example through our GitHub repositories, a submissions channel, or a competition, you also allow Eryx Games to use it in any edition of our games, including the digital game and paid products. This permission is worldwide, free of charge, and cannot be taken back. Your card stays yours, and it stays available to the community under the open licence. We credit the creators of community cards we include.</p>
+        <p id="posts"><strong>What you post.</strong> Your player name and anything else you post in the game or in our community spaces can be seen by other players. You allow us to host, store, display, reproduce, and adapt it (for example, to resize or translate it) as needed to run, moderate, and show the game and community. This includes leaderboards, match history, devlogs, and screenshots. The permission is worldwide and free of charge, and lasts while your content stays in our services. We may moderate or remove content under these rules.</p>
+        <p>If we would like to feature your fan art or another creation in our gallery or in promotion, we will ask you first, unless you sent it to us for that purpose.</p>
+        <p><strong>Your responsibility.</strong> Only post or send what you have the right to share. Do not submit work copied from others. You are responsible for what you post and for harm you cause if it breaks the law or someone else's rights.</p>
         <p>Design competitions will have their own rules, published with each competition.</p>
 
         <h2 id="accounts">Accounts and game progress</h2>
-        <p>Your account is personal. Do not sell, trade or share it, and do not use another player's account.</p>
-        <p>Cards, items and other in-game progress are part of the game. They have no cash value and cannot be exchanged for money. If an account is suspended or banned for breaking these rules, access to its progress and items may be lost.</p>
+        <p>Your account is personal. Do not sell, trade or share it, and do not use another player's account. Keep your login details safe. You are responsible for what happens through your account.</p>
+        <p>Cards, items and other in-game progress are part of the game. You receive permission to use them in the game, not ownership of them. They have no cash value and cannot be exchanged for money. Do not buy, sell, or trade them, or beta keys, for real money or anything else of value outside the game.</p>
+        <p>If an account is suspended or banned for breaking these rules, access to its progress and items may be lost.</p>
         <p>You can stop playing at any time, and you can ask us to delete your account and personal data. See the <a href="/privacy/">Privacy page</a>.</p>
 
         <h2 id="purchases">Purchases</h2>
-        <p>Eryxian TCG is free to play. If purchases are offered, the purchase and refund terms will be shown here and at the point of sale, together with the rights you have as a consumer.</p>
+        <p>Eryxian TCG is free to play. If purchases are offered, the purchase and refund terms will be shown here and at the point of sale before you buy, together with the rights you have as a consumer. Players under 18 will need a parent's or guardian's permission to buy.</p>
 
         <h2 id="enforcement">Enforcement and appeals</h2>
         <p>We enforce these rules proportionally:</p>
@@ -75,27 +105,41 @@ const description = 'The rules for eryxian.com, Eryxian TCG and the official Ery
           <li><strong>Minor or accidental issues</strong> (such as a borderline name or cross-language misunderstanding): we may issue a warning or reset your player name to a neutral placeholder and allow a rename.</li>
           <li><strong>Severe or repeated violations</strong> (such as hate speech, slurs, harassment, cheating, or ban evasion): we may immediately rename, suspend, or permanently ban your account and community access without prior warning.</li>
         </ul>
-        <p>If you believe a moderation action was a mistake, you can contact us to review it.</p>
+        <p>We choose the measure by how serious the violation is, whether it was repeated, and how it affected others. The steps above are not a required sequence.</p>
+        <p>When we restrict an account or remove content, we tell you what we did and why, where we have a way to reach you. We may skip this for spam or ban evasion, or where the law prevents it.</p>
+        <p id="appeals"><strong>Appeals.</strong> If you believe a moderation action was a mistake, contact us within 30 days and we will review it and reply. The action stays in place during the review.</p>
+        <p>We may keep records of violations and moderation actions as needed to enforce bans and handle appeals (see the <a href="/privacy/">Privacy page</a>). We may share information with authorities when the law requires it.</p>
+        <p id="report"><strong>Reporting illegal content.</strong> To report illegal content or a copyright concern, email <a href={`mailto:${legal}`}>{legal}</a>. Tell us where the content is (a link, player name, or screenshot), why you believe it is illegal or infringing, and how to reach you. We review reports and act on them where needed.</p>
 
         <h2 id="changes">Service availability and changes</h2>
-        <p>Eryxian TCG and our website are provided on an "as is" and "as available" basis, especially during beta testing. We may update these terms as the game grows; the latest version will always be posted at <a href="/terms/">eryxian.com/terms/</a>.</p>
+        <p>Eryxian TCG and our website are provided on an "as is" and "as available" basis, especially during beta testing. We do not promise that they will always be available, free of errors, or unchanged.</p>
+        <p><strong>Changes to the game.</strong> We may add, change, rebalance, or remove cards, features, modes, and content. We may reset progress during beta, pause the servers for maintenance, and suspend or end the game or any community space. If we decide to shut the game down for good, we will announce it on the website and Discord at least 30 days ahead where we reasonably can.</p>
+        <p><strong>Changes to these terms.</strong> We may update these terms when the game, our services, or the law change. Examples are new features, purchases, legal requirements, security or abuse problems, and clearer wording. The latest version, with its date, will always be posted at <a href="/terms/">eryxian.com/terms/</a>.</p>
+        <p>If a change affects your rights or obligations, we will announce it in the game or on Discord, and on the website, at least 15 days before it takes effect. If you do not agree, you can stop playing and ask us to delete your account before that date. If you keep playing after that date, you accept the new terms.</p>
+        <p>Changes that the law requires, that fix an urgent safety or security problem, or that only add features or clarify wording can take effect immediately.</p>
 
         <h2 id="services">Other services</h2>
-        <p>Our community spaces run on services such as Discord, Telegram and GitHub, and the game may reach you through an app store, TestFlight or itch.io. The terms and age limits of those services apply as well.</p>
+        <p>Our community spaces run on services such as Discord, Telegram and GitHub, and the game may reach you through an app store, TestFlight or itch.io. The terms and age limits of those services apply as well. We do not control those services or the websites we link to, and we are not responsible for them.</p>
 
         <h2 id="liability">Liability</h2>
         <p>Eryxian TCG is free, and during the beta it can have bugs, downtime and resets. As far as the law allows, Eryx Games is not liable for lost game progress, lost data or indirect losses that come from using the game, the website or the community spaces.</p>
-        <p>Nothing in these terms limits liability for harm caused intentionally or by gross negligence, liability for injury to a person, or any right you have as a consumer that cannot be limited by agreement.</p>
+        <p>As far as the law allows, we are also not liable for what other players or third parties say or do, including attacks on the game or its servers, for content posted by players, or for services run by others.</p>
+        <p>This section applies only as far as the law allows. It does not affect liability that cannot be excluded by law, or any right you have as a consumer that cannot be limited by agreement.</p>
 
-        <h2 id="law">Governing law</h2>
-        <p>These terms are governed by the law of the Czech Republic. If you are a consumer living in the European Union, you also keep the protection of the mandatory consumer laws of the country where you live, and you can bring a claim before the courts of that country.</p>
-        <p>If one part of these terms turns out to be invalid, the rest still applies.</p>
+        <h2 id="law">Governing law and general terms</h2>
+        <p>These terms are governed by the law of the Czech Republic. If you are a consumer living in the European Union, you also keep the protection of the mandatory consumer laws of the country where you live, and you can bring a claim before the courts of that country. In all other cases, the courts of the Czech Republic decide disputes, as far as the law allows.</p>
+        <ul>
+          <li><strong>Invalid parts.</strong> If one part of these terms turns out to be invalid, the rest still applies.</li>
+          <li><strong>No waiver.</strong> If we do not enforce a rule straight away, we can still enforce it later.</li>
+          <li><strong>Whole agreement.</strong> These terms, the Privacy page, and any competition or purchase rules we publish are the whole agreement between you and us about the game, the website, and the community spaces.</li>
+          <li><strong>Transfer.</strong> We may transfer the game and our rights and obligations under these terms to a company we set up or to another publisher that takes over the game. We will announce this in advance. If you do not agree, you can stop playing and ask us to delete your account. You cannot transfer your account or your rights under these terms.</li>
+          <li><strong>Language.</strong> If we publish a translation of these terms, the English version decides where the two differ, as far as the law allows.</li>
+        </ul>
 
-        <h2 id="contact">Privacy and contact</h2>
+        <h2 id="contact">Who we are, privacy and contact</h2>
+        <p>Eryx Games and Eryxian are names used by {site.creator}, an individual developer based in the Czech Republic, to develop and publish the games. Eryx Games is not a registered company at this time, so your agreement under these terms is with {site.creator} personally. If a company takes over the games, we will update this section.</p>
         <p>See the <a href="/privacy/">Privacy page</a> for how we handle personal data.</p>
-        {site.contactEmail
-          ? <p>Questions, reports, and moderation appeals: <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>, our <a href={L.discord}>Discord server</a> or <a href={L.discussions}>GitHub Discussions</a>.</p>
-          : <p>Questions, reports, and moderation appeals can be sent through our <a href={L.discord}>Discord server</a> or <a href={L.discussions}>GitHub Discussions</a>.</p>}
+        <p>Legal notices, reports of illegal content, and moderation appeals can be sent to <a href={`mailto:${legal}`}>{legal}</a>. Questions, bug reports, and appeals can also be sent through our <a href={L.discord}>Discord server</a> or <a href={L.discussions}>GitHub Discussions</a>.</p>
       </div>
     </div>
   </section>
