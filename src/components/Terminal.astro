@@ -1,9 +1,98 @@
 ---
 // The retro terminal from the original site (boot sequence, prompt and easter eggs).
-// Its text and commands are edited at the top of public/js/terminal.js.
+// Its text and commands for each game are in src/data/terminal.ts; public/js/terminal.js only runs it.
+// info, links, map, log and events are filled in here from the site's own data.
 import '../styles/legacy-content.css';
+import type { Game } from '../data/games';
+import type { Location } from '../data/starmap';
+import { locationUrl, fmtDistance } from '../data/starmap';
+import { progress } from '../data/progress';
+import { events, eventState } from '../data/events';
+import { shared, profiles, fallbackProfile, accent, dim, info, ok, link, type Line } from '../data/terminal';
+
+interface Props { game: Game; places?: Location[] }
+const { game, places = [] } = Astro.props;
+const profile = profiles[game.id] ?? fallbackProfile;
+const url = `/games/${game.id}/`;
+
+// ── Commands made from the site's data ──
+const infoLines: Line[] = [
+  accent(game.name.toUpperCase()),
+  `  ${game.tagline}`,
+  `  status   : ${game.statusLabel}`,
+  `  genre    : ${game.genre}`,
+  ...(game.platforms ? [`  platforms: ${game.platforms.join(', ')}`] : []),
+  dim('  Type links to play or read more.'),
+];
+
+const linkLines: Line[] = [info('LINKS'), ...game.links.map((l) => link(`  >> ${l.label}`, l.href))];
+
+const mapLines: Line[] = places.length
+  ? [
+      info(`CHARTED PLACES: ${places.length}`),
+      ...places.slice(0, 8).map((p) => link(`  >> ${p.data.name}${p.data.real.name !== p.data.name ? `  ·  ${p.data.real.name}` : ''}${p.data.real.distance_ly ? `, ${fmtDistance(p.data.real.distance_ly)}` : ''}`, locationUrl(p.id))),
+      ...(places.length > 8 ? [dim(`  and ${places.length - 8} more on the star map`)] : []),
+    ]
+  : [dim('No charted places for this game yet.'), link('  >> Open the star map', '/universe/star-map/')];
+
+const words = profile.log?.words ?? [];
+const logProjects = profile.log?.projects ?? [];
+const logEntries = progress
+  .filter((p) => !p.planned && (p.href?.startsWith(url) || logProjects.includes(p.project as string) || words.some((w) => p.title.includes(w) || p.text?.includes(w))))
+  .sort((a, b) => b.date.localeCompare(a.date))
+  .slice(0, 5);
+const logLines: Line[] = logEntries.length
+  ? [info('LATEST PROGRESS'), ...logEntries.map((p) => (p.href ? link(`  ${p.date}  ${p.title}`, p.href) : `  ${p.date}  ${p.title}`)), link('  >> Full timeline', '/devlog/')]
+  : [dim('No progress logged yet.'), link('  >> Devlog', '/devlog/')];
+
+const gameEvents = events.filter((e) => e.game === game.name && eventState(e) !== 'past');
+const eventLines: Line[] = gameEvents.length
+  ? [
+      info('EVENTS'),
+      ...gameEvents.flatMap((e) => [
+        ok(`  ${eventState(e) === 'now' ? 'NOW ' : 'SOON'}  ${e.title}`),
+        ...(e.when ? [dim(`        ${e.when}`)] : []),
+        ...(e.href ? [link(`        >> ${e.cta ?? 'Details'}`, e.href)] : []),
+      ]),
+    ]
+  : [dim('No events scheduled for this game.'), link('  >> All events', '/community/events/')];
+
+const commands: Record<string, Line[]> = {
+  ...shared.commands,
+  ...profile.commands,
+  info: infoLines,
+  links: linkLines,
+  map: mapLines,
+  log: logLines,
+  events: eventLines,
+};
+const about = { ...shared.about, ...profile.about };
+const width = Math.max(...Object.keys(about).map((k) => k.length)) + 2;
+commands.help = [
+  accent('Available commands:'),
+  ...Object.entries(about)
+    .filter(([cmd]) => cmd === 'clear' || commands[cmd])
+    .map(([cmd, text]) => `  ${cmd.padEnd(width)}${text}`),
+  dim('  Some commands are not listed.'),
+];
+
+// Compact form for the page: "text", [text, tone] or [text, tone, href].
+const pack = (lines: Line[]) =>
+  lines.map((l) => {
+    if (typeof l === 'string') return l;
+    if (l.href) return [l.text, l.tone ?? 'text', l.href];
+    return l.tone && l.tone !== 'text' ? [l.text, l.tone] : l.text;
+  });
+const data = {
+  title: profile.title,
+  prompt: profile.prompt,
+  boot: pack(profile.boot),
+  commands: Object.fromEntries(Object.entries(commands).map(([k, v]) => [k.toLowerCase(), pack(v)])),
+  unknown: shared.unknown.map(pack),
+};
 ---
 <div class="term-slot"><div id="eryx-terminal-mount"></div></div>
+<script type="application/json" id="eryx-terminal-data" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
 <script is:inline src="/js/terminal.js" defer></script>
 <style>
   .term-slot { width: 100%; max-width: 420px; min-height: 320px; }

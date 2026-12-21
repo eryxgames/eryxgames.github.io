@@ -125,6 +125,20 @@ The devlog (`/devlog/`) has three parts.
 - **Development progress.** The timeline on the right is the `progress` list in `src/data/progress.ts`: one line per release or milestone with `date`, `project`, `title`, and optionally `text` and `href`. Dated articles are added by themselves. Add `planned: true` for a date that is announced but has not happened yet. The filter chips and the chip that is selected first are `progressFilters` and `progressDefault` in the same file; after the `until` day the timeline opens on All.
 - **Roadmap.** The `roadmap` list in the same file has one row per project. To move a phase forward, change its `status` word to `done`, `active`, `next` or `planned`. A new project is a new row.
 
+## Fun terminal
+
+The retro terminal shows on every game page: in the top section for Cargo, Gordian Moon and CLIo, and beside the About text for games with a hero picture. It is hidden on phones and only starts when it scrolls into view.
+
+All its words are in `src/data/terminal.ts`:
+
+- `shared` holds the commands every terminal knows. `about` gives a command its line in `help`; a command without one is a hidden easter egg.
+- `profiles` has one entry per game, keyed by the id in `src/data/games.ts`: the title bar, the prompt, the boot lines and the commands that answer differently in that game. The same command can mean something different in each game: `deck` is a full card deck in Eryxian TCG and a bugrat-infested deck on the Cargo hauler.
+- To add a command to one game, add it under that game's `commands`, and to its `about` if it should be listed in `help`. A command can be more than one word, such as `run rootless`.
+- Write lines as plain text, or with the colour helpers `ok()`, `warn()`, `err()`, `info()`, `accent()`, `dim()`, and `link('text', '/address/')` for a clickable line. `''` is an empty line.
+- `info`, `links`, `map`, `log` and `events` fill in by themselves from `games.ts`, the star map, the progress timeline and `events.ts`. `log` also takes a game's `log.projects` and `log.words` to pick timeline entries.
+
+`public/js/terminal.js` only runs the terminal (typing speed, colours); its words are not edited there.
+
 ## Search
 
 The search page (`/search/`) uses an index that `npm run build` makes from the finished pages, so new pages are found without any extra step. It works on the live site and in `npm run preview`, and not in `npm run dev`. Pages marked `noindex` are left out.

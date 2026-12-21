@@ -24,7 +24,7 @@ npm run build     # writes the site to dist/
 | Colours, fonts and skins | `src/styles/global.css` |
 | Styles of content components (panels, TCG cards, roadmap) | `src/styles/legacy-content.css` |
 | Header, footer, consent banner, video block, fireflies, terminal | `src/components/` |
-| Terminal text and easter eggs | `public/js/terminal.js` |
+| Terminal text and easter eggs, per game | `src/data/terminal.ts` |
 | Images | `public/media/` |
 
 ## Common changes
