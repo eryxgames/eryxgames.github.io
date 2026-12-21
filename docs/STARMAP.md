@@ -4,7 +4,9 @@ The star map shows every place in the Eryxian universe at its real position in t
 
 - Full map: `/universe/star-map/`
 - One page per place: `/universe/star-map/<id>/`, for example `/universe/star-map/gordian/`
-- Small map on the Universe page and on each place's page
+- One view per game: `/universe/star-map/#<game id>`, for example `/universe/star-map/#cargo` or `#gordian-moon`
+- Small map on the Universe page, on each place's page, and on each game's page that has places
+- Link to one place on the full map: `/universe/star-map/#<place id>`, for example `#gordian`
 - Data for the map script: `/universe/star-map/data.json` (built, do not edit)
 
 ## Where things live
@@ -53,6 +55,18 @@ The place appears on the full map, gets its own page, is listed in the table und
 | `differs` | Where the lore and the real object disagree. Shows a "!" flag on the map and a "Where the story bends the science" box. Say what the real object is, not that the lore is wrong. |
 | Text under the front matter | Optional longer Markdown text, shown on the place's page. |
 
+## Game maps
+
+A place belongs to a game through its `games` field. Every game with at least one place gets:
+
+- a "Show places from" choice in the map's Scan layers panel,
+- the address `/universe/star-map/#<game id>`, which frames that game's places and dims the rest,
+- a "Star map" section on its game page (`/games/<game id>/`), with a small map, links to each place, and an "Open the full star map" button.
+
+The map frames the places in the sky view when they lie close together in the sky (as for Gordian Moon), and in the galaxy view when they are spread out or include the Sun (as for Cargo). To add a place to a game, add the game id to its `games` list. Game ids are in `src/data/games.ts`.
+
+Place pages use the place id, not the game name: Gordian Moon the place is `/universe/star-map/gordian/`, and Gordian Moon the game is `/games/gordian-moon/`.
+
 ## Add a hauler route
 
 Routes are in `src/data/starmap.ts`, as a list of legs between place ids:
@@ -94,6 +108,7 @@ import StarMap from '../components/StarMap.astro';
 
 - `mode`: `embed` (small, Observatory look only, a marker opens that place's page) or `full` (all controls; use once, on the star map page).
 - `focus`: a place id to centre on.
+- `game`: a game id; frames that game's places and dims the others. The game pages use this.
 - `view`: `sky` or `gal`.
 
 ## Canon decisions so far

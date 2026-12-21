@@ -6,12 +6,15 @@ import Slideshow from '../../../components/Slideshow.astro';
 import MediaSection from '../../../components/MediaSection.astro';
 import { site } from '../../../data/site';
 import { games, statusColor, type Game } from '../../../data/games';
+import StarMap from '../../../components/StarMap.astro';
+import { getLocations, locationUrl } from '../../../data/starmap';
 
 export function getStaticPaths() {
   return games.map((game) => ({ params: { id: game.id }, props: { game } }));
 }
 const { game } = Astro.props as { game: Game };
 const url = `/games/${game.id}/`;
+const places = (await getLocations()).filter((l) => l.data.games.includes(game.id));
 const primary = game.links.find((l) => l.primary) ?? game.links[0];
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'VideoGame', name: game.name, description: game.summary, url: site.url + url,
@@ -72,12 +75,23 @@ if (game.id === 'eryxian-ttrpg') (jsonLd as any)['@type'] = 'Game';
     </section>
   )}
 
+  {places.length > 0 && (
+    <section class="section" id="star-map">
+      <div class="wrap">
+        <div class="section-head"><div class="stack"><span class="mono eyebrow">Star map</span><h2>{places.length === 1 ? `Where ${game.name} takes place` : `${places.length} real places in ${game.name}`}</h2></div></div>
+        <StarMap mode="embed" game={game.id} height="min(65vh, 540px)" />
+        <p class="muted" style="font-size: 15px; margin-top: 14px">{places.map((p, i) => <>{i > 0 && ' · '}<a href={locationUrl(p.id)} style="text-decoration: underline; text-underline-offset: 3px">{p.data.cargo || p.data.name}</a></>)}</p>
+      </div>
+    </section>
+  )}
+
   <section class="section section--alt" style="border-bottom: 0">
     <div class="wrap narrow stack" style="gap: 16px">
       <span class="mono eyebrow">In the Eryxian universe</span>
       <p style="font-size: 20px; color: var(--heading)">{game.universe}</p>
       <div class="btn-row" style="margin-top: 8px">
         <a class="btn btn--ghost btn--small" href="/universe/">Explore the universe</a>
+        {places.length > 0 && <a class="btn btn--ghost btn--small" href={`/universe/star-map/#${game.id}`}>Star map</a>}
         <a class="btn btn--ghost btn--small" href={site.links.wiki}>Lore wiki</a>
         <a class="btn btn--ghost btn--small" href={site.links.discord}>Discuss on Discord</a>
       </div>

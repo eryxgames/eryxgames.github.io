@@ -8,6 +8,7 @@ import { games } from '../../../data/games';
 const list = await getLocations();
 const gameName = (id: string) => games.find((g) => g.id === id)?.name ?? id;
 const url = '/universe/star-map/';
+const gameMaps = games.filter((g) => list.some((l) => l.data.games.includes(g.id)));
 ---
 <Base title="Star map of the Eryxian universe" description="An interactive star map of the Eryxian universe. Every place in the games sits at a real star, nebula or black hole: see where it is in our sky, how far away it is, and where the story bends the science." path={url} crumbs={[{ name: 'Universe', href: '/universe/' }, { name: 'Star map', href: url }]} nav="universe">
   <section class="section" style="padding-top: 40px; padding-bottom: 32px">
@@ -23,6 +24,7 @@ const url = '/universe/star-map/';
       </div>
       <StarMap mode="full" />
       <p class="muted" style="font-size: 14px; margin-top: 12px">Drag to pan, scroll or pinch to zoom, select a marker to read about it. Try the four looks at the top right: each one turns on its own scan.</p>
+      <p style="font-size: 15px; margin-top: 6px">Maps of single games: {gameMaps.map((g, i) => <>{i > 0 && ' · '}<a href={`#${g.id}`} style="color: var(--accent-2); text-decoration: underline; text-underline-offset: 3px">{g.name}</a></>)}</p>
     </div>
   </section>
   <section class="section section--alt" id="places">

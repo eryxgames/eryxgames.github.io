@@ -1,10 +1,11 @@
 ---
 // The Eryxian star map. mode="full" for the star map page, mode="embed" for a small map on other pages.
 // focus: a location id to centre on. view: "sky" or "gal". See docs/STARMAP.md.
-interface Props { mode?: 'full' | 'embed'; focus?: string; view?: 'sky' | 'gal'; height?: string }
-const { mode = 'embed', focus, view = 'sky', height } = Astro.props;
+// game: a game id from src/data/games.ts; the map frames that game's places and dims the rest.
+interface Props { mode?: 'full' | 'embed'; focus?: string; game?: string; view?: 'sky' | 'gal'; height?: string }
+const { mode = 'embed', focus, game, view = 'sky', height } = Astro.props;
 ---
-<div class="starmap" data-mode={mode} data-focus={focus} data-view={view} style={height ? `--sm-h:${height}` : undefined}></div>
+<div class="starmap" data-mode={mode} data-focus={focus} data-game={game} data-view={view} style={height ? `--sm-h:${height}` : undefined}></div>
 
 <script>
   import { mountAll } from '../scripts/starmap.js';
@@ -42,6 +43,8 @@ const { mode = 'embed', focus, view = 'sky', height } = Astro.props;
   .sm-body { padding: 0 14px 12px; }
   .sm-layers label { display: flex; align-items: center; gap: 10px; font-size: 14px; padding: 4px 0; cursor: pointer; }
   .sm-layers input[type='checkbox'] { width: 18px; height: 18px; flex: none; accent-color: var(--sm-acc); }
+  .sm-layers label.sm-gamepick { display: block; font-size: 13px; color: var(--sm-dim); margin: 2px 0 6px; }
+  .sm-game { display: block; width: 100%; margin-top: 4px; font: inherit; font-size: 16px; min-height: 40px; padding: 6px 8px; border-radius: var(--radius); border: 1px solid var(--sm-edge); background: var(--sm-panel); color: var(--sm-ink); }
   .sm-q { width: 100%; font: inherit; font-size: 16px; padding: 8px 10px; border-radius: var(--radius); border: 1px solid var(--sm-edge); background: transparent; color: var(--sm-ink); margin: 4px 0 8px; }
   .sm-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
   .sm-presets button { font: inherit; font-size: 13px; border: 1px solid var(--sm-edge); background: none; color: var(--sm-ink); border-radius: var(--radius); padding: 6px 10px; min-height: 36px; cursor: pointer; }
@@ -70,7 +73,7 @@ const { mode = 'embed', focus, view = 'sky', height } = Astro.props;
   .sm-print > div { background: #fff; padding: 14px; border-radius: var(--radius); max-width: 100%; max-height: 100%; overflow: auto; }
   .sm-print img { max-width: 100%; display: block; border: 1px solid #ccc; }
   .sm-print .sm-presets button { color: #111; border-color: #999; }
-  .sm-open { position: absolute; right: 12px; bottom: 12px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 15px; padding: 10px 16px; border-radius: 4px; }
+  .sm-open { position: absolute; left: 12px; bottom: 12px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 15px; padding: 10px 16px; border-radius: 4px; }
   .sm-open:hover { color: var(--on-accent); background: var(--accent-2); }
   @media (max-width: 760px) {
     .sm-layers { right: 12px; width: auto; }

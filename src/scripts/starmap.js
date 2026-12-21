@@ -77,7 +77,7 @@ const getJSON = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u + ' '
 
 function mount(root) {
   const full = root.dataset.mode === 'full';
-  const st = { view: root.dataset.view === 'gal' ? 'gal' : 'sky', look: 'obs', on: {}, sel: null, hover: null, sky: { ra: 290, dec: 30, z: 0 }, gal: { x: 0, y: -R0, s: 0 } };
+  const st = { game: root.dataset.game || null, view: root.dataset.view === 'gal' ? 'gal' : 'sky', look: 'obs', on: {}, sel: null, hover: null, sky: { ra: 290, dec: 30, z: 0 }, gal: { x: 0, y: -R0, s: 0 } };
   LAYERS.forEach(([k, , v]) => (st.on[k] = !!v));
   if (!full) Object.assign(st.on, { grid: false, temp: false, hazard: false, life: false, factions: false, bw: false });
   if (full) {
@@ -93,18 +93,19 @@ function mount(root) {
     <div class="sm-stage">
       <canvas aria-label="Star map of the Eryxian universe. The list of places on this page has the same content."></canvas>
       ${full ? `<details class="sm-panel sm-layers" open><summary>Scan layers</summary><div class="sm-body">
+        <label class="sm-gamepick">Show places from <select class="sm-game" aria-label="Show places from a game"><option value="">All games and lore</option></select></label>
         <input class="sm-q" type="search" placeholder="Find a place or star" aria-label="Find a place or star" autocomplete="off">
         <div class="sm-layerlist">${LAYERS.map(([k, n]) => `<label><input type="checkbox" data-layer="${k}"> ${n}</label>`).join('')}</div>
         <div class="sm-presets"></div><p class="sm-note"></p></div></details>
       <aside class="sm-panel sm-card" aria-live="polite"><button type="button" class="sm-close" aria-label="Close">×</button><div class="sm-cardbody"></div></aside>
       <div class="sm-panel sm-legend"></div>
       <div class="sm-print" role="dialog" aria-label="Printable map"><div><img alt="Black and white star map"><div class="sm-presets"><button type="button" data-print>Print</button><button type="button" data-close>Close</button></div></div></div>`
-      : `<a class="sm-open" href="/universe/star-map/${root.dataset.focus ? '#' + esc(root.dataset.focus) : ''}">Open the full star map</a>`}
+      : `<a class="sm-open" href="/universe/star-map/${root.dataset.game ? '#' + esc(root.dataset.game) : root.dataset.focus ? '#' + esc(root.dataset.focus) : ''}">Open the full star map</a>`}
       <p class="sm-status">Loading the star map…</p>
     </div>`;
   const $ = (s) => root.querySelector(s), $$ = (s) => root.querySelectorAll(s);
   const stage = $('.sm-stage'), cv = $('canvas'), cx = cv.getContext('2d');
-  let W = 0, H = 0, hits = [], labels = [], raf = 0, LOC = [], ROUTES = [];
+  let W = 0, H = 0, hits = [], labels = [], raf = 0, LOC = [], ROUTES = [], GAMES = {};
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const L = () => LOOKS[st.look];
   const bw = () => st.on.bw && st.look === 'atlas';
@@ -136,8 +137,8 @@ function mount(root) {
     if (bw()) c = '#000000';
     const sel = st.sel === p, hov = st.hover === p;
     const r = (p.kind === 'home' ? 7 : p.kind === 'cargo' ? 4.5 : 5.5) + (sel ? 3 : 0) + (hov ? 1.5 : 0);
-    const dim = p.status !== 'canon';
-    cx.save(); cx.globalAlpha = dim ? 0.75 : 1; cx.strokeStyle = c; cx.fillStyle = c; cx.lineWidth = sel ? 2.2 : 1.6;
+    const out = st.game && !p.gameIds.includes(st.game), dim = out || p.status !== 'canon';
+    cx.save(); cx.globalAlpha = out ? 0.28 : dim ? 0.75 : 1; cx.strokeStyle = c; cx.fillStyle = c; cx.lineWidth = sel ? 2.2 : 1.6;
     if (lk.mark === 'ring') {
       if (lk.glow) { const g = cx.createRadialGradient(x, y, 0, x, y, r * 3); g.addColorStop(0, c + '66'); g.addColorStop(1, c + '00'); cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, r * 3, 0, 7); cx.fill(); cx.fillStyle = c; }
       cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.stroke(); cx.beginPath(); cx.arc(x, y, 1.8, 0, 7); cx.fill();
@@ -157,7 +158,7 @@ function mount(root) {
     if (st.on.hazard && HZ[p.hz] && HZ[p.hz][2]) {
       cx.globalAlpha = 0.55; cx.lineWidth = 1;
       for (let i = 1; i <= HZ[p.hz][2]; i++) for (const a0 of [0, Math.PI]) { cx.beginPath(); cx.arc(x, y, r + 4 + i * 5, a0 - 0.9 + i, a0 + 0.9 + i); cx.stroke(); }
-      cx.globalAlpha = dim ? 0.75 : 1;
+      cx.globalAlpha = out ? 0.28 : dim ? 0.75 : 1;
     }
     if (p.portal) { cx.setLineDash([2, 3]); cx.beginPath(); cx.arc(x, y, r + 5, 0, 7); cx.lineWidth = 1; cx.stroke(); cx.setLineDash([]); }
     if (st.on.lore && p.differs) {
@@ -173,7 +174,7 @@ function mount(root) {
     const lk = L(), g = cx.createRadialGradient(W / 2, H * 0.45, 0, W / 2, H / 2, Math.max(W, H) * 0.75);
     g.addColorStop(0, lk.bg[0]); g.addColorStop(1, lk.bg[1]); cx.fillStyle = g; cx.fillRect(0, 0, W, H);
   }
-  const prio = (p) => (st.sel === p ? 100 : 0) + (PRIO[p.kind] || 0) - (p.portal ? 1 : 0);
+  const prio = (p) => (st.sel === p ? 100 : 0) + (st.game && p.gameIds.includes(st.game) ? 50 : 0) + (PRIO[p.kind] || 0) - (p.portal ? 1 : 0);
   const labelCol = (p, c) => (p.kind === 'landmark' ? L().ink : c);
   const polyline = (pts) => { cx.beginPath(); let pen = false; for (const q of pts) { if (!q) { pen = false; continue; } pen ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1]); pen = true; } cx.stroke(); };
 
@@ -222,7 +223,7 @@ function mount(root) {
       const q = sky(p.ra, p.dec); if (!q || q[2] < -0.2) continue;
       if (p.size) { const R = Math.max(6, ((p.size / 2) * D2R * z * 2) / (1 + q[2])); cx.strokeStyle = bw() ? '#000' : lk.k[p.kind]; cx.globalAlpha = 0.6; cx.setLineDash([3, 3]); cx.beginPath(); cx.arc(q[0], q[1], R, 0, 7); cx.stroke(); cx.setLineDash([]); cx.globalAlpha = 1; }
       const [c, r] = marker(p, q[0], q[1]);
-      if (st.on.labels) label(p.name, q[0] + r + 6, q[1] + 4, labelCol(p, c), p.kind === 'home' ? 15 : 13, p.kind !== 'cargo', st.sel === p);
+      if (st.on.labels && !(st.game && !p.gameIds.includes(st.game))) label(p.name, q[0] + r + 6, q[1] + 4, labelCol(p, c), p.kind === 'home' ? 15 : 13, p.kind !== 'cargo', st.sel === p);
     }
   }
 
@@ -282,7 +283,7 @@ function mount(root) {
     for (const p of LOC.filter(visible).sort((a, b) => prio(b) - prio(a))) {
       const q = gs(p.wx, p.wy); if (q[0] < -20 || q[0] > W + 20 || q[1] < -20 || q[1] > H + 20) continue;
       const [c, r] = marker(p, q[0], q[1]);
-      if (st.on.labels) label(p.name, q[0] + r + 6, q[1] + 4, labelCol(p, c), p.kind === 'home' ? 15 : 13, p.kind !== 'cargo', st.sel === p);
+      if (st.on.labels && !(st.game && !p.gameIds.includes(st.game))) label(p.name, q[0] + r + 6, q[1] + 4, labelCol(p, c), p.kind === 'home' ? 15 : 13, p.kind !== 'cargo', st.sel === p);
     }
     // minimap of the whole galaxy and a scale bar
     const mw = Math.min(150, W * 0.28), mx = W - mw - 14, my = H - mw - 40, ms = mw / 110000, mc = [mx + mw / 2, my + mw / 2];
@@ -322,6 +323,8 @@ function mount(root) {
   let first = true;
   function focus() {
     const want = full ? location.hash.slice(1) : root.dataset.focus;
+    if (full && GAMES[want]) { setGame(want, true); return; }
+    if (!full && st.game) { setGame(st.game, true); return; }
     const p = LOC.find((x) => x.id === want) || (full ? LOC.find((x) => x.id === 'gordian') : null);
     if (!p) return;
     reveal(p);
@@ -351,6 +354,39 @@ function mount(root) {
   function setLook(k) { st.look = k; root.dataset.look = k; $$('[data-look]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.look === k))); draw(); }
   function setLayer(k, v) { st.on[k] = v; const el = root.querySelector(`[data-layer="${k}"]`); if (el) el.checked = v; }
   function reveal(p) { if (p.kind === 'cargo') setLayer('cargo', true); if (p.kind === 'dark') setLayer('dark', true); if (p.ra == null && st.view === 'sky') setView('gal'); }
+
+  // games: show one game's places and frame them
+  const inGame = (g) => LOC.filter((p) => p.gameIds.includes(g));
+  function fitGame(instant) {
+    const all = inGame(st.game), list = all.filter((p) => p.status !== 'not-canon'); if (!list.length) return;
+    all.forEach(reveal);
+    list.forEach(reveal);
+    const go = instant || reduce ? (f) => { f(1); render(); } : anim, m = Math.min(W, H) / 2;
+    const onSky = list.every((p) => p.ra != null);
+    let spread = 0;
+    if (onSky) {
+      const v = list.reduce((a, p) => { const r = p.ra * D2R, d = p.dec * D2R; return [a[0] + Math.cos(d) * Math.cos(r), a[1] + Math.cos(d) * Math.sin(r), a[2] + Math.sin(d)]; }, [0, 0, 0]);
+      const n = Math.hypot(...v), ra = ((Math.atan2(v[1], v[0]) / D2R) + 360) % 360, dec = Math.asin(v[2] / (n || 1)) / D2R;
+      for (const p of list) { const c = Math.acos(Math.max(-1, Math.min(1, Math.sin(dec * D2R) * Math.sin(p.dec * D2R) + Math.cos(dec * D2R) * Math.cos(p.dec * D2R) * Math.cos((p.ra - ra) * D2R)))); spread = Math.max(spread, c); }
+      if (spread < 75 * D2R && n > 0.3) {
+        if (st.view !== 'sky') setView('sky');
+        const z = Math.max(m * 0.5, Math.min(m * 3, (m * 0.8) / Math.max(0.12, 2 * Math.tan(spread / 2)))), a = { ...st.sky }, dr = ((ra - a.ra + 540) % 360) - 180;
+        go((e) => { st.sky.ra = a.ra + dr * e; st.sky.dec = a.dec + (dec - a.dec) * e; st.sky.z = a.z * Math.pow(z / a.z, e); });
+        return;
+      }
+    }
+    if (st.view !== 'gal') setView('gal');
+    const xs = list.map((p) => p.wx), ys = list.map((p) => p.wy), cxw = (Math.min(...xs) + Math.max(...xs)) / 2, cyw = (Math.min(...ys) + Math.max(...ys)) / 2;
+    const span = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys), 20), t = (m * 1.5) / span, a = { ...st.gal };
+    go((e) => { st.gal.x = a.x + (cxw - a.x) * e; st.gal.y = a.y + (cyw - a.y) * e; st.gal.s = a.s * Math.pow(t / a.s, e); });
+  }
+  function setGame(g, instant) {
+    st.game = g && GAMES[g] ? g : null;
+    const sel = $('.sm-game'); if (sel) sel.value = st.game || '';
+    if (full) try { history.replaceState(null, '', st.game ? '#' + st.game : location.pathname); } catch (e) { /* ignore */ }
+    if (st.game) { card(null); st.sel = null; fitGame(instant); }
+    draw();
+  }
 
   // card
   function card(p) {
@@ -423,6 +459,7 @@ function mount(root) {
     $$('[data-view]').forEach((b) => (b.onclick = () => setView(b.dataset.view)));
     $$('[data-look]').forEach((b) => (b.onclick = () => { const k = b.dataset.look; setLayer('hazard', LOOKS[k].lens === 'hazard'); setLayer('life', LOOKS[k].lens === 'life'); if (k !== 'atlas') setLayer('bw', false); setLook(k); save(); }));
     $$('[data-layer]').forEach((el) => { el.checked = st.on[el.dataset.layer]; el.onchange = () => { st.on[el.dataset.layer] = el.checked; save(); draw(); }; });
+    $('.sm-game').onchange = (e) => setGame(e.target.value);
     $('.sm-close').onclick = () => select(null);
     $('[data-close]').onclick = () => $('.sm-print').classList.remove('on');
     $('[data-print]').onclick = () => window.print();
@@ -433,7 +470,7 @@ function mount(root) {
       if (p) { reveal(p); select(p, true); }
     });
     if (innerWidth < 760) $('.sm-layers').open = false;
-    addEventListener('hashchange', () => { const p = LOC.find((x) => x.id === location.hash.slice(1)); if (p) { reveal(p); select(p, true); } });
+    addEventListener('hashchange', () => { const h = location.hash.slice(1); if (GAMES[h]) { if (st.game !== h) setGame(h); return; } const p = LOC.find((x) => x.id === h); if (p) { reveal(p); select(p, true); } });
     document.querySelectorAll('[data-starmap-go]').forEach((a) => a.addEventListener('click', (e) => { const p = LOC.find((x) => x.id === a.dataset.starmapGo); if (!p) return; e.preventDefault(); reveal(p); select(p, true); root.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }));
   }
   setLook(full ? st.look : 'obs'); setView(st.view);
@@ -441,7 +478,8 @@ function mount(root) {
   // load data, then draw
   galaxy = galaxy || makeGalaxy();
   Promise.all([skyData || getJSON('/starmap/sky.json'), mapData || getJSON(root.dataset.src || '/universe/star-map/data.json')]).then(([s, m]) => {
-    skyData = s; mapData = m; ROUTES = m.routes;
+    skyData = s; mapData = m; ROUTES = m.routes; GAMES = m.games || {};
+    const gs0 = $('.sm-game'); if (gs0) gs0.insertAdjacentHTML('beforeend', Object.entries(GAMES).map(([id, n]) => `<option value="${esc(id)}">${esc(n)}</option>`).join(''));
     LOC = m.locations.map((p) => { const q = { ...p }; if (p.ra == null) { q.wx = 0; q.wy = -R0; } else { const [l, b] = galactic(p.ra, p.dec); [q.wx, q.wy] = world(l, b, p.dist); } return q; });
     $('.sm-status').remove();
     new ResizeObserver(resize).observe(stage);
