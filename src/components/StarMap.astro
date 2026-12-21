@@ -1,0 +1,88 @@
+---
+// The Eryxian star map. mode="full" for the star map page, mode="embed" for a small map on other pages.
+// focus: a location id to centre on. view: "sky" or "gal". See docs/STARMAP.md.
+interface Props { mode?: 'full' | 'embed'; focus?: string; view?: 'sky' | 'gal'; height?: string }
+const { mode = 'embed', focus, view = 'sky', height } = Astro.props;
+---
+<div class="starmap" data-mode={mode} data-focus={focus} data-view={view} style={height ? `--sm-h:${height}` : undefined}></div>
+
+<script>
+  import { mountAll } from '../scripts/starmap.js';
+  mountAll();
+</script>
+
+<style is:global>
+  .starmap { --sm-bg: var(--bg); --sm-ink: var(--text); --sm-dim: var(--muted); --sm-panel: rgba(14, 19, 28, 0.9); --sm-edge: var(--line-2); --sm-acc: var(--accent); --sm-font: var(--font-body); --sm-disp: var(--font-display);
+    position: relative; color: var(--sm-ink); font-family: var(--sm-font); background: var(--sm-bg); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .starmap[data-look='holo'] { --sm-bg: #010a07; --sm-ink: #c8ffe9; --sm-dim: #6fd8ac; --sm-panel: rgba(2, 22, 16, 0.9); --sm-edge: rgba(60, 255, 170, 0.3); --sm-acc: #3dffb0; --sm-font: var(--font-mono); --sm-disp: var(--font-mono); }
+  .starmap[data-look='atlas'] { --sm-bg: #ffffff; --sm-ink: #13294b; --sm-dim: #4a5d7e; --sm-panel: rgba(255, 255, 255, 0.94); --sm-edge: rgba(19, 41, 75, 0.25); --sm-acc: #d7263d; --sm-font: Georgia, 'Times New Roman', serif; --sm-disp: Georgia, serif; }
+  .starmap[data-look='nebula'] { --sm-bg: #0c0418; --sm-ink: #ffeef6; --sm-dim: #d7a9c6; --sm-panel: rgba(22, 8, 36, 0.88); --sm-edge: rgba(255, 150, 210, 0.3); --sm-acc: #55e6ff; --sm-font: var(--font-display); }
+  .starmap * { min-width: 0; }
+  .sm-bar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--sm-edge); }
+  .sm-seg { display: flex; border: 1px solid var(--sm-edge); border-radius: var(--radius); overflow: hidden; }
+  .sm-seg button { background: none; border: 0; color: var(--sm-dim); font: inherit; font-size: 15px; padding: 0 14px; min-height: 44px; cursor: pointer; }
+  .sm-seg button[aria-pressed='true'] { background: var(--sm-acc); color: #07090f; font-weight: 600; }
+  .sm-looks { display: flex; gap: 8px; align-items: center; margin-left: auto; }
+  .sm-looks span { font-size: 13px; color: var(--sm-dim); }
+  .sm-looks button { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--sm-edge); cursor: pointer; padding: 0; }
+  .sm-looks button[aria-pressed='true'] { border-color: var(--sm-ink); box-shadow: 0 0 0 2px var(--sm-acc); }
+  .sm-looks [data-look='obs'] { background: radial-gradient(#1b2a44, #07090f); }
+  .sm-looks [data-look='holo'] { background: repeating-linear-gradient(0deg, #0a3a2a 0 2px, #021a12 2px 4px); }
+  .sm-looks [data-look='atlas'] { background: radial-gradient(#fff 40%, #13294b 41% 46%, #fff 47%); }
+  .sm-looks [data-look='nebula'] { background: radial-gradient(circle at 30% 30%, #ff5c8a, #3b1060 60%, #55e6ff); }
+  .sm-stage { position: relative; height: var(--sm-h, min(78vh, 820px)); min-height: 360px; touch-action: none; }
+  .starmap[data-mode='embed'] .sm-stage { touch-action: pan-y; }
+  .sm-stage canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+  .sm-stage canvas.drag { cursor: grabbing; }
+  .starmap[data-look='holo'] .sm-stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(60, 255, 170, 0.045) 0 1px, transparent 1px 3px); }
+  .sm-status { position: absolute; inset: 0; display: grid; place-items: center; color: var(--sm-dim); padding: 16px; text-align: center; }
+  .sm-panel { position: absolute; background: var(--sm-panel); border: 1px solid var(--sm-edge); border-radius: var(--radius); }
+  .sm-layers { left: 12px; top: 12px; width: 250px; max-height: calc(100% - 24px); overflow: auto; z-index: 2; }
+  .sm-layers summary { padding: 10px 14px; font-weight: 600; cursor: pointer; min-height: 44px; display: flex; align-items: center; font-family: var(--sm-disp); }
+  .sm-body { padding: 0 14px 12px; }
+  .sm-layers label { display: flex; align-items: center; gap: 10px; font-size: 14px; padding: 4px 0; cursor: pointer; }
+  .sm-layers input[type='checkbox'] { width: 18px; height: 18px; flex: none; accent-color: var(--sm-acc); }
+  .sm-q { width: 100%; font: inherit; font-size: 16px; padding: 8px 10px; border-radius: var(--radius); border: 1px solid var(--sm-edge); background: transparent; color: var(--sm-ink); margin: 4px 0 8px; }
+  .sm-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
+  .sm-presets button { font: inherit; font-size: 13px; border: 1px solid var(--sm-edge); background: none; color: var(--sm-ink); border-radius: var(--radius); padding: 6px 10px; min-height: 36px; cursor: pointer; }
+  .sm-presets a { color: var(--sm-acc); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+  .sm-note { font-size: 13px; color: var(--sm-dim); margin-top: 8px; }
+  .sm-card { right: 12px; top: 12px; width: 330px; max-height: calc(100% - 24px); overflow: auto; padding: 16px 18px; z-index: 3; display: none; font-size: 15px; line-height: 1.5; }
+  .sm-card.on { display: block; }
+  .sm-card h2 { font-family: var(--sm-disp); font-size: 26px; color: var(--sm-ink); margin: 0 0 6px; padding-right: 30px; }
+  .sm-card h3 { font-family: var(--sm-font); font-size: 14px; margin: 14px 0 4px; color: var(--sm-acc); }
+  .sm-card p { margin: 0 0 6px; }
+  .sm-card dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 0 0 6px; font-size: 14px; }
+  .sm-card dt { color: var(--sm-dim); } .sm-card dd { margin: 0; }
+  .sm-chip { display: inline-block; font-size: 12px; border: 1px solid var(--sm-edge); border-radius: 20px; padding: 1px 9px; margin: 0 4px 4px 0; color: var(--sm-dim); }
+  .sm-warn { border-left: 3px solid var(--sm-acc); padding: 6px 10px; background: color-mix(in srgb, var(--sm-acc) 10%, transparent); border-radius: 0 var(--radius) var(--radius) 0; }
+  .sm-close { position: absolute; right: 6px; top: 6px; width: 44px; height: 44px; border: 0; background: none; color: var(--sm-dim); font-size: 24px; cursor: pointer; }
+  .sm-legend { left: 12px; bottom: 12px; padding: 8px 12px; font-size: 13px; display: none; z-index: 2; max-width: calc(100% - 24px); }
+  .sm-legend.on { display: block; }
+  .sm-legend h4 { margin: 4px 0; font-size: 13px; color: var(--sm-ink); }
+  .sm-legend ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; }
+  .sm-legend li { display: flex; gap: 6px; align-items: center; }
+  .sm-legend li i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .sm-tbar { height: 10px; width: 220px; max-width: 100%; border-radius: 5px; background: linear-gradient(90deg, #9bb2ff, #cad7ff, #fff4e8, #ffd2a1, #ffad51, #ff6a3b); }
+  .sm-ticks { display: flex; justify-content: space-between; gap: 8px; color: var(--sm-dim); }
+  .sm-print { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7); display: none; place-items: center; z-index: 50; padding: 16px; }
+  .sm-print.on { display: grid; }
+  .sm-print > div { background: #fff; padding: 14px; border-radius: var(--radius); max-width: 100%; max-height: 100%; overflow: auto; }
+  .sm-print img { max-width: 100%; display: block; border: 1px solid #ccc; }
+  .sm-print .sm-presets button { color: #111; border-color: #999; }
+  .sm-open { position: absolute; right: 12px; bottom: 12px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 15px; padding: 10px 16px; border-radius: 4px; }
+  .sm-open:hover { color: var(--on-accent); background: var(--accent-2); }
+  @media (max-width: 760px) {
+    .sm-layers { right: 12px; width: auto; }
+    .sm-layers:not([open]) { right: auto; }
+    .sm-card { left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; max-height: 55%; }
+    .sm-looks { margin-left: 0; }
+  }
+  @media print {
+    body * { visibility: hidden; }
+    .sm-print.on, .sm-print.on img { visibility: visible; }
+    .sm-print.on { position: absolute; inset: 0; background: none; padding: 0; display: block; }
+    .sm-print.on > div { padding: 0; }
+    .sm-print.on img { border: 0; width: 100%; }
+  }
+</style>

@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { site } from '../../data/site';
 import { games } from '../../data/games';
 import { legacyPages as pages, pageUrl } from '../../data/content';
+import StarMap from '../../components/StarMap.astro';
 const pick = (slug: string) => pages.find((p) => p.slug === slug)!;
 const lore = ['the-story-of-eryx-a-lovecraftian-fable', 'xenotikon-eryxian-ecosystem-2', 'eryxian-xenotikon', 'eryxian-ttrpg-universe-overview', 'equipment-catalog', 'development-and-worldbuilding-gallery'].map(pick);
 ---
@@ -14,6 +15,7 @@ const lore = ['the-story-of-eryx-a-lovecraftian-fable', 'xenotikon-eryxian-ecosy
         <p style="font-size: 19px; color: #c9ced8">A sci-fi fantasy world grounded in physics and explorative science. This open-source universe is the backdrop for a series of free-to-play games, interactive fiction and stories, and it is constantly expanding.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href={site.links.wiki}>Open the lore wiki</a>
+          <a class="btn btn--ghost" href="/universe/star-map/">Open the star map</a>
           <a class="btn btn--ghost" href="/the-story-of-eryx-a-lovecraftian-fable.html">Read the story</a>
         </div>
       </div>
@@ -27,6 +29,12 @@ const lore = ['the-story-of-eryx-a-lovecraftian-fable', 'xenotikon-eryxian-ecosy
     </div>
   </section>
   <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div class="stack"><span class="mono eyebrow">Star map</span><h2>Every place is a real star</h2></div><a class="btn btn--ghost" href="/universe/star-map/">Open the star map</a></div>
+      <StarMap mode="embed" focus="gordian" height="min(60vh, 520px)" />
+    </div>
+  </section>
+  <section class="section section--alt">
     <div class="wrap">
       <div class="section-head"><div class="stack"><span class="mono eyebrow">How the games fit</span><h2>One story, told six ways</h2></div></div>
       <ul class="linklist">{games.map((g) => <li><a href={`/games/${g.id}/`}>{g.name}<span>{g.universe}</span></a></li>)}</ul>

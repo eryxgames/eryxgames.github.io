@@ -1,0 +1,63 @@
+---
+import Base from '../../../layouts/Base.astro';
+import StarMap from '../../../components/StarMap.astro';
+import { site } from '../../../data/site';
+import { getLocations, locationUrl, fmtDistance, kindLabel } from '../../../data/starmap';
+import { games } from '../../../data/games';
+
+const list = await getLocations();
+const gameName = (id: string) => games.find((g) => g.id === id)?.name ?? id;
+const url = '/universe/star-map/';
+---
+<Base title="Star map of the Eryxian universe" description="An interactive star map of the Eryxian universe. Every place in the games sits at a real star, nebula or black hole: see where it is in our sky, how far away it is, and where the story bends the science." path={url} crumbs={[{ name: 'Universe', href: '/universe/' }, { name: 'Star map', href: url }]} nav="universe">
+  <section class="section" style="padding-top: 40px; padding-bottom: 32px">
+    <div class="wrap">
+      <div class="stack" style="gap: 14px; max-width: 760px; margin-bottom: 28px">
+        <span class="mono eyebrow">The Eryxian universe</span>
+        <h1 style="font-size: clamp(36px, 5vw, 56px)">Star map</h1>
+        <p style="font-size: 19px; color: #c9ced8">Every place in the Eryxian games is a real star system, nebula or black hole. Look at them as they appear in our sky, or from above the Milky Way, and compare what astronomers know with what the story tells.</p>
+        <div class="btn-row">
+          <a class="btn btn--ghost" href={site.links.wiki}>Open the lore wiki</a>
+          <a class="btn btn--ghost" href="#places">All places</a>
+        </div>
+      </div>
+      <StarMap mode="full" />
+      <p class="muted" style="font-size: 14px; margin-top: 12px">Drag to pan, scroll or pinch to zoom, select a marker to read about it. Try the four looks at the top right: each one turns on its own scan.</p>
+    </div>
+  </section>
+  <section class="section section--alt" id="places">
+    <div class="wrap">
+      <div class="section-head"><div class="stack"><span class="mono eyebrow">{list.length} places</span><h2>All places on the map</h2></div></div>
+      <div style="overflow-x: auto">
+        <table class="sm-table">
+          <thead><tr><th>Place</th><th>Real object</th><th>Constellation</th><th>Distance</th><th>Type</th><th>Appears in</th></tr></thead>
+          <tbody>
+            {list.map(({ id, data: d }) => (
+              <tr>
+                <td><a href={locationUrl(id)}>{d.name}</a></td>
+                <td>{d.real.name}</td>
+                <td>{d.real.constellation}</td>
+                <td>{fmtDistance(d.real.distance_ly)}</td>
+                <td>{kindLabel[d.kind]}</td>
+                <td>{d.games.map(gameName).join(', ')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="font-size: 14px; margin-top: 18px; max-width: 760px">Positions and distances come from public star catalogues and are rounded. The spiral arms in the galaxy view are a schematic, and faction influence zones are illustrative. Star and constellation data: <a href="https://github.com/ofrohn/d3-celestial" style="text-decoration: underline">d3-celestial</a> by Olaf Frohn (BSD licence).</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sm-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .sm-table th, .sm-table td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .sm-table th { color: var(--muted); font-weight: 600; font-size: 14px; }
+  .sm-table a { color: var(--accent-2); text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 640px) {
+    .sm-table thead { display: none; }
+    .sm-table tr { display: grid; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .sm-table td { border: 0; padding: 2px 0; }
+  }
+</style>

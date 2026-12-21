@@ -9,4 +9,5 @@ Quick reference:
 - `npm run dev` previews at http://localhost:4321, `npm run build` must pass before a commit.
 - New articles are Markdown files in `src/content/posts/`; the file name is the public address.
 - Site settings are in `src/data/site.ts`, games in `src/data/games.ts`.
+- Star map places are Markdown files in `src/content/locations/`; see `docs/STARMAP.md`.
 - Published addresses must keep working.

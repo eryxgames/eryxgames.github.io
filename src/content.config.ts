@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { games } from './data/games';
 
 // New articles: one Markdown file per article in src/content/posts/.
 // The file name is the address: my-article.md is published at /my-article.html.
@@ -28,4 +29,41 @@ const posts = defineCollection({
   }),
 });
 
-export const collections = { posts };
+// Star map locations: one Markdown file per place in src/content/locations/.
+// The file name is the id and the address: gordian.md is shown at /universe/star-map/gordian/.
+// See docs/STARMAP.md for every field and how to add a place.
+const gameIds = games.map((g) => g.id) as [string, ...string[]];
+const locations = defineCollection({
+  loader: glob({ pattern: '[^_]*.md', base: './src/content/locations' }),
+  schema: z.object({
+    name: z.string(),
+    kind: z.enum(['home', 'faction', 'landmark', 'extreme', 'dark', 'cargo']),
+    status: z.enum(['canon', 'proposed', 'candidate', 'portal', 'not-canon']),
+    games: z.array(z.enum(gameIds)).default([]),
+    cargo: z.string().optional(),
+    portal: z.boolean().default(false),
+    hazard: z.enum(['none', 'flare', 'radiation', 'blackhole', 'supernova', 'debris', 'cold', 'dust', 'remnant', 'unknown']).default('none'),
+    stage: z.enum(['nursery', 'young', 'mature', 'ancient', 'dying', 'failed', 'remnant']),
+    real: z.object({
+      name: z.string(),
+      constellation: z.string(),
+      // J2000 coordinates in degrees. Leave out for the Sun.
+      ra: z.number().min(0).max(360).optional(),
+      dec: z.number().min(-90).max(90).optional(),
+      distance_ly: z.number().min(0),
+      spectral: z.string(),
+      temperature_k: z.number().optional(),
+      size_deg: z.number().optional(),
+      see: z.string().optional(),
+      notes: z.string().optional(),
+    }),
+    lore: z.object({
+      summary: z.string(),
+      faction: z.string().optional(),
+      note: z.string().optional(),
+    }),
+    differs: z.string().optional(),
+  }),
+});
+
+export const collections = { posts, locations };

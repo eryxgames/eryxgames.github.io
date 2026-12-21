@@ -150,6 +150,7 @@ Never rename a file of a published article. Its address would change and links f
 | Home page | `src/pages/index.astro` |
 | Terms of Use and Code of Conduct (set `updated` there and `lastmod` in `src/pages/sitemap.xml.ts` when the text changes; keep the section ids such as `#names`) | `src/pages/terms/index.astro` |
 | Privacy page (set `updated` there when the text changes) | `src/pages/privacy/index.astro` |
+| Star map: places, routes, looks and layers (read `docs/STARMAP.md` first) | `src/content/locations/`, `src/data/starmap.ts` |
 
 ## Check and publish
 

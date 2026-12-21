@@ -1,0 +1,59 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import StarMap from '../../../../components/StarMap.astro';
+import { render } from 'astro:content';
+import { site } from '../../../../data/site';
+import { games } from '../../../../data/games';
+import { getLocations, locationUrl, fmtDistance, kindLabel, statusLabel, type Location } from '../../../../data/starmap';
+
+export async function getStaticPaths() {
+  const list = await getLocations();
+  return list.map((loc) => ({ params: { id: loc.id }, props: { loc } }));
+}
+const { loc } = Astro.props as { loc: Location };
+const d = loc.data;
+const { Content } = await render(loc);
+const url = locationUrl(loc.id);
+const inGames = d.games.map((id) => games.find((g) => g.id === id)!).filter(Boolean);
+const sky = [['Real object', d.real.name], ['Constellation', d.real.constellation], ['Distance', fmtDistance(d.real.distance_ly)], ['Stars', d.real.spectral], ['How to see it', d.real.see]].filter((r) => r[1]);
+const description = `${d.name} in the Eryxian universe is ${d.real.name}${d.real.distance_ly ? `, ${fmtDistance(d.real.distance_ly).toLowerCase()} away in ${d.real.constellation}` : ''}. ${d.lore.summary}`.slice(0, 300);
+---
+<Base title={`${d.name}: star map`} description={description} path={url} crumbs={[{ name: 'Universe', href: '/universe/' }, { name: 'Star map', href: '/universe/star-map/' }, { name: d.name, href: url }]} nav="universe">
+  <section class="section" style="padding-top: 40px">
+    <div class="wrap loc">
+      <div class="stack" style="gap: 14px">
+        <a class="mono eyebrow" href="/universe/star-map/">Star map</a>
+        <h1 style="font-size: clamp(34px, 5vw, 52px)">{d.name}</h1>
+        <p class="loc-chips"><span>{kindLabel[d.kind]}</span><span>{statusLabel[d.status]}</span>{d.cargo && d.cargo !== d.name && <span>Cargo: {d.cargo}</span>}</p>
+        <h2 class="loc-h">In the Eryxian universe</h2>
+        <p>{d.lore.summary}</p>
+        {d.lore.faction && <p>Faction: {d.lore.faction}</p>}
+        {d.lore.note && <p>{d.lore.note}</p>}
+        {inGames.length > 0 && <p>Appears in: {inGames.map((g, i) => <>{i > 0 && ', '}<a class="loc-a" href={`/games/${g.id}/`}>{g.name}</a></>)}</p>}
+        <div class="prose-lite"><Content /></div>
+        <h2 class="loc-h">In our sky</h2>
+        <dl class="loc-dl">{sky.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
+        {d.real.notes && <p>{d.real.notes}</p>}
+        {d.differs && <><h2 class="loc-h">Where the story bends the science</h2><p class="loc-warn">{d.differs}</p></>}
+        <div class="btn-row" style="margin-top: 8px">
+          <a class="btn btn--primary" href={`/universe/star-map/#${loc.id}`}>Open in the full star map</a>
+          <a class="btn btn--ghost" href={site.links.wiki}>Lore wiki</a>
+        </div>
+      </div>
+      <StarMap mode="embed" focus={loc.id} view={d.real.ra === undefined ? 'gal' : 'sky'} height="min(70vh, 560px)" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .loc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px; align-items: start; }
+  .loc-h { font-size: 20px; margin-top: 10px; }
+  .loc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .loc-chips span { font-size: 13px; border: 1px solid var(--line-2); border-radius: 20px; padding: 2px 10px; color: var(--muted); }
+  .loc-dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0; }
+  .loc-dl dt { color: var(--muted); }
+  .loc-dl dd { margin: 0; }
+  .loc-warn { border-left: 3px solid var(--accent); padding: 8px 12px; background: rgba(240, 100, 47, 0.08); border-radius: 0 var(--radius) var(--radius) 0; }
+  .loc-a { color: var(--accent-2); text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 900px) { .loc { grid-template-columns: minmax(0, 1fr); } }
+</style>

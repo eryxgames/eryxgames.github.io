@@ -3,15 +3,19 @@ import { games } from '../data/games';
 import { tools } from '../data/tools';
 import { activeTopics, itemsOf, galleryItems, galleryHub, fullOf, itemAlt, type GalleryItem } from '../data/gallery';
 import { getPages, getTags, pageUrl } from '../data/content';
+import { getLocations, locationUrl } from '../data/starmap';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 export async function GET() {
   const pages = await getPages();
   const allTags = await getTags();
+  const places = await getLocations();
   const pics = (list: GalleryItem[]) => list.filter((i) => !i.model && !i.video && !i.youtube);
   const urls: { loc: string; lastmod?: string; images?: GalleryItem[] }[] = [
     { loc: '/' }, { loc: '/universe/' }, { loc: '/games/' }, { loc: '/tools/' }, { loc: '/devlog/' }, { loc: '/devlog/news/' }, { loc: '/devlog/notes/' }, { loc: '/beta/' }, { loc: '/community/' }, { loc: '/community/events/' }, { loc: '/tags/' }, { loc: '/press/' }, { loc: '/privacy/', lastmod: '2026-12-21' }, { loc: '/terms/', lastmod: '2026-12-21' },
+    { loc: '/universe/star-map/' },
+    ...places.map((p) => ({ loc: locationUrl(p.id) })),
     ...games.map((g) => ({ loc: `/games/${g.id}/` })),
     ...tools.map((t) => ({ loc: `/tools/${t.id}/`, lastmod: t.released })),
     ...activeTopics().map((t) => ({ loc: `/gallery/${t.id}/`, images: pics(itemsOf(t.id)) })),
