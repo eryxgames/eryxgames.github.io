@@ -2,6 +2,7 @@
 // The retro terminal from the original site (boot sequence, prompt and easter eggs).
 // Its text and commands for each game are in src/data/terminal.ts; public/js/terminal.js only runs it.
 // info, links, map, log and events are filled in here from the site's own data.
+// Screensavers and glitches are an add-on: src/terminal-fx, with their words in src/data/terminal-fx.ts.
 import '../styles/legacy-content.css';
 import type { Game } from '../data/games';
 import type { Location } from '../data/starmap';
@@ -84,6 +85,7 @@ const pack = (lines: Line[]) =>
     return l.tone && l.tone !== 'text' ? [l.text, l.tone] : l.text;
   });
 const data = {
+  game: game.id, // src/terminal-fx reads the screensavers and glitches for this game by it
   title: profile.title,
   prompt: profile.prompt,
   boot: pack(profile.boot),
@@ -94,6 +96,13 @@ const data = {
 <div class="term-slot"><div id="eryx-terminal-mount"></div></div>
 <script type="application/json" id="eryx-terminal-data" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
 <script is:inline src="/js/terminal.js" defer></script>
+<script>
+  // Screensavers and glitches (src/terminal-fx) are fetched only once a terminal has started.
+  const load = (api: any) => import('../terminal-fx/site').then((fx) => fx.start(api));
+  const mount: any = document.getElementById('eryx-terminal-mount');
+  if (mount?.eryxTerminal) load(mount.eryxTerminal);
+  else document.addEventListener('eryx-terminal:ready', (e) => load((e as CustomEvent).detail), { once: true });
+</script>
 <style>
   .term-slot { width: 100%; max-width: 420px; min-height: 320px; }
   @media (max-width: 900px) { .term-slot { display: none; } }

@@ -25,6 +25,8 @@ npm run build     # writes the site to dist/
 | Styles of content components (panels, TCG cards, roadmap) | `src/styles/legacy-content.css` |
 | Header, footer, consent banner, video block, fireflies, terminal | `src/components/` |
 | Terminal text and easter eggs, per game | `src/data/terminal.ts` |
+| Terminal screensavers and glitches: words and settings | `src/data/terminal-fx.ts` |
+| Terminal screensavers and glitches: the pictures | `src/terminal-fx/` |
 | Images | `public/media/` |
 
 ## Common changes

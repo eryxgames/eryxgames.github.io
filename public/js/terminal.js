@@ -77,6 +77,11 @@
     inputRow.append(promptSpan, inputField);
     mount.append(titleBar, output, inputRow);
 
+    // What add-ons (src/terminal-fx: screensavers and glitches) get to work with.
+    // A handler returns true when it has answered a command itself.
+    const api = { mount, titleBar, output, inputRow, inputField, cfg, tones: TONES, handlers: [], booted: false };
+    mount.eryxTerminal = api;
+
     // ── Lines ──
     function makeLine (line) {
       while (output.children.length >= SETTINGS.maxLines) output.removeChild(output.firstChild);
@@ -134,6 +139,7 @@
       }
       await sleep(SETTINGS.lineDelay * 1.5);
       inputRow.style.display = 'flex';
+      api.booted = true;
     }
 
     // ── Input ──
@@ -156,12 +162,17 @@
       addLine({ text: cfg.prompt + raw, color: TONES.bright });
       const cmd = raw.toLowerCase().replace(/\s+/g, ' ');
       if (cmd === 'clear' || cmd === 'cls') { output.innerHTML = ''; return; }
+      if (api.handlers.some(h => h(cmd, raw))) return;
       const answer = cfg.commands[cmd];
       if (answer) respond(answer);
       else respond(cfg.unknown[Math.floor(Math.random() * cfg.unknown.length)]);
     });
 
     mount.addEventListener('click', e => { if (!e.target.closest('a')) inputField.focus({ preventScroll: true }); });
+
+    api.addLine = l => addLine(unpack(l));
+    api.respond = respond;
+    document.dispatchEvent(new CustomEvent('eryx-terminal:ready', { detail: api }));
 
     boot();
   }

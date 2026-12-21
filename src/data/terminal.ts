@@ -52,6 +52,8 @@ export const shared: { about: Record<string, string>; commands: Record<string, L
     lore: 'a fragment from the archives',
     ls: 'list directory',
     whoami: 'current operator',
+    screensaver: 'start the screensaver',
+    ads: 'a word from our sponsors',
     clear: 'clear the screen',
   },
   commands: {
@@ -65,6 +67,10 @@ export const shared: { about: Record<string, string>; commands: Record<string, L
     lore: [accent('"The Eryxian Gate has no lock,'), ' only those who forget time', ' may pass through it."', dim('  Fragment Σ-12, Archives of Ω')],
     ls: ['total 5', info('drwxr-x  chronicles/    the recorded ages'), info('drwxr-x  artifacts/     recovered technology'), ok('-rw-r--  manifest.txt   sector manifest'), warn('-rw-r--  anomaly.log    ongoing readings'), err('-r-----  classified     [ACCESS DENIED]')],
     whoami: [warn('operator: UNKNOWN'), 'clearance: DELTA-3 (provisional)', err('origin: unverified')],
+    // Answered by src/terminal-fx when it has loaded; these lines are what shows if it has not.
+    screensaver: [dim('The screensaver is still loading. Try again in a moment.')],
+    ads: [dim('No sponsors on this node.')],
+    glitch: [dim('Nothing to see. Everything is working perfectly.')],
     uptime: ['Session uptime: calculating...', err('Ship time: [REDACTED]'), dim('Earth time: irrelevant')],
     neofetch: [accent('       .    .     .  '), accent('    .   *  Eryxian OS'), ok('  .      OS   : EryxOS v0.9.1a'), ok('     .   Kern : quantum-6.1.4'), ok('  *      Shell: eryx-sh 3.2'), ok('    .    GPU  : void-render'), ok('         RAM  : ∞ / ∞ (warped)')],
     'sudo rm -rf /': [err('Whoa. Bold.'), warn('Permission denied. (Nice try.)')],

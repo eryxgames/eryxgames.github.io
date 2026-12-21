@@ -139,6 +139,20 @@ All its words are in `src/data/terminal.ts`:
 
 `public/js/terminal.js` only runs the terminal (typing speed, colours); its words are not edited there.
 
+### Screensavers and glitches
+
+After 10 to 15 seconds without mouse or keyboard, a terminal shows a screensaver: an advert from a company in the lore (IN/CO, Hauler Hansa, Foopp, Sarco, Visit Eryxia, Neurodroid, Azuza), a nod to one of the games, or a science picture. Moving the mouse or pressing a key brings the terminal back as it was. Now and then a terminal also glitches for a moment; Gordian Moon does it often. Visitors can type `screensaver`, `screensaver list`, `screensaver hansa`, `ads`, `ad sarco`, `glitch` or `glitch crash`.
+
+All words and settings are in `src/data/terminal-fx.ts`:
+
+- `ads`: each company's slogans and small print, for the adverts that have a picture of their own.
+- `sponsors`: a second advert for each company in another style: a short `logo`, the full `name`, two `colours`, `slogans`, `fine` print, and the `scene` (a screensaver) that plays behind, with its options under `with`. A new company is a new entry; nothing else needs changing.
+- `fx`: how long to wait (`idle`), how long one screensaver stays (`rotate`), how often each glitch level glitches (`every`), and the lists of screensavers.
+- `games`: per game, the screensaver shown first (`lead`), the ones it prefers (`likes`), screensavers set up just for it with their own captions and title (`plays`), ones to leave out (`skip`), the glitch level (`glitch`: 0 never, 1 now and then, 2 rough, 3 failing), and the words its glitches use (`whispers`, `titles`, `crash`).
+- `links`: after waking, the terminal says what was on screen, with a link.
+
+The pictures are in `src/terminal-fx/`, one file per screensaver in `savers/` and one per glitch in `glitches/`. To add, replace or remove one, see `src/terminal-fx/README.md`.
+
 ## Search
 
 The search page (`/search/`) uses an index that `npm run build` makes from the finished pages, so new pages are found without any extra step. It works on the live site and in `npm run preview`, and not in `npm run dev`. Pages marked `noindex` are left out.
